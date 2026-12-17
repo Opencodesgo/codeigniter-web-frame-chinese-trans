@@ -333,6 +333,7 @@ class DatabaseHandler extends BaseHandler
 	 * 垃圾回收器。
 	 *
 	 * Deletes expired sessions
+	 * 删除过期会话。
 	 *
 	 * @param integer $maxlifetime Maximum lifetime of sessions
 	 *
@@ -379,6 +380,7 @@ class DatabaseHandler extends BaseHandler
 		}
 
 		// Unsupported DB? Let the parent handle the simplified version.
+		// 不受支持的DB ?让父节点处理简化的版本。
 		return parent::lockSession($sessionID);
 	}
 

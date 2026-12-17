@@ -589,6 +589,7 @@ class Email
 			$this->tmpArchive['replyName'] = $name;
 
 			// only use Q encoding if there are characters that would require it
+			// 只有在有字符需要时才使用Q编码
 			if (! preg_match('/[\200-\377]/', $name))
 			{
 				// add slashes for non-printing characters, slashes, and double quotes, and surround it in double quotes
@@ -719,6 +720,7 @@ class Email
 
 	/**
 	 * Set Body
+	 * 设置主体
 	 *
 	 * @param string $body
 	 *
@@ -772,6 +774,7 @@ class Email
 		}
 
 		// declare names on their own, to make phpcbf happy
+		// 自己声明名字，让PHPCBF高兴。
 		$namesAttached = [
 			$file,
 			$newname,
@@ -794,6 +797,7 @@ class Email
 	 * 设置并返回附件Content-ID。
 	 *
 	 * Useful for attached inline pictures
+	 * 用于附加的内联图片。
 	 *
 	 * @param string $filename
 	 *
@@ -882,6 +886,7 @@ class Email
 
 	/**
 	 * Set Wordwrap
+	 * 设置自动换行
 	 *
 	 * @param boolean $wordWrap
 	 *
@@ -1102,6 +1107,7 @@ class Email
 
 	/**
 	 * Clean Extended Email Address: Joe Smith <joe@smith.com>
+	 * 干净的扩展电子邮件地址：乔·史密斯<joe@smith.com>
 	 *
 	 * @param string|array $email
 	 *
@@ -2446,6 +2452,7 @@ class Email
 
 	/**
 	 * Get Debug Message
+	 * 获取调试信息
 	 *
 	 * @param array $include List of raw data chunks to include in the output
 	 *                       Valid options are: 'headers', 'subject', 'body'
@@ -2457,6 +2464,7 @@ class Email
 		$msg = implode('', $this->debugMessage);
 
 		// Determine which parts of our raw data needs to be printed
+		// 确定需要打印原始数据的哪些部分
 		$rawData = '';
 
 		is_array($include) || $include = [$include]; // @phpstan-ignore-line

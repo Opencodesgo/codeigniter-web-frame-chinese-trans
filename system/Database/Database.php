@@ -69,12 +69,14 @@ class Database
 		}
 
 		// No DB specified? Beat them senseless...
+		// 没有DB指定?打败他们毫无知觉……
 		if (empty($params['DBDriver']))
 		{
 			throw new InvalidArgumentException('You have not selected a database type to connect to.');
 		}
 
 		// Store the connection
+		// 存储连接
 		$this->connections[$alias] = $this->initDriver($params['DBDriver'], 'Connection', $params);
 
 		return $this->connections[$alias];
@@ -93,6 +95,7 @@ class Database
 	public function loadForge(ConnectionInterface $db): object
 	{
 		// Initialize database connection if not exists.
+		// 如果不存在,初始化数据库连接。
 		if (! $db->connID)
 		{
 			$db->initialize();
@@ -114,6 +117,7 @@ class Database
 	public function loadUtils(ConnectionInterface $db): object
 	{
 		// Initialize database connection if not exists.
+		// 如果不存在,初始化数据库连接。
 		if (! $db->connID)
 		{
 			$db->initialize();

@@ -88,6 +88,7 @@ class Model extends BaseModel
 	 * Holds information passed in via 'set'
 	 * so that we can capture it (not the builder)
 	 * and ensure it gets validated first.
+	 * 保存通过“set”传递的信息,这样我们就可以捕获它(而不是builder),并确保它首先得到验证。
 	 *
 	 * @var array
 	 */
@@ -154,6 +155,7 @@ class Model extends BaseModel
 	 * Fetches the row of database from $this->table with a primary key
 	 * matching $id. This methods works only with dbCalls
 	 * This methods works only with dbCalls
+	 * 从$ this - >表获取数据库的行,并使用主键匹配$ id。这种方法只适用于dbcall,这种方法只适用于dbcall。
 	 *
 	 * @param boolean                   $singleton Single or multiple results
 	 * @param array|integer|string|null $id        One primary key or an array of primary keys
@@ -192,6 +194,7 @@ class Model extends BaseModel
 	/**
 	 * Fetches the column of database from $this->table
 	 * This methods works only with dbCalls
+	 * 从$ this - >表获取数据库列,此方法只适用于dbcall。
 	 *
 	 * @param string $columnName Column Name
 	 *
@@ -253,6 +256,7 @@ class Model extends BaseModel
 
 		// Some databases, like PostgreSQL, need order
 		// information to consistently return correct results.
+		// 一些数据库,如PostgreSQL,需要命令/ /信息以一致地返回正确的结果。
 		if ($builder->QBGroupBy && empty($builder->QBOrderBy) && $this->primaryKey)
 		{
 			$builder->orderBy($this->table . '.' . $this->primaryKey, 'asc');
@@ -277,6 +281,7 @@ class Model extends BaseModel
 
 		// Require non empty primaryKey when
 		// not using auto-increment feature
+		// 当不使用自增功能时，要求主键不能为空。
 		if (! $this->useAutoIncrement && empty($data[$this->primaryKey]))
 		{
 			throw DataException::forEmptyPrimaryKey('insert');
@@ -285,6 +290,7 @@ class Model extends BaseModel
 		$builder = $this->builder();
 
 		// Must use the set() method to ensure to set the correct escape flag
+		// 必须使用set()方法来确保设置正确的逃跑标志
 		foreach ($data as $key => $val)
 		{
 			$builder->set($key, $val, $escape[$key] ?? null);
@@ -293,6 +299,7 @@ class Model extends BaseModel
 		$result = $builder->insert();
 
 		// If insertion succeeded then save the insert ID
+		// 如果插入成功，则保存插入ID。
 		if ($result->resultID)
 		{
 			if (! $this->useAutoIncrement)
@@ -329,6 +336,7 @@ class Model extends BaseModel
 			{
 				// Require non empty primaryKey when
 				// not using auto-increment feature
+				// 当不使用自增功能时，要求主键不能为空。
 				if (! $this->useAutoIncrement && empty($row[$this->primaryKey]))
 				{
 					throw DataException::forEmptyPrimaryKey('insertBatch');
@@ -362,6 +370,7 @@ class Model extends BaseModel
 		}
 
 		// Must use the set() method to ensure to set the correct escape flag
+		// 当不使用自增功能时，要求主键不能为空。
 		foreach ($data as $key => $val)
 		{
 			$builder->set($key, $val, $escape[$key] ?? null);
@@ -393,6 +402,7 @@ class Model extends BaseModel
 	 * Deletes a single record from $this->table where $id matches
 	 * the table's primaryKey
 	 * This methods works only with dbCalls
+	 * 从 $this->table 中删除一条记录，其中 $id 与表的 primary key 相匹配。此方法仅适用于 dbCalls。
 	 *
 	 * @param integer|string|array|null $id    The rows primary key(s)
 	 * @param boolean                   $purge Allows overriding the soft deletes setting.
@@ -447,6 +457,7 @@ class Model extends BaseModel
 	 * Permanently deletes all rows that have been marked as deleted
 	 * through soft deletes (deleted = 1)
 	 * This methods works only with dbCalls
+	 * 永久删除所有被软删除标记（deleted = 1）的行。此方法仅适用于 dbCalls。
 	 *
 	 * @return boolean|mixed
 	 */
@@ -588,6 +599,7 @@ class Model extends BaseModel
 		// When $reset === false, the $tempUseSoftDeletes will be
 		// dependant on $useSoftDeletes value because we don't
 		// want to add the same "where" condition for the second time
+		// 当$ reset = = = false时,$ tempUseSoftDeletes将依赖于$ useSoftDeletes值,因为我们不想在第二次添加相同的“where”条件。
 		$this->tempUseSoftDeletes = $reset
 			? $this->useSoftDeletes
 			: ($this->useSoftDeletes ? false : $this->useSoftDeletes);
@@ -611,9 +623,11 @@ class Model extends BaseModel
 	public function builder(?string $table = null)
 	{
 		// Check for an existing Builder
+		// 检查现有的生成器
 		if ($this->builder instanceof BaseBuilder)
 		{
 			// Make sure the requested table matches the builder
+			// 确保所请求的表与生成器匹配
 			if ($table && $this->builder->getTable() !== $table)
 			{
 				return $this->db->table($table);
@@ -625,6 +639,7 @@ class Model extends BaseModel
 		// We're going to force a primary key to exist
 		// so we don't have overly convoluted code,
 		// and future features are likely to require them.
+		// 我们将强制一个主键存在,所以我们没有过于复杂的代码,未来的特性可能需要它们。
 		if (empty($this->primaryKey))
 		{
 			throw ModelException::forNoPrimaryKey(static::class);
@@ -633,6 +648,7 @@ class Model extends BaseModel
 		$table = empty($table) ? $this->table : $table;
 
 		// Ensure we have a good db connection
+		// 确保我们有一个好的db连接
 		if (! $this->db instanceof BaseConnection)
 		{
 			$this->db = Database::connect($this->DBGroup);
@@ -641,6 +657,7 @@ class Model extends BaseModel
 		$builder = $this->db->table($table);
 
 		// Only consider it "shared" if the table is correct
+		// 只有当表正确时才认为它是“共享的”
 		if ($table === $this->table)
 		{
 			$this->builder = $builder;
@@ -695,6 +712,7 @@ class Model extends BaseModel
 	{
 		// When useAutoIncrement feature is disabled check
 		// in the database if given record already exists
+		// 当禁用 useAutoIncrement 功能时，检查数据库中给定记录是否已存在。
 		return parent::shouldUpdate($data) &&
 			($this->useAutoIncrement
 				? true
@@ -792,6 +810,7 @@ class Model extends BaseModel
 		if (method_exists($data, 'toRawArray'))
 		{
 			// Always grab the primary key otherwise updates will fail.
+			// 总是抓取主键，否则更新将失败。
 			if (! empty($properties) && ! empty($this->primaryKey) && ! in_array($this->primaryKey, $properties, true)
 				&& ! empty($data->{$this->primaryKey}))
 			{
@@ -921,6 +940,7 @@ class Model extends BaseModel
 			$properties = $data->toRawArray($onlyChanged);
 
 			// Always grab the primary key otherwise updates will fail.
+			// 总是抓取主键，否则更新将失败。
 			if (! empty($properties) && ! empty($primaryKey) && ! in_array($primaryKey, $properties, true) && ! empty($data->{$primaryKey}))
 			{
 				$properties[$primaryKey] = $data->{$primaryKey};
@@ -935,6 +955,7 @@ class Model extends BaseModel
 
 			// Loop over each property,
 			// saving the name/value in a new array we can return.
+			// 遍历每个属性，将名称和值保存到一个新数组中，以便返回。
 			foreach ($props as $prop)
 			{
 				// Must make protected values accessible.
@@ -944,6 +965,7 @@ class Model extends BaseModel
 		}
 
 		// Convert any Time instances to appropriate $dateFormat
+		// 将任何Time实例转换为适当的$dateFormat
 		if ($properties)
 		{
 			foreach ($properties as $key => $value)

@@ -213,6 +213,7 @@ class ComposerScripts
 			$base = basename(__DIR__) . '/' . static::$basePath . 'Kint';
 
 			// Remove the contents of the previous Kint folder, if any.
+			// 删除前一个Kint文件夹的内容（如果有的话）
 			if (is_dir($base))
 			{
 				static::removeDir($base);

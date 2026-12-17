@@ -59,6 +59,7 @@ class Image extends File
 
 	/**
 	 * The image's mime type, i.e. image/jpeg
+	 * 图像的mime类型,即图像/ jpeg。
 	 *
 	 * @var string
 	 */

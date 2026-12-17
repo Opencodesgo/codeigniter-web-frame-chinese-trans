@@ -102,6 +102,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -109,6 +110,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -224,6 +226,7 @@ class ContentSecurityPolicy
 	 * 在请求中编译并设置适当的标头。
 	 *
 	 * Should be called just prior to sending the response to the user agent.
+	 * 应该在发送对用户代理的响应之前调用。
 	 *
 	 * @param ResponseInterface $response
 	 *
@@ -590,6 +593,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * DRY method to add an string or array to a class property.
+	 * 将字符串或数组添加到类属性的干燥方法
 	 *
 	 * @param string|array $options
 	 * @param string       $target

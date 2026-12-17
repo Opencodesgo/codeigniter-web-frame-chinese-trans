@@ -53,6 +53,7 @@ class AutoloadConfig
 	 * searched for within one or more directories as they would if they
 	 * were being autoloaded through a namespace.
 	 * 类图提供了类名及其在驱动器上确切位置的地图。
+	 * 以这种方式加载的类性能会稍快一些，因为它们无需像通过命名空间自动加载时那样在多个目录中进行搜索。
 	 *
 	 * @var array
 	 */
@@ -70,6 +71,7 @@ class AutoloadConfig
 	 *
 	 * Do not change the name of the CodeIgniter namespace or your application
 	 * will break.
+	 * 请勿更改 CodeIgniter 命名空间的名称，否则您的应用程序将无法正常运行。
 	 *
 	 * @var array
 	 */

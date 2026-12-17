@@ -149,6 +149,7 @@ class Seeder
 		$path = str_replace('.php', '', $class) . '.php';
 
 		// If we have namespaced class, simply try to load it.
+		// 如果我们有命名空间类，只需尝试加载它。
 		if (strpos($class, '\\') !== false)
 		{
 			/**
@@ -168,6 +169,7 @@ class Seeder
 			}
 
 			// Assume the class has the correct namespace
+			// 假设这个类有正确的名称空间
 			// @codeCoverageIgnoreStart
 			$class = APP_NAMESPACE . '\Database\Seeds\\' . $class;
 

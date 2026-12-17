@@ -33,6 +33,7 @@ class MockLanguage extends Language
 	 * Sets the data that should be returned by the
 	 * 'requireFile()' method to allow easy overrides
 	 * during testing.
+	 * 设置应该由“需求文件”返回的数据()在测试过程中允许轻松使用的方法
 	 *
 	 * @param array       $data
 	 * @param string      $file

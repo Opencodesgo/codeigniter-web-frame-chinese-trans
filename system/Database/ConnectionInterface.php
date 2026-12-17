@@ -68,6 +68,7 @@ interface ConnectionInterface
 	 * get that connection. If you pass either alias in and only a single
 	 * connection is present, it must return the sole connection.
 	 * 返回实际的连接对象。如果同时指定了“读取”和“写入”连接，您可以传入其中任意一个术语来获取该连接。
+	 * 如果您传递两个别名并只有一个连接,则必须返回唯一连接。
 	 *
 	 * @param string|null $alias
 	 *
@@ -133,10 +134,12 @@ interface ConnectionInterface
 	 * Orchestrates a query against the database. Queries must use
 	 * Database\Statement objects to store the query and build it.
 	 * This method works with the cache.
-	 * 对数据库执行查询。查询必须使用 Database\Statement 对象来存储和构建查询。此方法支持缓存。
+	 * 对数据库执行查询。查询必须使用 Database\Statement 对象来存储和构建查询。
+	 * 此方法支持缓存。
 	 *
 	 * Should automatically handle different connections for read/write
 	 * queries if needed.
+	 * 如果需要,应该自动处理不同的读写查询连接。
 	 *
 	 * @param string $sql
 	 * @param mixed  ...$binds
@@ -190,6 +193,7 @@ interface ConnectionInterface
 	 *
 	 * Escapes data based on type.
 	 * Sets boolean and null types.
+	 * 基于类型的数据逃脱数据。设置布尔值和null类型。
 	 *
 	 * @param mixed $str
 	 *

@@ -208,6 +208,7 @@ class Filters
 
 				// If the response object was sent back,
 				// then send it and quit.
+				// 如果已返回响应对象，则发送并退出。
 				if ($result instanceof ResponseInterface)
 				{
 					// short circuit - bypass any other filters
@@ -274,6 +275,7 @@ class Filters
 		$this->processFilters($uri);
 
 		// Set the toolbar filter to the last position to be executed
+		// 将工具栏筛选器设置为要执行的最后一个位置
 		if (in_array('toolbar', $this->filters['after'], true) &&
 			($count = count($this->filters['after'])) > 1 &&
 			$this->filters['after'][$count - 1] !== 'toolbar'
@@ -364,6 +366,7 @@ class Filters
 	public function enableFilter(string $name, string $when = 'before')
 	{
 		// Get parameters and clean name
+		// 获取参数和干净的名称
 		if (strpos($name, ':') !== false)
 		{
 			list($name, $params) = explode(':', $name);

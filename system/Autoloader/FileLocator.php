@@ -112,12 +112,14 @@ class FileLocator
 		}
 
 		// if no namespaces matched then quit
+		// 如果没有匹配的名称空间，则退出。
 		if (empty($paths))
 		{
 			return false;
 		}
 
 		// Check each path in the namespace
+		// 检查命名空间中的每个路径
 		foreach ($paths as $path)
 		{
 			// Ensure trailing slash

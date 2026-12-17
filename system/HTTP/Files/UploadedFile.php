@@ -67,6 +67,7 @@ class UploadedFile extends File implements UploadedFileInterface
 	/**
 	 * The error constant of the upload
 	 * (one of PHP's UPLOADERRXXX constants)
+	 * 上传的错误常数(PHP的UPLOADERRXXX常量之一)
 	 *
 	 * @var integer
 	 */
@@ -403,6 +404,7 @@ class UploadedFile extends File implements UploadedFileInterface
 		$fileName   = $fileName ?? $this->getRandomName();
 
 		// Move the uploaded file to a new location.
+		// 将上传的文件移动到一个新的位置
 		$this->move(WRITEPATH . 'uploads/' . $folderName, $fileName);
 
 		return $folderName . $this->name;

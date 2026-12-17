@@ -120,6 +120,7 @@ class Factories
 		else
 		{
 			// Try to locate the class
+			// 试着找到这个类
 			if (! $class = self::locateClass($options, $name))
 			{
 				return null;
@@ -185,9 +186,11 @@ class Factories
 			$files = [$file];
 		}
 		// No namespace? Search for it
+		// 没有命名空间?搜索它
 		else
 		{
 			// Check all namespaces, prioritizing App and modules
+			// 检查所有命名空间，优先考虑App和模块。
 			if (! $files = $locator->search($options['path'] . DIRECTORY_SEPARATOR . $name))
 			{
 				return null;
@@ -248,6 +251,7 @@ class Factories
 	protected static function verifyInstanceOf(array $options, string $name): bool
 	{
 		// Anything without that restriction passes
+		// 任何没有这个限制的东西都可以通过
 		if (! $options['instanceOf'])
 		{
 			return true;
@@ -271,17 +275,20 @@ class Factories
 		$component = strtolower($component);
 
 		// Check for a stored version
+		// 检查是否有存储版本
 		if (isset(self::$options[$component]))
 		{
 			return self::$options[$component];
 		}
 
 		// Handle Config as a special case to prevent logic loops
+		// 将Config作为特殊情况处理，以防止逻辑循环。
 		if ($component === 'config')
 		{
 			$values = self::$configOptions;
 		}
 		// Load values from the best Factory configuration (will include Registrars)
+		// 从最佳工厂配置加载值（将包括注册器）
 		else
 		{
 			$values = config('Factory')->$component ?? [];
@@ -302,9 +309,11 @@ class Factories
 	public static function setOptions(string $component, array $values): array
 	{
 		// Allow the config to replace the component name, to support "aliases"
+		// 允许配置替换组件名称，以支持“别名”。
 		$values['component'] = strtolower($values['component'] ?? $component);
 
 		// Reset this component so instances can be rediscovered with the updated config
+		// 重置此组件，以便可以使用更新后的配置重新发现实例。
 		self::reset($values['component']);
 
 		// If no path was available then use the component
@@ -375,6 +384,7 @@ class Factories
 	public static function getBasename(string $name): string
 	{
 		// Determine the basename
+		// 确定基本名称
 		if ($basename = strrchr($name, '\\'))
 		{
 			return substr($basename, 1);

@@ -83,17 +83,21 @@ class PredisHandler extends BaseHandler
 	{
 		// Try to connect to Redis, if an issue occurs throw a CriticalError exception,
 		// so that the CacheFactory can attempt to initiate the next cache handler.
+		// 尝试连接到 Redis，如果出现问题则抛出 CriticalError 异常，以便 CacheFactory 可以尝试启动下一个缓存处理器。
 		try
 		{
 			// Create a new instance of Predis\Client
+			// 创建Predis\Client的新实例
 			$this->redis = new Client($this->config, ['prefix' => $this->prefix]);
 
 			// Check if the connection is valid by trying to get the time.
+			// 检查连接是否有效,试图获得时间。
 			$this->redis->time();
 		}
 		catch (Exception $e)
 		{
 			// thrown if can't connect to redis server.
+			// 如果不能连接到redis服务器,抛出。
 			throw new CriticalError('Cache: Predis connection refused (' . $e->getMessage() . ').');
 		}
 	}

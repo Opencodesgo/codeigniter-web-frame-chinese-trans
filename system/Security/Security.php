@@ -456,6 +456,7 @@ class Security implements SecurityInterface
 			// We don't necessarily want to regenerate it with
 			// each page load since a page could contain embedded
 			// sub-pages causing this feature to fail
+			// 如果cookie存在,我们将使用它的值。我们不一定想要在页面加载后重新生成它,因为页面可以包含嵌入的子页面,从而导致这个特性失败。
 			if (isset($_COOKIE[$this->cookieName])
 				&& is_string($_COOKIE[$this->cookieName])
 				&& preg_match('#^[0-9a-f]{32}$#iS', $_COOKIE[$this->cookieName]) === 1

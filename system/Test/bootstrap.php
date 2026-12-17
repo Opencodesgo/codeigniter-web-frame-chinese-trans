@@ -58,6 +58,7 @@ defined('COMPOSER_PATH') || define('COMPOSER_PATH', realpath(HOMEPATH . 'vendor/
 defined('VENDORPATH')    || define('VENDORPATH', realpath(HOMEPATH . 'vendor') . DIRECTORY_SEPARATOR);
 
 // Load Common.php from App then System
+// 加载Common.php从AAP
 if (file_exists(APPPATH . 'Common.php'))
 {
 	require_once APPPATH . 'Common.php';
@@ -66,6 +67,7 @@ if (file_exists(APPPATH . 'Common.php'))
 require_once SYSTEMPATH . 'Common.php';
 
 // Set environment values that would otherwise stop the framework from functioning during tests.
+// 设置环境值,否则将在测试期间停止框架的功能。
 if (! isset($_SERVER['app.baseURL']))
 {
 	$_SERVER['app.baseURL'] = 'http://example.com/';

@@ -56,6 +56,7 @@ class Config extends BaseConfig
 	public static function connect($group = null, bool $getShared = true)
 	{
 		// If a DB connection is passed in, just pass it back
+		// 如果传入了DB连接，只需将其传回即可。
 		if ($group instanceof BaseConnection)
 		{
 			return $group;

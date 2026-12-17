@@ -78,6 +78,7 @@ class WincacheHandler extends BaseHandler
 		$data    = wincache_ucache_get($key, $success);
 
 		// Success returned by reference from wincache_ucache_get()
+		// wincache_ucache_get（）引用返回成功
 		return ($success) ? $data : null;
 	}
 

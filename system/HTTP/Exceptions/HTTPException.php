@@ -140,6 +140,7 @@ class HTTPException extends FrameworkException
 
 	/**
 	 * For Response
+	 * 为响应
 	 *
 	 * @param integer $code
 	 *
@@ -152,6 +153,7 @@ class HTTPException extends FrameworkException
 
 	/**
 	 * For Response
+	 * 为响应
 	 *
 	 * @param integer $code
 	 *

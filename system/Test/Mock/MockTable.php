@@ -1,6 +1,6 @@
 <?php
 /**
- * CodeIgniter，测试，模拟，模拟表
+ * CodeIgniter，测试，模拟，模拟表格
  */
 
 /**

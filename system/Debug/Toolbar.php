@@ -94,6 +94,7 @@ class Toolbar
 	public function run(float $startTime, float $totalTime, RequestInterface $request, ResponseInterface $response): string
 	{
 		// Data items used within the view.
+		// 视图中使用的数据项
 		$data['url']             = current_url();
 		$data['method']          = $request->getMethod(true);
 		$data['isAJAX']          = $request->isAJAX();
@@ -130,6 +131,7 @@ class Toolbar
 			foreach ($_SESSION as $key => $value)
 			{
 				// Replace the binary data with string to avoid json_encode failure.
+				// 用string替换二进制数据以避免json_encode失败
 				if (is_string($value) && preg_match('~[^\x20-\x7E\t\r\n]~', $value))
 				{
 					$value = 'binary data';
@@ -316,6 +318,7 @@ class Toolbar
 			$response = $response ?? Services::response();
 
 			// Disable the toolbar for downloads
+			// 禁用下载工具栏
 			if ($response instanceof DownloadResponse)
 			{
 				return;
@@ -347,6 +350,7 @@ class Toolbar
 			// Non-HTML formats should not include the debugbar
 			// then we send headers saying where to find the debug data
 			// for this response
+			// 非HTML格式不应包含调试栏，因此我们发送头部信息，告知用户在此响应中查找调试数据的位置。
 			if ($request->isAJAX() || strpos($format, 'html') === false)
 			{
 				$response->setHeader('Debugbar-Time', "$time")

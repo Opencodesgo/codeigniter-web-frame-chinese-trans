@@ -107,6 +107,7 @@ class Encryption
 		$this->digest = $config->digest ?? 'SHA512';
 
 		// Map what we have installed
+		// 映射我们已经安装的
 		$this->handlers = [
 			'OpenSSL' => extension_loaded('openssl'),
 			// the SodiumHandler uses some API (like sodium_pad) that is available only on v1.0.14+
@@ -148,6 +149,7 @@ class Encryption
 		}
 
 		// Check for an unknown driver
+		// 检查是否有未知的驱动
 		if (! in_array($this->driver, $this->drivers, true))
 		{
 			throw EncryptionException::forUnKnownHandler($this->driver);
@@ -159,6 +161,7 @@ class Encryption
 		}
 
 		// Derive a secret key for the encrypter
+		// 为加密器派生一个秘密密钥
 		$this->hmacKey = bin2hex(\hash_hkdf($this->digest, $this->key));
 
 		$handlerName     = 'CodeIgniter\\Encryption\\Handlers\\' . $this->driver . 'Handler';

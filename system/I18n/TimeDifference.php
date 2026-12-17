@@ -81,6 +81,7 @@ class TimeDifference
 
 	/**
 	 * Hours.
+	 * 小时
 	 *
 	 * @var integer
 	 */
@@ -88,6 +89,7 @@ class TimeDifference
 
 	/**
 	 * Minutes.
+	 * 分钟
 	 *
 	 * @var integer
 	 */

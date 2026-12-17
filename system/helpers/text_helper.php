@@ -313,10 +313,12 @@ if (! function_exists('highlight_code'))
 	{
 		/* The highlight string function encodes and highlights
 		 * brackets so we need them to start raw.
+		 * 高亮字符串函数会编码并突出显示括号，因此我们需要以原始形式开头。
 		 *
 		 * Also replace any existing PHP tags to temporary markers
 		 * so they don't accidentally break the string out of PHP,
 		 * and thus, thwart the highlighting.
+		 * 因此，将现有的 PHP 标签替换为临时标记，以防止它们意外导致字符串脱离 PHP，从而避免高亮功能失效。
 		 */
 		$str = str_replace([
 			'&lt;',

@@ -86,6 +86,7 @@ class BaseBuilder
 
 	/**
 	 * QB HAVING data
+	 * QB数据
 	 *
 	 * @var array
 	 */
@@ -93,6 +94,7 @@ class BaseBuilder
 
 	/**
 	 * QB keys
+	 * QB主键
 	 *
 	 * @var array
 	 */
@@ -437,6 +439,7 @@ class BaseBuilder
 	 * 选择最大。
 	 *
 	 * Generates a SELECT MAX(field) portion of a query
+	 * 生成查询的SELECT MAX（字段）部分。
 	 *
 	 * @param string $select The field
 	 * @param string $alias  An alias
@@ -452,9 +455,10 @@ class BaseBuilder
 
 	/**
 	 * Select Min
-	 * 选择最小
+	 * 选择最小。
 	 *
 	 * Generates a SELECT MIN(field) portion of a query
+	 * 生成查询的SELECT MIN（字段）部分。
 	 *
 	 * @param string $select The field
 	 * @param string $alias  An alias
@@ -470,8 +474,10 @@ class BaseBuilder
 
 	/**
 	 * Select Average
+	 * 选择平均。
 	 *
 	 * Generates a SELECT AVG(field) portion of a query
+	 * 生成查询的SELECT AVG（字段）部分。
 	 *
 	 * @param string $select The field
 	 * @param string $alias  An alias
@@ -487,8 +493,10 @@ class BaseBuilder
 
 	/**
 	 * Select Sum
+	 * 选择求和。
 	 *
 	 * Generates a SELECT SUM(field) portion of a query
+	 * 生成查询的SELECT SUM（字段）部分。
 	 *
 	 * @param string $select The field
 	 * @param string $alias  An alias
@@ -651,6 +659,7 @@ class BaseBuilder
 
 				// Extract any aliases that might exist. We use this information
 				// in the protectIdentifiers to know whether to add a table prefix
+				// 提取可能存在的任何别名。我们使用这些信息来判断是否需要在保护标识符中添加表前缀。
 				$this->trackAliases($val);
 
 				$this->QBFrom[] = $this->db->protectIdentifiers($val, true, null, false);
@@ -664,8 +673,10 @@ class BaseBuilder
 
 	/**
 	 * JOIN
+	 * 连接。
 	 *
 	 * Generates the JOIN portion of the query
+	 * 生成查询的JOIN部分。
 	 *
 	 * @param string  $table
 	 * @param string  $cond   The join condition
@@ -692,6 +703,7 @@ class BaseBuilder
 
 		// Extract any aliases that might exist. We use this information
 		// in the protectIdentifiers to know whether to add a table prefix
+		// 提取可能存在的任何别名。我们使用这些信息来判断是否需要在保护标识符中添加表前缀。
 		$this->trackAliases($table);
 
 		is_bool($escape) || $escape = $this->db->protectIdentifiers;
@@ -707,6 +719,7 @@ class BaseBuilder
 		else
 		{
 			// Split multiple conditions
+			// 分裂多条件
 			if (preg_match_all('/\sAND\s|\sOR\s/i', $cond, $joints, PREG_OFFSET_CAPTURE))
 			{
 				$conditions = [];
@@ -739,12 +752,14 @@ class BaseBuilder
 		}
 
 		// Do we want to escape the table name?
+		// 我们想要逃离表名吗?
 		if ($escape === true)
 		{
 			$table = $this->db->protectIdentifiers($table, true, null, false);
 		}
 
 		// Assemble the JOIN statement
+		// 组装JOIN语句
 		$this->QBJoin[] = $join = $type . 'JOIN ' . $table . $cond;
 
 		return $this;
@@ -776,6 +791,7 @@ class BaseBuilder
 	 *
 	 * Generates the WHERE portion of the query.
 	 * Separates multiple calls with 'OR'.
+	 * 生成查询的部分。将多个通话与“或”分开。
 	 *
 	 * @param mixed   $key
 	 * @param mixed   $value
@@ -814,6 +830,7 @@ class BaseBuilder
 		}
 
 		// If the escape value was not set will base it on the global setting
+		// 如果不确定逃逸值,将在全局设置中建立。
 		is_bool($escape) || $escape = $this->db->protectIdentifiers;
 
 		foreach ($key as $k => $v)
@@ -923,6 +940,7 @@ class BaseBuilder
 	 *
 	 * Generates a WHERE field NOT IN('item', 'item') SQL query,
 	 * joined with 'AND' if appropriate.
+	 * 如果适当,生成一个字段不IN(“item”、“item”)SQL查询的地方。
 	 *
 	 * @param string               $key    The field to search
 	 * @param array|string|Closure $values The values searched on, or anonymous function with subquery
@@ -1260,6 +1278,7 @@ class BaseBuilder
 
 	/**
 	 * OR NOT LIKE with HAVING clause
+	 * 或NOT LIKE with HAVING从句。
 	 *
 	 * Generates a NOT LIKE portion of the query.
 	 * Separates multiple calls with 'OR'.
@@ -1280,6 +1299,7 @@ class BaseBuilder
 
 	/**
 	 * Internal LIKE
+	 * 内部LIKE
 	 *
 	 * @used-by like()
 	 * @used-by orLike()
@@ -1342,6 +1362,7 @@ class BaseBuilder
 			$likeStatement = $this->_like_statement($prefix, $k, $not, $bind, $insensitiveSearch);
 
 			// some platforms require an escape sequence definition for LIKE wildcards
+			// 有些平台需要对LIKE通配符定义转义序列
 			if ($escape === true && $this->db->likeEscapeStr !== '')
 			{
 				$likeStatement .= sprintf($this->db->likeEscapeStr, $this->db->likeEscapeChar);
@@ -1630,8 +1651,10 @@ class BaseBuilder
 
 	/**
 	 * HAVING
+	 * 具有
 	 *
 	 * Separates multiple calls with 'AND'.
+	 * 用“AND”分隔多个调用。
 	 *
 	 * @param string|array $key
 	 * @param mixed        $value
@@ -1648,6 +1671,7 @@ class BaseBuilder
 
 	/**
 	 * OR HAVING
+	 * 有HAVING。
 	 *
 	 * Separates multiple calls with 'OR'.
 	 *
@@ -1666,6 +1690,7 @@ class BaseBuilder
 
 	/**
 	 * ORDER BY
+	 * 排序语句
 	 *
 	 * @param string  $orderBy
 	 * @param string  $direction ASC, DESC or RANDOM
@@ -2504,8 +2529,10 @@ class BaseBuilder
 
 	/**
 	 * UPDATE
+	 * 更新。
 	 *
 	 * Compiles an update string and runs the query.
+	 * 编译更新字符串并运行查询。
 	 *
 	 * @param array   $set   An associative array of update values
 	 * @param mixed   $where
@@ -2568,8 +2595,10 @@ class BaseBuilder
 
 	/**
 	 * Update statement
+	 * 更新语句。
 	 *
 	 * Generates a platform-specific update string from the supplied data
+	 * 从提供的数据生成特定于平台的更新字符串。
 	 *
 	 * @param string $table  the Table name
 	 * @param array  $values the Update data
@@ -2857,8 +2886,10 @@ class BaseBuilder
 
 	/**
 	 * Truncate statement
+	 * 截断声明。
 	 *
 	 * Generates a platform-specific truncate string from the supplied data
+	 * 从提供的数据生成特定于平台的截断字符串。
 	 *
 	 * If the database does not support the truncate() command,
 	 * then this method maps to 'DELETE FROM table'
@@ -2895,8 +2926,10 @@ class BaseBuilder
 
 	/**
 	 * Delete
+	 * 删除。
 	 *
 	 * Compiles a delete string and runs the query
+	 * 编译删除字符串并运行查询。
 	 *
 	 * @param mixed   $where     The where clause
 	 * @param integer $limit     The limit clause
@@ -2997,6 +3030,7 @@ class BaseBuilder
 	 * 删除语句。
 	 *
 	 * Generates a platform-specific delete string from the supplied data
+	 * 从提供的数据生成特定于平台的删除字符串。
 	 *
 	 * @param string $table The table name
 	 *
@@ -3011,8 +3045,10 @@ class BaseBuilder
 
 	/**
 	 * Track Aliases
+	 * 跟踪别名。
 	 *
 	 * Used to track SQL statements written with aliased tables.
+	 * 用于跟踪使用别名表编写的SQL语句。
 	 *
 	 * @param string|array $table The table to inspect
 	 *
@@ -3031,12 +3067,14 @@ class BaseBuilder
 
 		// Does the string contain a comma?  If so, we need to separate
 		// the string into discreet statements
+		// 字符串中包含逗号吗？如果包含，我们需要将字符串拆分为独立的语句。
 		if (strpos($table, ',') !== false)
 		{
 			return $this->trackAliases(explode(',', $table));
 		}
 
 		// if a table alias is used we can recognize it by a space
+		// 如果使用表别名，我们可以通过一个空格来识别它。
 		if (strpos($table, ' ') !== false)
 		{
 			// if the alias is written with the AS keyword, remove it
@@ -3127,6 +3165,7 @@ class BaseBuilder
 	 *
 	 * Checks if the ignore option is supported by
 	 * the Database Driver for the specific statement.
+	 * 检查数据库驱动程序是否支持特定语句的忽略选项。
 	 *
 	 * @param string $statement
 	 *
@@ -3150,6 +3189,7 @@ class BaseBuilder
 
 	/**
 	 * Compile WHERE, HAVING statements
+	 * 编译WHERE， HAVING语句。
 	 *
 	 * Escapes identifiers in WHERE and HAVING statements at execution time.
 	 *
@@ -3379,6 +3419,7 @@ class BaseBuilder
 
 	/**
 	 * Is literal
+	 * 是字面意思。
 	 *
 	 * Determines if a string represents a literal value or a field name
 	 *
@@ -3482,6 +3523,7 @@ class BaseBuilder
 
 	/**
 	 * Resets the query builder "write" values.
+	 * 重置查询生成器“write”值。
 	 *
 	 * Called by the insert() update() insertBatch() updateBatch() and delete() functions
 	 */

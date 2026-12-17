@@ -154,6 +154,7 @@ class Forge
 
 	/**
 	 * RENAME TABLE statement
+	 * RENAME TABLE语句
 	 *
 	 * @var string|false
 	 */
@@ -161,6 +162,7 @@ class Forge
 
 	/**
 	 * UNSIGNED support
+	 * 无符号支持
 	 *
 	 * @var boolean|array
 	 */
@@ -168,6 +170,7 @@ class Forge
 
 	/**
 	 * NULL value representation in CREATE/ALTER TABLE statements
+	 * 在CREATE/ALTER TABLE语句中表示NULL值
 	 *
 	 * @var string
 	 */
@@ -621,6 +624,7 @@ class Forge
 		$columns .= $this->_processForeignKeys($table);
 
 		// Are indexes created from within the CREATE TABLE statement? (e.g. in MySQL)
+		// 是创建表语句中创建的索引吗?(如MySQL)
 		if ($this->createTableKeys === true)
 		{
 			$indexes = $this->_processIndexes($table);
@@ -631,6 +635,7 @@ class Forge
 		}
 
 		// createTableStr will usually have the following format: "%s %s (%s\n)"
+		// createTableStr通常有以下格式:"%s %s (%s\n)"
 		$sql = sprintf($this->createTableStr . '%s', $sql, $this->db->escapeIdentifiers($table), $columns,
 			$this->_createTableAttributes($attributes));
 
@@ -706,6 +711,7 @@ class Forge
 		$this->db->enableForeignKeyChecks();
 
 		// Update table list cache
+		// 更新表列表缓存
 		if ($query && ! empty($this->db->dataCache['table_names']))
 		{
 			$key = array_search(strtolower($this->db->DBPrefix . $tableName),
@@ -818,6 +824,7 @@ class Forge
 	public function addColumn(string $table, $field): bool
 	{
 		// Work-around for literal column definitions
+		// 用于文字列定义的工作
 		is_array($field) || $field = [$field]; // @phpstan-ignore-line
 
 		foreach (array_keys($field) as $k)
@@ -891,6 +898,7 @@ class Forge
 	public function modifyColumn(string $table, $field): bool
 	{
 		// Work-around for literal column definitions
+		// 用于文字列定义的工作
 		is_array($field) || $field = [$field]; // @phpstan-ignore-line
 
 		foreach (array_keys($field) as $k)
@@ -946,6 +954,7 @@ class Forge
 		$sql = 'ALTER TABLE ' . $this->db->escapeIdentifiers($table) . ' ';
 
 		// DROP has everything it needs now.
+		// 你现在需要什么东西了
 		if ($alterType === 'DROP')
 		{
 			if (is_string($fields))

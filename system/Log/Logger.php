@@ -138,6 +138,7 @@ class Logger implements LoggerInterface
 
 		// Now convert loggable levels to strings.
 		// We only use numbers to make the threshold setting convenient for users.
+		// 现在将可计算的级别转换为字符串。我们只使用数字来使用户的阈值设置方便。
 		if ($this->loggableLevels)
 		{
 			$temp = [];
@@ -159,6 +160,7 @@ class Logger implements LoggerInterface
 
 		// Save the handler configuration for later.
 		// Instances will be created on demand.
+		// 保存处理程序配置稍后。实例将按需求创建。
 		$this->handlerConfig = $config->handlers;
 
 		$this->cacheLogs = $debug;

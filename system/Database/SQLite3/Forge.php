@@ -74,6 +74,7 @@ class Forge extends BaseForge
 	{
 		// In SQLite, a database is created when you connect to the database.
 		// We'll return TRUE so that an error isn't generated.
+		// 在SQLite中,数据库是在连接到数据库时创建的。我们将返回TRUE,这样就不会生成错误。
 		return true;
 	}
 
@@ -91,6 +92,7 @@ class Forge extends BaseForge
 	public function dropDatabase(string $dbName): bool
 	{
 		// In SQLite, a database is dropped when we delete a file
+		// 在SQLite中,当我们删除一个文件时,数据库就会被删除。
 		if (! is_file($dbName))
 		{
 			if ($this->db->DBDebug)
@@ -102,6 +104,7 @@ class Forge extends BaseForge
 		}
 
 		// We need to close the pseudo-connection first
+		// 我们需要先关闭伪连接
 		$this->db->close();
 		if (! @unlink($dbName))
 		{

@@ -203,6 +203,7 @@ class BaseConfig
 		foreach (static::$registrars as $callable)
 		{
 			// ignore non-applicable registrars
+			// 忽略不适用的注册商
 			if (! method_exists($callable, $shortName))
 			{
 				// @codeCoverageIgnoreStart

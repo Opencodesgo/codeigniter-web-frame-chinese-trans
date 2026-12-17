@@ -176,6 +176,7 @@ class Forge extends BaseForge
 	protected function _attributeType(array &$attributes)
 	{
 		// Reset field lengths for data types that don't support it
+		// 重置不支持字段长度的数据类型的字段长度
 		if (isset($attributes['CONSTRAINT']) && stripos($attributes['TYPE'], 'int') !== false)
 		{
 			$attributes['CONSTRAINT'] = null;

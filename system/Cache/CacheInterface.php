@@ -16,7 +16,7 @@ namespace CodeIgniter\Cache;
 
 /**
  * Cache interface
- * 缓存接口
+ * 缓存接口。
  */
 interface CacheInterface
 {

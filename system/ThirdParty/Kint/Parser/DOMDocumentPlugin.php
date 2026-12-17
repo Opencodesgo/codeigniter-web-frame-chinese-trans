@@ -242,6 +242,7 @@ class DOMDocumentPlugin extends Plugin
         }
 
         // Set the children
+		// 设置子项
         if ($childNodes) {
             $c = new Representation('Children');
 
@@ -254,6 +255,7 @@ class DOMDocumentPlugin extends Plugin
             } else {
                 foreach ($childNodes->contents as $index => $node) {
                     // Shortcircuit text nodes to plain strings
+					// 将文本节点短路为纯字符串
                     if ('DOMText' === $node->classname || 'DOMComment' === $node->classname) {
                         $node = self::textualNodeToString($node);
 

@@ -22,6 +22,7 @@ use CodeIgniter\Validation\FormatRules;
  *
  * Additional methods to make a PSR-7 Request class
  * compliant with the framework's own RequestInterface.
+ * 额外的方法可以使PSR-7请求类符合框架自己的请求器。
  *
  * @see https://github.com/php-fig/http-message/blob/master/src/RequestInterface.php
  */
@@ -133,6 +134,7 @@ trait RequestTrait
 					}
 
 					// Convert the REMOTE_ADDR IP address to binary, if needed
+					// 如果需要,将REMOTE_ADDR IP地址转换为二进制。
 					if (! isset($ip, $sprintf))
 					{
 						if ($separator === ':')
@@ -274,6 +276,7 @@ trait RequestTrait
 		}
 
 		// Null filters cause null values to return.
+		// Null过滤器导致Null值返回
 		if (is_null($filter))
 		{
 			$filter = FILTER_DEFAULT;
@@ -294,6 +297,7 @@ trait RequestTrait
 		}
 
 		// allow fetching multiple keys at once
+		// 允许同时获取多个键
 		if (is_array($index))
 		{
 			$output = [];
@@ -307,6 +311,7 @@ trait RequestTrait
 		}
 
 		// Does the index contain array notation?
+		// 索引是否包含数组符号?
 		if (($count = preg_match_all('/(?:^[^\[]+)|\[[^]]*\]/', $index, $matches)) > 1)
 		{
 			$value = $this->globals[$method];

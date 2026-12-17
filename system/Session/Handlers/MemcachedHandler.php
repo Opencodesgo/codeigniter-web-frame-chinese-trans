@@ -333,6 +333,7 @@ class MemcachedHandler extends BaseHandler
 		}
 
 		// 30 attempts to obtain a lock, in case another request already has it
+		// 30试图获得锁,以防另一个请求已经有了。
 		$lockKey = $this->keyPrefix . $sessionID . ':lock';
 		$attempt = 0;
 

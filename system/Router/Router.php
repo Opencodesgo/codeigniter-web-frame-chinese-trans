@@ -151,6 +151,7 @@ class Router implements RouterInterface
 
 		// If we cannot find a URI to match against, then
 		// everything runs off of it's default settings.
+		// 如果我们找不到一个URI来匹配,那么所有的东西都是默认设置的。
 		if ($uri === null || $uri === '')
 		{
 			return strpos($this->controller, '\\') === false
@@ -177,6 +178,7 @@ class Router implements RouterInterface
 		// Still here? Then we can try to match the URI against
 		// Controllers/directories, but the application may not
 		// want this, like in the case of API's.
+		// 还在这里吗?然后我们可以尝试将URI与控制器/目录相匹配,但是应用程序可能不想要这个,就像API的例子一样。
 		if (! $this->collection->shouldAutoRoute())
 		{
 			throw new PageNotFoundException("Can't find a route for '{$uri}'.");
@@ -236,6 +238,7 @@ class Router implements RouterInterface
 	/**
 	 * Returns the 404 Override settings from the Collection.
 	 * If the override is a string, will split to controller/index array.
+	 * 返回来自集合的404覆盖设置。如果重写是一个字符串,则将拆分为控制器/索引数组。
 	 */
 	public function get404Override()
 	{
@@ -278,6 +281,7 @@ class Router implements RouterInterface
 	/**
 	 * Returns the name of the sub-directory the controller is in,
 	 * if any. Relative to APPPATH.'Controllers'.
+	 * 返回控制器的子目录的名称,如果有的话。相对于APPPATH。“控制器”。
 	 *
 	 * Only used when auto-routing is turned on.
 	 *
@@ -620,6 +624,7 @@ class Router implements RouterInterface
 
 		// Loop through our segments and return as soon as a controller
 		// is found or when such a directory doesn't exist
+		// 循环通过我们的片段,一旦控制器被发现或者当这样的目录不存在时返回。
 		while ($c-- > 0)
 		{
 			$test = $this->directory . ucfirst($this->translateURIDashes === true ? str_replace('-', '_', $segments[0]) : $segments[0]);
@@ -634,6 +639,7 @@ class Router implements RouterInterface
 		}
 
 		// This means that all segments were actually directories
+		// 这意味着所有的部分都是目录
 		return $segments;
 	}
 

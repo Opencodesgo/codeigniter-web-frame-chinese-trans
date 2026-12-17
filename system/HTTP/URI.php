@@ -547,6 +547,7 @@ class URI
 	{
 		// The segment should treat the array as 1-based for the user
 		// but we still have to deal with a zero-based array.
+		// 该段应该将数组作为基于1为用户的,但我们仍然需要处理一个基于零的数组。
 		$number -= 1;
 
 		if ($number > count($this->segments) && ! $this->silent)
@@ -571,6 +572,7 @@ class URI
 	{
 		// The segment should treat the array as 1-based for the user
 		// but we still have to deal with a zero-based array.
+		// 该段应该将数组作为基于1为用户的,但我们仍然需要处理一个基于零的数组。
 		$number -= 1;
 
 		if ($number > count($this->segments) + 1)
@@ -614,6 +616,7 @@ class URI
 		// If hosted in a sub-folder, we will have additional
 		// segments that show up prior to the URI path we just
 		// grabbed from the request, so add it on if necessary.
+		// 如果在一个子文件夹中托管,我们将会有更多的部分在我们刚从请求中抓取的URI路径之前出现,如果需要的话,请添加它。
 		$config   = config(App::class);
 		$baseUri  = new self($config->baseURL);
 		$basePath = trim($baseUri->getPath(), '/') . '/';
@@ -720,6 +723,7 @@ class URI
 	 *
 	 * Because of the large number of valid schemes we cannot limit this
 	 * to only http or https.
+	 * 由于大量有效的方案,我们不能只限制http或https。
 	 *
 	 * @see https://www.iana.org/assignments/uri-schemes/uri-schemes.xhtml
 	 *
@@ -1007,6 +1011,7 @@ class URI
 
 		// Decode/normalize percent-encoded chars so
 		// we can always have matching for Routes, etc.
+		// 解码/规范百分比编码的chars,这样我们就可以一直匹配路由,等等。
 		$path = urldecode($path);
 
 		// Remove dot segments
@@ -1090,6 +1095,7 @@ class URI
 		}
 
 		// Populate our segments array
+		// 填充我们的段数组
 		if (isset($parts['path']) && $parts['path'] !== '')
 		{
 			$tempPath = trim($parts['path'], '/');
@@ -1178,6 +1184,7 @@ class URI
 	/**
 	 * Given 2 paths, will merge them according to rules set out in RFC 2986,
 	 * Section 5.2
+	 * 给定2条路径,根据RFC 2986第5.2节规定的规则合并它们。
 	 *
 	 * @see http://tools.ietf.org/html/rfc3986#section-5.2.3
 	 *
@@ -1212,6 +1219,7 @@ class URI
 	 * Used when resolving and merging paths to correctly interpret and
 	 * remove single and double dot segments from the path per
 	 * RFC 3986 Section 5.2.4
+	 * 在解决和合并路径正确解释和删除单个和双点段的过程中使用,从第3986第5.2.4部分的路径。
 	 *
 	 * @see http://tools.ietf.org/html/rfc3986#section-5.2.4
 	 *
@@ -1241,6 +1249,8 @@ class URI
 		// RFC, but matches most cases and is pretty
 		// much what Guzzle uses. Should be good enough
 		// for almost every real use case.
+		// 这并不是RFC的完美表现,但与大多数情况相比,是很有可能的。
+		// 对于几乎每一个实际的用例都应该足够好。
 		foreach ($input as $segment)
 		{
 			if ($segment === '..')
@@ -1259,12 +1269,14 @@ class URI
 		if ($output !== '/')
 		{
 			// Add leading slash if necessary
+			// 如果需要的话,加一条领先的斜杠。
 			if (strpos($path, '/') === 0)
 			{
 				$output = '/' . $output;
 			}
 
 			// Add trailing slash if necessary
+			// 如果需要的话,添加拖杠。
 			if (substr($path, -1, 1) === '/')
 			{
 				$output .= '/';

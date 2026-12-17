@@ -236,6 +236,7 @@ abstract class CIDatabaseTestCase extends CIUnitTestCase
 	/**
 	 * Takes care of any required cleanup after the test, like
 	 * removing any rows inserted via $this->hasInDatabase()
+	 * 在测试结束后处理任何需要的清理,比如通过$ this - > hasInDatabase()删除任何插入的行。
 	 */
 	protected function tearDown(): void
 	{
@@ -291,6 +292,7 @@ abstract class CIDatabaseTestCase extends CIUnitTestCase
 		}
 
 		// If no namespace was specified then rollback all
+		// 如果没有指定名称空间,则返回所有内容。
 		if (empty($this->namespace))
 		{
 			$this->migrations->setNamespace(null);
@@ -298,6 +300,7 @@ abstract class CIDatabaseTestCase extends CIUnitTestCase
 		}
 
 		// Regress each specified namespace
+		// 返回每个指定的命名空间
 		else
 		{
 			$namespaces = is_array($this->namespace) ? $this->namespace : [$this->namespace];
@@ -322,6 +325,7 @@ abstract class CIDatabaseTestCase extends CIUnitTestCase
 		}
 
 		// If no namespace was specified then migrate all
+		// 如果没有指定名称空间，则迁移所有名称空间。
 		if (empty($this->namespace))
 		{
 			$this->migrations->setNamespace(null);
@@ -329,6 +333,7 @@ abstract class CIDatabaseTestCase extends CIUnitTestCase
 			self::$doneMigration = true;
 		}
 		// Run migrations for each specified namespace
+		// 为每个指定的命名空间运行迁移
 		else
 		{
 			$namespaces = is_array($this->namespace) ? $this->namespace : [$this->namespace];

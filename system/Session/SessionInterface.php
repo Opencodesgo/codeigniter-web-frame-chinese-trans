@@ -113,6 +113,8 @@ interface SessionInterface
 	 * key/value pairs for flashdata properties.
 	 * Otherwise, it is interpreted as the identifier of a specific
 	 * flashdata property, with $value containing the property value.
+	 * 如果$ data是一个数组,则将它解释为flashdata属性的键/值对的关联数组。
+	 * 否则,它被解释为一个特定的flashdata属性的标识符,其值包含属性值。
 	 *
 	 * @param string|array $data  Property identifier or associative array of properties
 	 * @param string|array $value Property value if $data is a scalar

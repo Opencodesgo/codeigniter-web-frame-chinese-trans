@@ -206,6 +206,7 @@ class Rules
 		list($field, $ignoreField, $ignoreValue) = array_pad(explode(',', $field), 3, null);
 
 		// Break the table and field apart
+		// 将表和字段分开
 		sscanf($field, '%[^.].%[^.]', $table, $field);
 
 		$db = Database::connect($data['DBGroup'] ?? null);
@@ -393,6 +394,7 @@ class Rules
 		// If the field is present we can safely assume that
 		// the field is here, no matter whether the corresponding
 		// search field is present or not.
+		// 如果字段存在，我们就可以安全地假设该字段在此处，无论对应的搜索字段是否存在。
 		$present = $this->required($str ?? '');
 
 		if ($present)
@@ -403,6 +405,7 @@ class Rules
 		// Still here? Then we fail this test if
 		// any of the fields are present in $data
 		// as $fields is the lis
+		// 还在吗？如果 $data 中的任何字段都存在于 $fields 列表中，那么我们就会失败这个测试。
 		$requiredFields = [];
 
 		foreach ($fields as $field)
@@ -448,6 +451,7 @@ class Rules
 		// If the field is present we can safely assume that
 		// the field is here, no matter whether the corresponding
 		// search field is present or not.
+		// 如果字段存在，我们就可以安全地假设该字段在此处，无论对应的搜索字段是否存在。
 		$present = $this->required($str ?? '');
 
 		if ($present)

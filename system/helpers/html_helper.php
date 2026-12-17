@@ -86,12 +86,14 @@ if (! function_exists('_list'))
 	function _list(string $type = 'ul', $list = [], $attributes = '', int $depth = 0): string
 	{
 		// Set the indentation based on the depth
+		// 根据深度设置缩进
 		$out = str_repeat(' ', $depth)
 				// Write the opening list tag
 				. '<' . $type . stringify_attributes($attributes) . ">\n";
 
 		// Cycle through the list elements.  If an array is
 		// encountered we will recursively call _list()
+		// 遍历列表中的元素。如果遇到数组，我们将递归调用 _list()
 
 		static $_last_list_item = '';
 		foreach ($list as $key => $val)
@@ -255,6 +257,7 @@ if (! function_exists('script_tag'))
 	 * 脚本。
 	 *
 	 * Generates link to a JS file
+	 * 生成到JS文件的链接。
 	 *
 	 * @param mixed   $src       Script source or an array
 	 * @param boolean $indexPage Should indexPage be added to the JS path

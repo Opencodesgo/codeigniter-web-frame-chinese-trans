@@ -52,6 +52,7 @@ interface UploadedFileInterface
 	 * $targetPath可以是绝对路径，也可以是相对路径。
 	 *
 	 * The original file MUST be removed on completion.
+	 * 原始文件必须在完成时删除。
 	 *
 	 * If this method is called more than once, any subsequent calls MUST raise
 	 * an exception.
@@ -81,6 +82,7 @@ interface UploadedFileInterface
 	 * Returns whether the file has been moved or not. If it has,
 	 * the move() method will not work and certain properties, like
 	 * the tempName, will no longer be available.
+	 * 返回文件是否已移动。
 	 *
 	 * @return boolean
 	 */

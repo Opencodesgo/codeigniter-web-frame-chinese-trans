@@ -349,6 +349,7 @@ class CURLRequest extends Request
 		{
 			// Convert from the milliseconds passed in
 			// to the seconds that sleep requires.
+			// 从毫秒传递到睡眠需要的时间转换
 			$this->delay = (float) $options['delay'] / 1000;
 			unset($options['delay']);
 		}
@@ -413,6 +414,7 @@ class CURLRequest extends Request
 	public function send(string $method, string $url)
 	{
 		// Reset our curl options so we're on a fresh slate.
+		// 重置我们的旋度选项,所以我们在新的石板上。
 		$curlOptions = [];
 
 		if (! empty($this->config['query']) && is_array($this->config['query']))
@@ -830,6 +832,7 @@ class CURLRequest extends Request
 		curl_setopt_array($ch, $curlOptions);
 
 		// Send the request and wait for a response.
+		// 发送请求并等待响应
 		$output = curl_exec($ch);
 
 		if ($output === false)

@@ -145,6 +145,8 @@ class Table
 	 * to finalize the action. It creates a temp table, creates the new
 	 * table with modifications, and copies the data over to the new table.
 	 * Resets the connection dataCache to be sure changes are collected.
+	 * 从“fromTable”和任何动作之后调用,比如“dropColumn”等,来完成操作。
+	 * 它创建一个临时表,用修改创建新表,并将数据复制到新表。重新设置连接dataCache以确定更改。
 	 *
 	 * @return boolean
 	 */
@@ -247,6 +249,7 @@ class Table
 			}
 
 			// The column name should be the first thing in the constraint name
+			// 列名应该是约束名中的第一件
 			if (strpos($this->foreignKeys[$i]->constraint_name, $column) !== 0)
 			{
 				continue;
@@ -270,6 +273,7 @@ class Table
 		$this->db->resetDataCache();
 
 		// Handle any modified columns.
+		// 处理任何修改的列
 		$fields = [];
 		foreach ($this->fields as $name => $field)
 		{

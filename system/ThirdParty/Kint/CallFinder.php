@@ -189,6 +189,7 @@ class CallFinder
             }
 
             // Store the last real tokens for later
+			// 存储最后一个真正的令牌以备以后使用
             if (isset(self::$ignore[$token[0]])) {
                 continue;
             }
@@ -196,11 +197,13 @@ class CallFinder
             $prev_tokens = array($prev_tokens[1], $prev_tokens[2], $token);
 
             // Check if it's the right type to be the function we're looking for
+			// 检查它是否是我们要找的函数的正确类型
             if (T_STRING !== $token[0] || \strtolower($token[1]) !== $function) {
                 continue;
             }
 
             // Check if it's a function call
+			// 检查它是否是一个函数调用
             $nextReal = self::realTokenIndex($tokens, $index);
             if (!isset($nextReal, $tokens[$nextReal]) || '(' !== $tokens[$nextReal]) {
                 continue;
@@ -248,6 +251,7 @@ class CallFinder
                 }
 
                 // If it's a token that makes us to up a level, increase the depth
+				// 如果这是一个令我们达到水平的令牌,增加深度。
                 if (isset($up[$token[0]])) {
                     if (1 === $depth) {
                         $shortparam[] = $token;
@@ -260,6 +264,7 @@ class CallFinder
 
                     // If this brings us down to the parameter level, and we've had
                     // real tokens since going up, fill the $shortparam with an ellipsis
+					// 如果这将我们降至参数级别，而自上升以来我们已有真实代币，请用省略号填充 $shortparam。
                     if (1 === $depth) {
                         if ($realtokens) {
                             $shortparam[] = '...';
@@ -269,6 +274,7 @@ class CallFinder
                 } elseif ('"' === $token[0]) {
                     // Strings use the same symbol for up and down, but we can
                     // only ever be inside one string, so just use a bool for that
+					// 字符串使用相同的符号表示上下，但我们只能处于一个字符串内部，因此只需用布尔值来表示即可。
                     if ($instring) {
                         --$depth;
                         if (1 === $depth) {
@@ -298,6 +304,7 @@ class CallFinder
                 }
 
                 // Depth has dropped to 0 (So we've hit the closing paren)
+				// 深度已经下降到0（所以我们已经到达结束括号）
                 if ($depth <= 0) {
                     if ($paramrealtokens) {
                         $params[] = array(
@@ -314,6 +321,7 @@ class CallFinder
 
             // If we're not passed (or at) the line at the end
             // of the function call, we're too early so skip it
+			// 如果在函数调用结束时没有通过（或到达）该行，说明我们来得太早，因此跳过它。
             if ($inner_cursor < $line) {
                 continue;
             }

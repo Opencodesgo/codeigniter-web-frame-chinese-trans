@@ -448,6 +448,7 @@ class Query implements QueryInterface
 			// In order to correctly handle backlashes in saved strings
 			// we will need to preg_quote, so remove the wrapping escape characters
 			// otherwise it will get escaped.
+			// 为了正确处理已保存字符串中的反斜杠，我们需要使用 preg_quote，因此需要移除包裹的转义字符，否则会被转义。
 			if (is_array($value[0]))
 			{
 				$escapedValue = '(' . implode(',', $escapedValue) . ')';
@@ -480,6 +481,7 @@ class Query implements QueryInterface
 			$c = preg_match_all('/' . preg_quote($this->bindMarker, '/') . '/i', str_replace($matches[0], str_replace($this->bindMarker, str_repeat(' ', $ml), $matches[0]), $sql, $c), $matches, PREG_OFFSET_CAPTURE);
 
 			// Bind values' count must match the count of markers in the query
+			// 绑定值的计数必须与查询中的标记计数匹配
 			if ($bindCount !== $c)
 			{
 				return $sql;

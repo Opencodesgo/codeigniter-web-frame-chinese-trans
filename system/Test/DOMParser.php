@@ -75,9 +75,11 @@ class DOMParser
 	public function withString(string $content)
 	{
 		// converts all special characters to utf-8
+		// 将所有特殊字符转换为utf-8
 		$content = mb_convert_encoding($content, 'HTML-ENTITIES', 'UTF-8');
 
 		//turning off some errors
+		// 关闭某些错误
 		libxml_use_internal_errors(true);
 
 		if (! $this->dom->loadHTML($content))
@@ -128,6 +130,7 @@ class DOMParser
 	public function see(string $search = null, string $element = null): bool
 	{
 		// If Element is null, we're just scanning for text
+		// 如果Element为空，我们只是扫描文本。
 		if (is_null($element))
 		{
 			$content = $this->dom->saveHTML($this->dom->documentElement);
@@ -251,6 +254,7 @@ class DOMParser
 		$path = '';
 
 		// By ID
+		// 通过ID
 		if (! empty($selector['id']))
 		{
 			$path = empty($selector['tag'])
@@ -327,6 +331,7 @@ class DOMParser
 			$text = substr($selector, $open + 1, $close - 2);
 
 			// We only support a single attribute currently
+			// 我们目前只支持一个属性
 			$text = explode(',', $text);
 			$text = trim(array_shift($text));
 

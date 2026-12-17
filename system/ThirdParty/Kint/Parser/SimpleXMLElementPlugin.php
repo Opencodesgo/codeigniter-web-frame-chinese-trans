@@ -68,6 +68,7 @@ class SimpleXMLElementPlugin extends Plugin
         }
 
         // Attributes
+		// 属性
         $a = new Representation('Attributes');
 
         $base_obj = new BasicObject();
@@ -95,6 +96,7 @@ class SimpleXMLElementPlugin extends Plugin
         // Children
         // We need to check children() separately from the values we already parsed because
         // text contents won't show up in children() but they will show up in properties.
+		// 我们需要将 children() 与已解析的值分开检查，因为文本内容不会显示在 children() 中，但会显示在 properties 中。
         //
         // Why do we still need to check for attributes if we already have an attributes()
         // method? Hell if I know!

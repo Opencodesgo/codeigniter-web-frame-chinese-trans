@@ -419,6 +419,7 @@ trait ResponseTrait
 		$this->response->setContentType($mime);
 
 		// if we don't have a formatter, make one
+		// 如果我们没有格式化器，那就创建一个。
 		if (! isset($this->formatter))
 		{
 			// if no formatter, use the default

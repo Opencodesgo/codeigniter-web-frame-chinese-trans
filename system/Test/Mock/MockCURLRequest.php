@@ -54,12 +54,14 @@ class MockCURLRequest extends CURLRequest
 
 	//--------------------------------------------------------------------
 	// for testing purposes only
+	// 仅用于测试用途
 	public function getBaseURI()
 	{
 		return $this->baseURI;
 	}
 
 	// for testing purposes only
+	// 仅用于测试用途
 	public function getDelay()
 	{
 		return $this->delay;

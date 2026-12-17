@@ -82,6 +82,7 @@ class History extends BaseCollector
 			$counter++;
 
 			// Oldest files will be deleted
+			// 旧的文件将被删除
 			if ($limit >= 0 && $counter > $limit)
 			{
 				unlink($filename);
@@ -89,6 +90,7 @@ class History extends BaseCollector
 			}
 
 			// Get the contents of this specific history request
+			// 获取这个特定历史请求的内容
 			$contents = file_get_contents($filename);
 
 			$contents = @json_decode($contents);

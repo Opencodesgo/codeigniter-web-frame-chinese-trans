@@ -60,6 +60,7 @@ abstract class BaseResource extends Controller
 	public function setModel($which = null)
 	{
 		// save what we have been given
+		// 保存我们所拥有的
 		if ($which)
 		{
 			$this->model     = is_object($which) ? $which : null;
@@ -67,6 +68,7 @@ abstract class BaseResource extends Controller
 		}
 
 		// make a model object if needed
+		// 如果需要,创建一个模型对象。
 		if (empty($this->model) && ! empty($this->modelName))
 		{
 			if (class_exists($this->modelName))

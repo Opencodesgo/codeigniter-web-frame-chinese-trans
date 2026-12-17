@@ -71,6 +71,9 @@ class MockLogger
 	  | designed to write the log to their chosen destinations, whether that is
 	  | a file on the getServer, a cloud-based service, or even taking actions such
 	  | as emailing the dev team.
+	  | 日志系统支持在日志记录时使用的多个操作。
+	  | 这是通过允许多个处理程序、专门为其选择的目的地编写日志来完成的,
+	  | 无论是在getServer上是一个文件,一个基于云的服务,甚至是作为邮件发送开发团队的操作。
 	  |
 	  | Each handler is defined by the class name used for that handler, and it
 	  | MUST implement the CodeIgniter\Log\Handlers\HandlerInterface interface.

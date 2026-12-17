@@ -89,6 +89,7 @@ if (! defined('APP_NAMESPACE'))
 }
 
 // Require app/Common.php file if exists.
+// 包含app/Common.php文件，如果存在。
 if (is_file(APPPATH . 'Common.php'))
 {
 	require_once APPPATH . 'Common.php';
@@ -123,6 +124,7 @@ require_once SYSTEMPATH . 'Config/Services.php';
 require_once APPPATH . 'Config/Services.php';
 
 // Use Config\Services as CodeIgniter\Services
+// 使用Config\Services作为CodeIgniter\Services
 if (! class_exists('CodeIgniter\Services', false))
 {
 	class_alias('Config\Services', 'CodeIgniter\Services');
@@ -159,6 +161,7 @@ $env = new DotEnv(ROOTPATH);
 $env->load();
 
 // Always load the URL helper, it should be used in most of apps.
+// 总是加载URL助手，它应该在大多数应用程序中使用。
 helper('url');
 
 /*

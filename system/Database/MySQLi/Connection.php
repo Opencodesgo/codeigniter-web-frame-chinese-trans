@@ -87,6 +87,7 @@ class Connection extends BaseConnection
 	public function connect(bool $persistent = false)
 	{
 		// Do we have a socket path?
+		// 我们有套接字路径吗？
 		if ($this->hostname[0] === '/')
 		{
 			$hostname = null;
@@ -405,7 +406,8 @@ class Connection extends BaseConnection
 	 * There are a few instances where MySQLi queries cannot take the
 	 * additional "ESCAPE x" parameter for specifying the escape character
 	 * in "LIKE" strings, and this handles those directly with a backslash.
-	 * 像字符串一样直接转义。
+	 * 在某些情况下，MySQLi 查询无法使用额外的“ESCAPE x”参数来指定“LIKE”字符串中的转义字符，
+	 * 而此方法可直接通过反斜杠来处理这些情况。
 	 *
 	 * @param  string|string[] $str Input string
 	 * @return string|string[]

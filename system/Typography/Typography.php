@@ -107,6 +107,7 @@ class Typography
 		}
 
 		// HTML comment tags don't conform to patterns of normal tags, so pull them out separately, only if needed
+		// HTML注释标签不符合普通标签的模式，所以只有在需要的时候才把它们单独拉出来。
 		$htmlComments = [];
 		if (strpos($str, '<!--') !== false && preg_match_all('#(<!\-\-.*?\-\->)#s', $str, $matches))
 		{
@@ -125,6 +126,7 @@ class Typography
 		}
 
 		// Convert quotes within tags to temporary markers.
+		// 将标记中的引号转换为临时标记
 		$str = preg_replace_callback('#<.+?>#si', [$this, 'protectCharacters'], $str);
 
 		// Do the same with braces if necessary
@@ -151,6 +153,7 @@ class Typography
 		$chunks = preg_split('/(<(?:[^<>]+(?:"[^"]*"|\'[^\']*\')?)+>)/', $str, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
 
 		// Build our finalized string.  We cycle through the array, skipping tags, and processing the contained text
+		// 构建最终的字符串。我们循环遍历数组，跳过标记，并处理所包含的文本。
 		$str     = '';
 		$process = true;
 
@@ -191,6 +194,7 @@ class Typography
 		}
 
 		// No opening block level tag? Add it if needed.
+		// 没有开始块级别标记？如果需要，添加它。
 		if (! preg_match('/^\s*<(?:' . $this->blockElements . ')/i', $str))
 		{
 			$str = preg_replace('/^(.*?)<(' . $this->blockElements . ')/i', '<p>$1</p><$2', $str);
@@ -237,6 +241,7 @@ class Typography
 		];
 
 		// Do we need to reduce empty lines?
+		// 我们需要减少空行吗？
 		if ($reduceLinebreaks === true)
 		{
 			$table['#<p>\n*</p>#'] = '';
@@ -245,6 +250,7 @@ class Typography
 		{
 			// If we have empty paragraph tags we add a non-breaking space
 			// otherwise most browsers won't treat them as true paragraphs
+			// 如果存在空段落标签，我们会添加一个非换行空格，否则大多数浏览器不会将它们视为真正的段落。
 			$table['#<p></p>#'] = '<p>&nbsp;</p>';
 		}
 
@@ -260,6 +266,7 @@ class Typography
 	 * This function mainly converts double and single quotes
 	 * to curly entities, but it also converts em-dashes,
 	 * double spaces, and ampersands
+	 * 此功能主要将双引号和单引号转换为花括号实体，同时也转换 em 号、两个空格以及井号。
 	 *
 	 * @param  string $str
 	 * @return string
@@ -330,12 +337,14 @@ class Typography
 		}
 
 		// Convert two consecutive newlines to paragraphs
+		// 将两个连续的换行符转换为段落
 		$str = str_replace("\n\n", "</p>\n\n<p>", $str);
 
 		// Convert single spaces to <br /> tags
 		$str = preg_replace("/([^\n])(\n)([^\n])/", '\\1<br />\\2\\3', $str);
 
 		// Wrap the whole enchilada in enclosing paragraphs
+		// 把整个卷饼用段落包起来
 		if ($str !== "\n")
 		{
 			// We trim off the right-side new line so that the closing </p> tag
@@ -346,6 +355,7 @@ class Typography
 
 		// Remove empty paragraphs if they are on the first line, as this
 		// is a potential unintended consequence of the previous code
+		// 如果空段落位于第一行，请将其删除，因为这可能是之前代码的潜在意外结果。
 		return preg_replace('/<p><\/p>(.*)/', '\\1', $str, 1);
 	}
 

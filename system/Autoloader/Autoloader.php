@@ -246,6 +246,7 @@ class Autoloader
 
 		// Nothing? One last chance by looking
 		// in common CodeIgniter folders.
+		// 什么都没有？再看看常见的 CodeIgniter 文件夹，最后一次机会。
 		if (! $mapped_file)
 		{
 			$mapped_file = $this->loadLegacy($class);
@@ -300,6 +301,7 @@ class Autoloader
 		}
 
 		// never found a mapped file
+		// 没有找到映射文件
 		return false;
 	}
 
@@ -319,6 +321,7 @@ class Autoloader
 	{
 		// If there is a namespace on this class, then
 		// we cannot load it from traditional locations.
+		// 如果该类有命名空间，则我们无法从传统位置加载它。
 		if (strpos($class, '\\') !== false)
 		{
 			return false;
@@ -417,6 +420,7 @@ class Autoloader
 		unset($composer);
 
 		// Get rid of CodeIgniter so we don't have duplicates
+		// 去掉CodeIgniter，这样我们就不会有重复的代码。
 		if (isset($paths['CodeIgniter\\']))
 		{
 			unset($paths['CodeIgniter\\']);

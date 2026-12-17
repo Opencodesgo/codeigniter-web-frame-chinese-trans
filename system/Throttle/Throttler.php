@@ -124,6 +124,7 @@ class Throttler implements ThrottlerInterface
 		{
 			// If it hasn't been created, then we'll set it to the maximum
 			// capacity - 1, and save it to the cache.
+			// 如果尚未创建，则将其设置为最大容量1，并保存到缓存中。
 			$this->cache->save($tokenName, $capacity - $cost, $seconds);
 			$this->cache->save($tokenName . 'Time', time(), $seconds);
 
@@ -132,10 +133,12 @@ class Throttler implements ThrottlerInterface
 
 		// If $tokens > 0, then we need to replenish the bucket
 		// based on how long it's been since the last update.
+		// 如果 $tokens > 0，则需要根据上次更新以来的时间来补充桶的容量。
 		$throttleTime = $this->cache->get($tokenName . 'Time');
 		$elapsed      = $this->time() - $throttleTime;
 
 		// Number of tokens to add back per second
+		// 每秒要添加的令牌数
 		$rate = $capacity / $seconds;
 
 		// How many seconds till a new token is available.

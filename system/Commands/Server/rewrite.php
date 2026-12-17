@@ -32,6 +32,7 @@ if (PHP_SAPI === 'cli')
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 
 // Front Controller path - expected to be in the default folder
+// 前端控制器路径-预计在默认文件夹中
 $fcpath = $_SERVER['DOCUMENT_ROOT'] . DIRECTORY_SEPARATOR;
 
 // Full path

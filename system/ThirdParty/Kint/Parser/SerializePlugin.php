@@ -73,6 +73,7 @@ class SerializePlugin extends Plugin
             // Second parameter only supported on PHP 7
             if (KINT_PHP70) {
                 // Suppress warnings on unserializeable variable
+				// 抑制对不可序列化变量的警告
                 $data = @\unserialize($trimmed, self::$options);
             } else {
                 $data = @\unserialize($trimmed);

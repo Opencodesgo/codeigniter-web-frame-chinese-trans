@@ -114,6 +114,7 @@ class RedirectResponse extends Response
 		// If the validation has any errors, transmit those back
 		// so they can be displayed when the validation is handled
 		// within a method different than displaying the form.
+		// 如果验证有任何错误,则将这些错误传输回,以便在验证在一种不同于显示表单的方法中处理时显示它们。
 		$validation = Services::validation();
 
 		if ($validation->getErrors())

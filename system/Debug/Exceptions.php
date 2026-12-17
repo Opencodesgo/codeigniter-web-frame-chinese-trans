@@ -105,9 +105,11 @@ class Exceptions
 	public function initialize()
 	{
 		//Set the Exception Handler
+		// 设置异常处理程序
 		set_exception_handler([$this, 'exceptionHandler']);
 
 		// Set the Error Handler
+		// 设置错误处理程序
 		set_error_handler([$this, 'errorHandler']);
 
 		// Set the handler for shutdown to catch Parse errors
@@ -172,6 +174,7 @@ class Exceptions
 	 * 并让异常处理器进行日志记录和显示。
 	 *
 	 * This seems to be primarily when a user triggers it with trigger_error().
+	 * 这似乎主要发生在用户用trigger_error（）触发它的时候。
 	 *
 	 * @param integer      $severity
 	 * @param string       $message
@@ -188,6 +191,7 @@ class Exceptions
 		}
 
 		// Convert it to an exception and pass it along.
+		// 将其转换为异常并传递下去
 		throw new ErrorException($message, 0, $severity, $file, $line);
 	}
 
@@ -268,6 +272,7 @@ class Exceptions
 	protected function render(Throwable $exception, int $statusCode)
 	{
 		// Determine possible directories of error views
+		// 确定错误视图的可能目录
 		$path    = $this->viewPath;
 		$altPath = rtrim((new Paths())->viewDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'errors' . DIRECTORY_SEPARATOR;
 
@@ -275,6 +280,7 @@ class Exceptions
 		$altPath .= (is_cli() ? 'cli' : 'html') . DIRECTORY_SEPARATOR;
 
 		// Determine the views
+		// 确定视图
 		$view    = $this->determineView($exception, $path);
 		$altView = $this->determineView($exception, $altPath);
 
@@ -443,6 +449,7 @@ class Exceptions
 		}
 
 		// Set our highlight colors:
+		// 设置我们的高亮颜色：
 		if (function_exists('ini_set'))
 		{
 			ini_set('highlight.comment', '#767a7e; font-style: italic');
@@ -468,6 +475,7 @@ class Exceptions
 		$source = explode("\n", str_replace("\r\n", "\n", $source));
 
 		// Get just the part to show
+		// 把部分展示出来
 		$start = $lineNumber - (int) round($lines / 2);
 		$start = $start < 0 ? 0 : $start;
 

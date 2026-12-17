@@ -164,6 +164,7 @@ class Events
 	public static function trigger($eventName, ...$arguments): bool
 	{
 		// Read in our Config/Events file so that we have them all!
+		// 读取我们的配置/事件文件，这样我们就拥有了所有的事件！
 		if (! static::$initialized)
 		{
 			static::initialize();

@@ -80,6 +80,7 @@ class Iterator
 		foreach ($this->tests as $name => $test)
 		{
 			// clear memory before start
+			// 启动前清除内存
 			gc_collect_cycles();
 
 			$start    = microtime(true);
