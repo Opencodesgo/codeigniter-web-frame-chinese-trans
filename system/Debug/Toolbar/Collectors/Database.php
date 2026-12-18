@@ -75,6 +75,7 @@ class Database extends BaseCollector
 
 	/**
 	 * Constructor
+	 * 构造函数
 	 */
 	public function __construct()
 	{
@@ -97,6 +98,7 @@ class Database extends BaseCollector
 		$config = config('Toolbar');
 
 		// Provide default in case it's not set
+		// 提供默认值以防未设置
 		$max = $config->maxQueries ?: 100;
 
 		if (count(static::$queries) < $max)
@@ -120,6 +122,7 @@ class Database extends BaseCollector
 		foreach ($this->connections as $alias => $connection)
 		{
 			// Connection Time
+			// 连接时间
 			$data[] = [
 				'name'      => 'Connecting to Database: "' . $alias . '"',
 				'component' => 'Database',

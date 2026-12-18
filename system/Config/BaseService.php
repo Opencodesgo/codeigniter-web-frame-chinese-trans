@@ -27,6 +27,8 @@ use Config\Modules;
  * to do its job. This is used by CodeIgniter to allow the core of the
  * framework to be swapped out easily without affecting the usage within
  * the rest of your application.
+ * 服务只是系统用于完成其功能的其他类或库。
+ * CodeIgniter 使用这一机制，以便在不影响应用程序其余部分使用的情况下，轻松替换框架的核心组件。
  *
  * This is used in place of a Dependency Injection container primarily
  * due to its simplicity, which allows a better long-term maintenance
@@ -97,6 +99,7 @@ class BaseService
 		$key = strtolower($key);
 
 		// Returns mock if exists
+		// 如果存在则返回模拟
 		if (isset(static::$mocks[$key]))
 		{
 			return static::$mocks[$key];
@@ -105,6 +108,7 @@ class BaseService
 		if (! isset(static::$instances[$key]))
 		{
 			// Make sure $getShared is false
+			// 确保$getShared为false
 			array_push($params, false);
 
 			static::$instances[$key] = static::$key(...$params);
@@ -116,6 +120,7 @@ class BaseService
 	/**
 	 * The Autoloader class is the central class that handles our
 	 * spl_autoload_register method, and helper methods.
+	 * Autoloader 类是处理我们的 spl_autoload_register 方法以及辅助方法的核心类
 	 *
 	 * @param boolean $getShared
 	 *
@@ -140,6 +145,7 @@ class BaseService
 	 * The file locator provides utility methods for looking for non-classes
 	 * within namespaced folders, as well as convenience methods for
 	 * loading 'helpers', and 'libraries'.
+	 * 文件定位器提供了用于在命名空间文件夹中查找非类的实用方法，以及加载“辅助工具”和“库”的便捷方法。
 	 *
 	 * @param boolean $getShared
 	 *
@@ -314,6 +320,7 @@ class BaseService
 				$files   = $locator->search('Config/Services');
 
 				// Get instances of all service classes and cache them locally.
+				// 获取所有服务类的实例并在本地缓存它们
 				foreach ($files as $file)
 				{
 					$classname = $locator->getClassname($file);

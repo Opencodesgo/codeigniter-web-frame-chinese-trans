@@ -102,6 +102,7 @@ class CreateDatabase extends BaseCommand
 		try
 		{
 			// Special SQLite3 handling
+			// 特殊的SQLite3处理
 			if ($db instanceof Connection)
 			{
 				$config = config('Database');

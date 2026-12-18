@@ -241,6 +241,7 @@ class IncomingRequest extends Request
 	{
 		// If it's not a valid locale, set it
 		// to the default locale for the site.
+		// 如果它不是一个有效的语言环境,则将其设置为站点的默认语言环境。
 		if (! in_array($locale, $this->validLocales, true))
 		{
 			$locale = $this->defaultLocale;
@@ -269,6 +270,7 @@ class IncomingRequest extends Request
 
 	/**
 	 * Test to see if a request contains the HTTP_X_REQUESTED_WITH header.
+	 * 测试是否需要包含HTTP_X_REQUESTED_WITH header
 	 *
 	 * @return boolean
 	 */
@@ -514,6 +516,7 @@ class IncomingRequest extends Request
 	 * Attempts to get old Input data that has been flashed to the session
 	 * with redirect_with_input(). It first checks for the data in the old
 	 * POST data, then the old GET data and finally check for dot arrays
+	 * 试图获取已被redirect_with_input()显示到会话的旧输入数据。它首先检查旧POST数据中的数据,然后是旧的获取数据,最后检查点数组。
 	 *
 	 * @param string $key
 	 *

@@ -28,6 +28,7 @@ if (! function_exists('is_cli'))
 	function is_cli(bool $newReturn = null): bool
 	{
 		// PHPUnit always runs via CLI.
+		// PHPUnit总是通过CLI运行
 		static $returnValue = true;
 
 		if ($newReturn !== null)

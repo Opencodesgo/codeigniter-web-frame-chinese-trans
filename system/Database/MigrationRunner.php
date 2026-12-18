@@ -143,6 +143,7 @@ class MigrationRunner
 	 * 构造函数。
 	 *
 	 * When passing in $db, you may pass any of the following to connect:
+	 * 当使用$ db时,您可以通过以下任何一个连接:
 	 * - group name
 	 * - existing connection instance
 	 * - array of database configuration values
@@ -158,15 +159,18 @@ class MigrationRunner
 		$this->table   = $config->table ?? 'migrations';
 
 		// Default name space is the app namespace
+		// 默认的命名空间是应用的命名空间
 		$this->namespace = APP_NAMESPACE;
 
 		// get default database group
+		// 获取默认数据库组
 		$config      = config('Database');
 		$this->group = $config->defaultGroup;
 		unset($config);
 
 		// If no db connection passed in, use
 		// default database group.
+		// 如果未传入数据库连接，则使用默认的数据库组。
 		$this->db = db_connect($db);
 	}
 
@@ -201,21 +205,25 @@ class MigrationRunner
 		}
 
 		// Locate the migrations
+		// 定位迁移
 		$migrations = $this->findMigrations();
 
 		// If nothing was found then we're done
+		// 如果没有发现,我们就做完了。
 		if (empty($migrations))
 		{
 			return true;
 		}
 
 		// Remove any migrations already in the history
+		// 删除已经在历史上的迁移
 		foreach ($this->getHistory((string) $group) as $history)
 		{
 			unset($migrations[$this->getObjectUid($history)]);
 		}
 
 		// Start a new batch
+		// 启动新批
 		$batch = $this->getLastBatch() + 1;
 
 		// Run each migration
@@ -232,6 +240,7 @@ class MigrationRunner
 				$this->addHistory($migration, $batch);
 			}
 			// If a migration failed then try to back out what was done
+			// 如果迁移失败，则尝试退出所做的操作。
 			else
 			{
 				$this->regress(-1);
@@ -289,15 +298,18 @@ class MigrationRunner
 		$this->ensureTable();
 
 		// Get all the batches
+		// 获取所有批次
 		$batches = $this->getBatches();
 
 		// Convert a relative batch to its absolute
+		// 将相对批处理转换为绝对批处理
 		if ($targetBatch < 0)
 		{
 			$targetBatch = $batches[count($batches) - 1 + $targetBatch] ?? 0;
 		}
 
 		// If the goal was rollback then check if it is done
+		// 如果目标是回滚，那么检查它是否完成了。
 		if (empty($batches) && $targetBatch === 0)
 		{
 			return true;
@@ -318,30 +330,37 @@ class MigrationRunner
 		}
 
 		// Save the namespace to restore it after loading migrations
+		// 保存名称空间,在加载迁移后恢复它。
 		$tmpNamespace = $this->namespace;
 
 		// Get all migrations
+		// 所有的迁移
 		$this->namespace = null;
 		$allMigrations   = $this->findMigrations();
 
 		// Gather migrations down through each batch until reaching the target
+		// 在到达目标之前,将每批迁移到每批。
 		$migrations = [];
 
 		while ($batch = array_pop($batches))
 		{
 			// Check if reached target
+			// 检查是否达到目标
 			if ($batch <= $targetBatch)
 			{
 				break;
 			}
 
 			// Get the migrations from each history
+			// 从每段历史中获得迁移
 			foreach ($this->getBatchHistory($batch, 'desc') as $history)
 			{
 				// Create a UID from the history to match its migration
+				// 从历史中创建一个UID来匹配它的迁移
 				$uid = $this->getObjectUid($history);
 
 				// Make sure the migration is still available
+				// 确保迁移仍然可用
 				if (! isset($allMigrations[$uid]))
 				{
 					$message = lang('Migrations.gap') . ' ' . $history->version;
@@ -356,6 +375,7 @@ class MigrationRunner
 				}
 
 				// Add the history and put it on the list
+				// 添加历史并把它放在列表上
 				$migration          = $allMigrations[$uid];
 				$migration->history = $history;
 				$migrations[]       = $migration;
@@ -363,6 +383,7 @@ class MigrationRunner
 		}
 
 		// Run each migration
+		// 运行每个迁移
 		foreach ($migrations as $migration)
 		{
 			if ($this->migrate('down', $migration))
@@ -370,6 +391,7 @@ class MigrationRunner
 				$this->removeHistory($migration->history);
 			}
 			// If a migration failed then quit so as not to ruin the whole batch
+			// 如果一个移民失败了,就放弃了,以免毁掉整个批次。
 			else
 			{
 				$message = lang('Migrations.generalFault');
@@ -389,6 +411,7 @@ class MigrationRunner
 		Events::trigger('migrate', $data);
 
 		// Restore the namespace
+		// 还原命名空间
 		$this->namespace = $tmpNamespace;
 
 		return true;
@@ -416,6 +439,7 @@ class MigrationRunner
 		$this->ensureTable();
 
 		// Set database group if not null
+		// 设置数据库组,如果不是null。
 		if (! is_null($group))
 		{
 			$this->groupFilter = $group;
@@ -423,6 +447,7 @@ class MigrationRunner
 		}
 
 		// Create and validate the migration
+		// 创建并验证迁移
 		$migration = $this->migrationFromFile($path, $namespace);
 		if (empty($migration))
 		{
@@ -437,6 +462,7 @@ class MigrationRunner
 		}
 
 		// Check the history for a match
+		// 检查匹配的历史
 		$method = 'up';
 		$this->setNamespace($migration->namespace);
 		foreach ($this->getHistory($this->group) as $history)
@@ -472,6 +498,7 @@ class MigrationRunner
 		}
 
 		// If it came this far the migration failed
+		// 如果它走了这么远,迁移就失败了。
 		$message = lang('Migrations.generalFault');
 
 		if ($this->silent)
@@ -493,6 +520,7 @@ class MigrationRunner
 	public function findMigrations(): array
 	{
 		// If a namespace is set then use it, otherwise load all namespaces from the autoloader
+		// 如果设置了名称空间，则使用它，否则从自动加载器加载所有名称空间。
 		$namespaces = $this->namespace ? [$this->namespace] : array_keys(Services::autoloader()->getNamespace());
 
 		// Collect the migrations to run by their sortable UID
@@ -506,6 +534,7 @@ class MigrationRunner
 		}
 
 		// Sort migrations ascending by their UID (version)
+		// 通过UID(版本)进行排序迁移
 		ksort($migrations);
 
 		return $migrations;
@@ -527,6 +556,7 @@ class MigrationRunner
 		$locator    = Services::locator(true);
 
 		// If $this->path contains a valid directory use it.
+		// 如果$ this - >路径包含一个有效的目录使用它
 		if (! empty($this->path))
 		{
 			helper('filesystem');
@@ -534,6 +564,7 @@ class MigrationRunner
 			$files = get_filenames($dir, true);
 		}
 		// Otherwise use FileLocator to search files in the subdirectory of the namespace
+		// 否则,在名称空间的子目录中使用FileLocator搜索文件。
 		else
 		{
 			$files = $locator->listNamespaceFiles($namespace, '/Database/Migrations/');
@@ -544,9 +575,11 @@ class MigrationRunner
 		foreach ($files as $file)
 		{
 			// Clean up the file path
+			// 清理文件路径
 			$file = empty($this->path) ? $file : $this->path . str_replace($this->path, '', $file);
 
 			// Create the migration object from the file and save it
+			// 从文件中创建迁移对象并保存它
 			if ($migration = $this->migrationFromFile($file, $namespace))
 			{
 				$migrations[] = $migration;
@@ -575,9 +608,11 @@ class MigrationRunner
 		}
 
 		// Remove the extension
+		// 删除扩展
 		$name = basename($path, '.php');
 
 		// Filter out non-migration files
+		// 过滤非迁移文件
 		if (! preg_match($this->regex, $name))
 		{
 			return false;
@@ -586,9 +621,11 @@ class MigrationRunner
 		$locator = Services::locator(true);
 
 		// Create migration object using stdClass
+		// 使用stdClass创建迁移对象
 		$migration = new stdClass();
 
 		// Get migration version number
+		// 获取迁移版本号
 		$migration->version   = $this->getMigrationNumber($name);
 		$migration->name      = $this->getMigrationName($name);
 		$migration->path      = $path;
@@ -657,6 +694,7 @@ class MigrationRunner
 	/**
 	 * If $silent == true, then will not throw exceptions and will
 	 * attempt to continue gracefully.
+	 * 如果$ silent = true,那么将不会抛出异常,并试图保持优雅。
 	 *
 	 * @param boolean $silent
 	 *
@@ -832,12 +870,14 @@ class MigrationRunner
 		$builder = $this->db->table($this->table);
 
 		// If group was specified then use it
+		// 如果指定分组,则使用它。
 		if (! empty($group))
 		{
 			$builder->where('group', $group);
 		}
 
 		// If a namespace was specified then use it
+		// 如果指定名称空间,则使用它。
 		if ($this->namespace)
 		{
 			$builder->where('namespace', $this->namespace);
@@ -930,6 +970,7 @@ class MigrationRunner
 	public function getBatchStart(int $batch): string
 	{
 		// Convert a relative batch to its absolute
+		// 将一个相对的批转换为它的绝对
 		if ($batch < 0)
 		{
 			$batches = $this->getBatches();
@@ -960,6 +1001,7 @@ class MigrationRunner
 	public function getBatchEnd(int $batch): string
 	{
 		// Convert a relative batch to its absolute
+		// 将一个相对的批转换为它的绝对
 		if ($batch < 0)
 		{
 			$batches = $this->getBatches();
@@ -1055,6 +1097,7 @@ class MigrationRunner
 		$this->setName($migration->name);
 
 		// Validate the migration file structure
+		// 验证迁移文件结构
 		if (! class_exists($class, false))
 		{
 			$message = sprintf(lang('Migrations.classNotFound'), $class);
@@ -1068,11 +1111,14 @@ class MigrationRunner
 		}
 
 		// Initialize migration
+		// 初始化迁移
 		$instance = new $class();
 		// Determine DBGroup to use
+		// 确定使用DBGroup
 		$group = $instance->getDBGroup() ?? config('Database')->defaultGroup;
 
 		// Skip tests db group when not running in testing environment
+		// 不运行测试环境时跳过测试db组
 		if (ENVIRONMENT !== 'testing' && $group === 'tests' && $this->groupFilter !== 'tests')
 		{
 			// @codeCoverageIgnoreStart

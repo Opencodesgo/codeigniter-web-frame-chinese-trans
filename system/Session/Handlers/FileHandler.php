@@ -233,6 +233,7 @@ class FileHandler extends BaseHandler
 	public function write($sessionID, $sessionData): bool
 	{
 		// If the two IDs don't match, we have a session_regenerate_id() call
+		// 如果两个id不匹配,则调用一个session_regenerate_id()调用。
 		if ($sessionID !== $this->sessionID)
 		{
 			$this->sessionID = $sessionID;
@@ -373,6 +374,7 @@ class FileHandler extends BaseHandler
 		while (($file = readdir($directory)) !== false)
 		{
 			// If the filename doesn't match this pattern, it's either not a session file or is not ours
+			// 如果文件名不匹配此模式,则它要么不是会话文件,要么不是我们的。
 			if (! preg_match($pattern, $file)
 				|| ! is_file($this->savePath . DIRECTORY_SEPARATOR . $file)
 				|| ($mtime = filemtime($this->savePath . DIRECTORY_SEPARATOR . $file)) === false
@@ -410,6 +412,7 @@ class FileHandler extends BaseHandler
 		}
 
 		// Yes, 4,5,6 are the only known possible values as of 2016-10-27
+		// 是的,4、5、6是2016-10-27中唯一已知的可能值。
 		switch ($bitsPerCharacter)
 		{
 			case 4:

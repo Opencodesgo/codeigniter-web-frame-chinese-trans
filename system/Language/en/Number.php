@@ -1,4 +1,7 @@
 <?php
+/**
+ * CodeIgniter，语言，英文，Router
+ */
 
 /**
  * This file is part of the CodeIgniter 4 framework.
@@ -10,6 +13,7 @@
  */
 
 // Number language settings
+// 数字语言设置
 return [
 	'terabyteAbbr' => 'TB',
 	'gigabyteAbbr' => 'GB',
@@ -18,6 +22,7 @@ return [
 	'bytes'        => 'Bytes',
 
 	// don't forget the space in front of these!
+	// 别忘了这些前面的空间！
 	'thousand'     => ' thousand',
 	'million'      => ' million',
 	'billion'      => ' billion',

@@ -92,6 +92,7 @@ class ListCommands extends BaseCommand
 		ksort($commands);
 
 		// Check for 'simple' format
+		// 检查“简单”格式
 		return array_key_exists('simple', $params) || CLI::getOption('simple')
 			? $this->listSimple($commands)
 			: $this->listFull($commands);

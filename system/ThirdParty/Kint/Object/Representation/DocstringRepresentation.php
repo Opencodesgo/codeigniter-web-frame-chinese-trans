@@ -58,6 +58,7 @@ class DocstringRepresentation extends Representation
 	 * 在星号后带有空格的注释中，行将以空格开头，因为我们无法准确判断需要多少缩进。
      *
      * And on lines without stars on the left this may eat bullet points.
+	 * 在左边没有星号的行中，这可能会吞噬项目符号。
      *
      * Long story short: If you want the docstring read the contents. If you
      * absolutely must have it without comments (ie renderValueShort) this will

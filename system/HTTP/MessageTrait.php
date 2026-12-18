@@ -102,12 +102,14 @@ trait MessageTrait
 			if (sscanf($key, 'HTTP_%s', $header) === 1)
 			{
 				// take SOME_HEADER and turn it into Some-Header
+				// 取某个_header,然后把它变成一个头
 				$header = str_replace('_', ' ', strtolower($header));
 				$header = str_replace(' ', '-', ucwords($header));
 
 				$this->setHeader($header, $_SERVER[$key]);
 
 				// Add us to the header map so we can find them case-insensitively
+				// 把我们添加到头映射,这样我们就可以发现它们是不敏感的。
 				$this->headerMap[strtolower($header)] = $header;
 			}
 		}
@@ -274,6 +276,7 @@ trait MessageTrait
 		}
 
 		// Make sure that version is in the correct format
+		// 确保版本符合正确的格式
 		$version = number_format((float) $version, 1);
 
 		if (! in_array($version, $this->validProtocolVersions, true))

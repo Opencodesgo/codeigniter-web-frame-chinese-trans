@@ -62,6 +62,7 @@ class Views extends BaseCollector
 	/**
 	 * The 'title' of this Collector.
 	 * Used to name things in the toolbar HTML.
+	 * 此收藏夹的“标题”。用于在工具栏 HTML 中命名事物。
 	 *
 	 * @var string
 	 */
@@ -87,6 +88,7 @@ class Views extends BaseCollector
 
 	/**
 	 * Constructor.
+	 * 构造函数
 	 */
 	public function __construct()
 	{

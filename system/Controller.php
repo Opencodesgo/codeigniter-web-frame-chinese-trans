@@ -100,6 +100,7 @@ class Controller
 		}
 
 		// Autoload helper files.
+		// 自动加载帮助文件
 		helper($this->helpers);
 	}
 
@@ -180,12 +181,14 @@ class Controller
 
 			// If the rule wasn't found in the \Config\Validation, we
 			// should throw an exception so the developer can find it.
+			// 如果在\配置\验证中没有发现规则,我们应该抛出一个异常,因此开发人员可以找到它。
 			if (! isset($validation->$rules))
 			{
 				throw ValidationException::forRuleNotFound($rules);
 			}
 
 			// If no error message is defined, use the error message in the Config\Validation file
+			// 如果没有定义错误消息，则使用Config\Validation文件中的错误消息。
 			if (! $messages)
 			{
 				$errorName = $rules . '_errors';

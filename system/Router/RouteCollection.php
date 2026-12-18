@@ -76,6 +76,7 @@ class RouteCollection implements RouteCollectionInterface
 	 * 是否将URI中的破折号转换为下划线。
 	 *
 	 * Not used here. Pass-thru value for Router class.
+	 * 这里不使用。路由器类的passthru值。
 	 *
 	 * @var boolean
 	 */
@@ -245,6 +246,7 @@ class RouteCollection implements RouteCollectionInterface
 	 *
 	 * You can pass an associative array as $placeholder, and have
 	 * multiple placeholders added at once.
+	 * 您可以将关联数组传递为$ placeholder,并同时添加多个占位符。
 	 *
 	 * @param string|array $placeholder
 	 * @param string|null  $pattern
@@ -347,6 +349,7 @@ class RouteCollection implements RouteCollectionInterface
 	 * Controllers by matching each segment against folders/files
 	 * in APPPATH/Controllers, when a match wasn't found against
 	 * defined routes.
+	 * 如果是正确的,系统将尝试将URI与控制器匹配,以匹配APPPATH /控制器中的每个片段,当没有发现匹配的路由时,APPPATH /控制器。
 	 *
 	 * If FALSE, will stop searching and do NO automatic routing.
 	 *
@@ -367,6 +370,7 @@ class RouteCollection implements RouteCollectionInterface
 	 * Sets the class/method that should be called if routing doesn't
 	 * find a match. It can be either a closure or the controller/method
 	 * name exactly like a route is defined: Users::index
+	 * 设置应该调用的类/方法,如果路由没有找到匹配。它可以是一个闭包,也可以是控制器/方法名称,就像一条路由定义的:用户::索引
 	 *
 	 * This setting is passed to the Router class and handled there.
 	 *
@@ -411,6 +415,7 @@ class RouteCollection implements RouteCollectionInterface
 
 		// We need this var in local scope
 		// so route files can access it.
+		// 我们在本地范围内需要这个var,因此路由文件可以访问它。
 		$routes = $this;
 
 		if ($this->moduleConfig->shouldDiscover('routes'))
@@ -538,6 +543,7 @@ class RouteCollection implements RouteCollectionInterface
 		// Since this is the entry point for the Router,
 		// take a moment to do any route discovery
 		// we might need to do.
+		// 因为这是路由器的入口点,请花点时间做任何我们可能需要做的路径发现。
 		$this->discoverRoutes();
 
 		$routes     = [];
@@ -547,6 +553,7 @@ class RouteCollection implements RouteCollectionInterface
 		{
 			// Keep current verb's routes at the beginning so they're matched
 			// before any of the generic, "add" routes.
+			// 在开始的时候保持动词的路线,这样它们就能与一般的“添加”路线相匹配。
 			if (isset($this->routes['*']))
 			{
 				$extraRules = array_diff_key($this->routes['*'], $this->routes[$verb]);
@@ -672,6 +679,7 @@ class RouteCollection implements RouteCollectionInterface
 	public function addRedirect(string $from, string $to, int $status = 302)
 	{
 		// Use the named route's pattern if this is a named route.
+		// 如果这是一个命名的路由,使用命名的路由模式。
 		if (array_key_exists($to, $this->routes['*']))
 		{
 			$to = $this->routes['*'][$to]['route'];
@@ -742,6 +750,7 @@ class RouteCollection implements RouteCollectionInterface
 	/**
 	 * Group a series of routes under a single URL segment. This is handy
 	 * for grouping items into an admin area, like:
+	 * 在单个URL段下进行一系列路由。这对于将项目分组到管理区域是很方便的:
 	 *
 	 * Example:
 	 *     // Creates route: admin/users
@@ -762,6 +771,7 @@ class RouteCollection implements RouteCollectionInterface
 		// To register a route, we'll set a flag so that our router
 		// so it will see the group name.
 		// If the group name is empty, we go on using the previously built group name.
+		// 要注册一条路线,我们将设置一个标志,这样我们的路由器就会看到这个组名。如果组名是空的,我们继续使用前面构建的组名。
 		$this->group = $name ? ltrim($oldGroup . '/' . $name, '/') : $oldGroup;
 
 		$callback = array_pop($params);

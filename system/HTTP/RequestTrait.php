@@ -22,6 +22,7 @@ use CodeIgniter\Validation\FormatRules;
  *
  * Additional methods to make a PSR-7 Request class
  * compliant with the framework's own RequestInterface.
+ * 额外的方法可以使PSR-7请求类符合框架自己的请求器。
  *
  * @see https://github.com/php-fig/http-message/blob/master/src/RequestInterface.php
  */
@@ -133,6 +134,7 @@ trait RequestTrait
 					}
 
 					// Convert the REMOTE_ADDR IP address to binary, if needed
+					// 如果需要,将REMOTE_ADDR IP地址转换为二进制。
 					if (! isset($ip, $sprintf))
 					{
 						if ($separator === ':')
@@ -157,9 +159,11 @@ trait RequestTrait
 					}
 
 					// Split the netmask length off the network address
+					// 将网络掩码长度拆分为网络地址
 					sscanf($proxyIP, '%[^/]/%d', $netaddr, $masklen);
 
 					// Again, an IPv6 address is most likely in a compressed form
+					// 同样,IPv6地址最有可能是压缩表单。
 					if ($separator === ':')
 					{
 						$netaddr = explode(':', str_replace('::', str_repeat(':', 9 - substr_count($netaddr, ':')), $netaddr));
@@ -174,6 +178,7 @@ trait RequestTrait
 					}
 
 					// Convert to binary and finally compare
+					// 转换为二进制,最后比较。
 					if (strncmp($ip, vsprintf($sprintf, $netaddr), $masklen) === 0)
 					{
 						$this->ipAddress = $spoof;
@@ -274,12 +279,14 @@ trait RequestTrait
 		}
 
 		// Null filters cause null values to return.
+		// Null过滤器导致Null值返回
 		if (is_null($filter))
 		{
 			$filter = FILTER_DEFAULT;
 		}
 
 		// Return all values when $index is null
+		// 当$ index为null时,返回所有值。
 		if (is_null($index))
 		{
 			$values = [];
@@ -294,6 +301,7 @@ trait RequestTrait
 		}
 
 		// allow fetching multiple keys at once
+		// 允许同时获取多个键
 		if (is_array($index))
 		{
 			$output = [];
@@ -307,6 +315,7 @@ trait RequestTrait
 		}
 
 		// Does the index contain array notation?
+		// 索引是否包含数组符号?
 		if (($count = preg_match_all('/(?:^[^\[]+)|\[[^]]*\]/', $index, $matches)) > 1)
 		{
 			$value = $this->globals[$method];
@@ -315,6 +324,7 @@ trait RequestTrait
 				$key = trim($matches[0][$i], '[]');
 
 				if ($key === '') // Empty notation will return the value as array
+				// 空符号将返回值作为数组
 				{
 					break;
 				}
@@ -339,6 +349,7 @@ trait RequestTrait
 		if (is_array($value) && ($filter !== null || $flags !== null))
 		{
 			// Iterate over array and append filter and flags
+			// 迭代数组和附加过滤器和标志
 			array_walk_recursive($value, function (&$val) use ($filter, $flags) {
 				$val = filter_var($val, $filter, $flags);
 			});
@@ -347,6 +358,7 @@ trait RequestTrait
 		}
 
 		// Cannot filter these types of data automatically...
+		// 无法自动过滤这些类型的数据……
 		if (is_array($value) || is_object($value) || is_null($value))
 		{
 			return $value;

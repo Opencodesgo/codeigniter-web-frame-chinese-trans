@@ -51,10 +51,12 @@ use stdClass;
 abstract class BaseModel
 {
 	// region Properties
+	// 区域性质
 
 	/**
 	 * Pager instance.
 	 * Populated after calling $this->paginate()
+	 * 分页器实例。
 	 *
 	 * @var Pager
 	 */
@@ -239,9 +241,11 @@ abstract class BaseModel
 	 *
 	 * "Update" and "delete" methods are passed the same items that
 	 * are given to their respective method.
+	 * “更新”和“删除”方法通过了相同的方法。
 	 *
 	 * "Find" methods receive the ID searched for (if present), and
 	 * 'afterFind' additionally receives the results that were found.
+	 * “Find”方法接收ID搜索(如果存在),并且“后发现”还接收到的结果。
 	 */
 
 	/**
@@ -286,6 +290,7 @@ abstract class BaseModel
 
 	/**
 	 * Callbacks for afterUpdate
+	 * 用于afterUpdate的回调
 	 *
 	 * @var array
 	 */
@@ -458,6 +463,7 @@ abstract class BaseModel
 	 * Permanently deletes all rows that have been marked as deleted
 	 * through soft deletes (deleted = 1)
 	 * This methods works only with dbCalls
+	 * 永久删除所有被软删除标记（deleted = 1）的行。此方法仅适用于 dbCalls。
 	 *
 	 * @return boolean|mixed
 	 */
@@ -467,6 +473,7 @@ abstract class BaseModel
 	 * Works with the find* methods to return only the rows that
 	 * have been deleted.
 	 * This methods works only with dbCalls
+	 * 使用 find* 方法返回仅包含已删除行的记录。此方法仅适用于 dbCalls。
 	 *
 	 * @return void
 	 */
@@ -548,6 +555,7 @@ abstract class BaseModel
 		if ($this->tempAllowCallbacks)
 		{
 			// Call the before event and check for a return
+			// 调用before事件并检查是否返回
 			$eventData = $this->trigger('beforeFind', [
 				'id'        => $id,
 				'method'    => 'find',
@@ -615,6 +623,7 @@ abstract class BaseModel
 		if ($this->tempAllowCallbacks)
 		{
 			// Call the before event and check for a return
+			// 在事件前调用并检查返回
 			$eventData = $this->trigger('beforeFind', [
 				'method'    => 'findAll',
 				'limit'     => $limit,
@@ -659,6 +668,7 @@ abstract class BaseModel
 		if ($this->tempAllowCallbacks)
 		{
 			// Call the before event and check for a return
+			// 调用before事件并检查是否返回
 			$eventData = $this->trigger('beforeFind', [
 				'method'    => 'first',
 				'singleton' => true,
@@ -774,6 +784,7 @@ abstract class BaseModel
 		$data = $this->transformDataToArray($data, 'insert');
 
 		// Validate data before saving.
+		// 保存前验证数据
 		if (! $this->skipValidation && ! $this->cleanRules()->validate($data))
 		{
 			return false;
@@ -781,16 +792,19 @@ abstract class BaseModel
 
 		// Must be called first so we don't
 		// strip out created_at values.
+		// 必须先调用，以免删除 created_at 的值。
 		$data = $this->doProtectFields($data);
 
 		// doProtectFields() can further remove elements from
 		// $data so we need to check for empty dataset again
+		// doProtectFields()可以进一步删除来自美元数据的元素,因此我们需要再次检查空数据集。
 		if (empty($data))
 		{
 			throw DataException::forEmptyDataset('insert');
 		}
 
 		// Set created_at and updated_at with same time
+		// 同时设置created_at和updated_at
 		$date = $this->setDate();
 
 		if ($this->useTimestamps && $this->createdField && ! array_key_exists($this->createdField, $data))
@@ -821,18 +835,21 @@ abstract class BaseModel
 		if ($this->tempAllowCallbacks)
 		{
 			// Trigger afterInsert events with the inserted data and new ID
+			// 使用插入的数据和新ID触发afterInsert事件
 			$this->trigger('afterInsert', $eventData);
 		}
 
 		$this->tempAllowCallbacks = $this->allowCallbacks;
 
 		// If insertion failed, get out of here
+		// 如果插入失败,离开这里。
 		if (! $result)
 		{
 			return $result;
 		}
 
 		// otherwise return the insertID, if requested.
+		// 否则,如果请求,则返回插入。
 		return $returnID ? $this->insertID : $result;
 	}
 
@@ -858,6 +875,7 @@ abstract class BaseModel
 				// If $data is using a custom class with public or protected
 				// properties representing the collection elements, we need to grab
 				// them as an array.
+				// 如果$数据是使用一个带有公共或受保护属性的自定义类来表示集合元素,那么我们需要将它们作为一个数组来获取。
 				if (is_object($row) && ! $row instanceof stdClass)
 				{
 					$row = $this->objectToArray($row, false, true);
@@ -866,12 +884,14 @@ abstract class BaseModel
 				// If it's still a stdClass, go ahead and convert to
 				// an array so doProtectFields and other model methods
 				// don't have to do special checks.
+				// 如果它仍然是一个stdClass,那么就继续转换到一个数组,这样doProtectFields和其他模型方法不必做特殊的检查。
 				if (is_object($row))
 				{
 					$row = (array) $row;
 				}
 
 				// Validate every row..
+				// 验证每一行..
 				if (! $this->skipValidation && ! $this->cleanRules()->validate($row))
 				{
 					return false;
@@ -879,9 +899,11 @@ abstract class BaseModel
 
 				// Must be called first so we don't
 				// strip out created_at values.
+				// 必须首先调用,这样我们就不会去掉created_at值。
 				$row = $this->doProtectFields($row);
 
 				// Set created_at and updated_at with same time
+				// 设置created_at和updated_at同时
 				$date = $this->setDate();
 
 				if ($this->useTimestamps && $this->createdField && ! array_key_exists($this->createdField, $row))
@@ -921,6 +943,7 @@ abstract class BaseModel
 		$data = $this->transformDataToArray($data, 'update');
 
 		// Validate data before saving.
+		// 保存前验证数据
 		if (! $this->skipValidation && ! $this->cleanRules(true)->validate($data))
 		{
 			return false;
@@ -928,10 +951,12 @@ abstract class BaseModel
 
 		// Must be called first so we don't
 		// strip out updated_at values.
+		// 必须先调用，以免删除更新时间值。
 		$data = $this->doProtectFields($data);
 
 		// doProtectFields() can further remove elements from
 		// $data so we need to check for empty dataset again
+		// doProtectFields()可以进一步删除来自美元数据的元素,因此我们需要再次检查空数据集。
 		if (empty($data))
 		{
 			throw DataException::forEmptyDataset('update');
@@ -991,6 +1016,7 @@ abstract class BaseModel
 				// If $data is using a custom class with public or protected
 				// properties representing the collection elements, we need to grab
 				// them as an array.
+				// 如果 $data 使用的是一个自定义类，且该类具有表示集合元素的公共或受保护属性，我们需要将其作为数组获取。
 				if (is_object($row) && ! $row instanceof stdClass)
 				{
 					$row = $this->objectToArray($row, true, true);
@@ -999,25 +1025,30 @@ abstract class BaseModel
 				// If it's still a stdClass, go ahead and convert to
 				// an array so doProtectFields and other model methods
 				// don't have to do special checks.
+				// 如果仍然是 stdClass，就直接转换为数组，这样 doProtectFields 和其他模型方法就不需要进行特殊检查了。
 				if (is_object($row))
 				{
 					$row = (array) $row;
 				}
 
 				// Validate data before saving.
+				// 在保存之前验证数据
 				if (! $this->skipValidation && ! $this->cleanRules(true)->validate($row))
 				{
 					return false;
 				}
 
 				// Save updateIndex for later
+				// 保存updateIndex
 				$updateIndex = $row[$index] ?? null;
 
 				// Must be called first so we don't
 				// strip out updated_at values.
+				// 必须首先调用,因此我们不会删除updated_at值。
 				$row = $this->doProtectFields($row);
 
 				// Restore updateIndex value in case it was wiped out
+				// 恢复updateIndex值,以防被消灭。
 				if ($updateIndex !== null)
 				{
 					$row[$index] = $updateIndex;
@@ -1114,6 +1145,7 @@ abstract class BaseModel
 	/**
 	 * Works with the find* methods to return only the rows that
 	 * have been deleted.
+	 * 使用 find* 方法返回仅包含已删除行的记录
 	 *
 	 * @return $this
 	 */
@@ -1137,6 +1169,7 @@ abstract class BaseModel
 	public function replace(array $data = null, bool $returnSQL = false)
 	{
 		// Validate data before saving.
+		// 在保存之前验证数据
 		if ($data && ! $this->skipValidation && ! $this->cleanRules(true)->validate($data))
 		{
 			return false;
@@ -1159,6 +1192,7 @@ abstract class BaseModel
 	public function errors(bool $forceDB = false)
 	{
 		// Do we have validation errors?
+		// 我们有验证错误吗？
 		if (! $forceDB && ! $this->skipValidation)
 		{
 			$errors = $this->validation->getErrors();
@@ -1202,6 +1236,7 @@ abstract class BaseModel
 
 		$page = $page >= 1 ? $page : $pager->getCurrentPage($group);
 		// Store it in the Pager library, so it can be paginated in the views.
+		// 将其存储在Pager库中，以便在视图中对其进行分页。
 		$this->pager = $pager->store($group, $page, $perPage, $this->countAllResults(false), $segment);
 		$perPage     = $this->pager->getPerPage($group);
 		$offset      = ($page - 1) * $perPage;
@@ -1483,6 +1518,7 @@ abstract class BaseModel
 		}
 
 		//Validation requires array, so cast away.
+		// 验证需要数组，因此丢弃。
 		if (is_object($data))
 		{
 			$data = (array) $data;
@@ -1492,6 +1528,7 @@ abstract class BaseModel
 
 		// If no data existed that needs validation
 		// our job is done here.
+		// 如果不存在需要验证的数据，那么我们的工作就完成了。
 		if (empty($rules))
 		{
 			return true;
@@ -1515,6 +1552,7 @@ abstract class BaseModel
 
 		// ValidationRules can be either a string, which is the group name,
 		// or an array of rules.
+		// 验证规则可以是字符串,也可以是组名,也可以是一系列规则。
 		if (is_string($rules))
 		{
 			// @phpstan-ignore-next-line
@@ -1604,12 +1642,15 @@ abstract class BaseModel
 	 *
 	 * It is the responsibility of the callback methods to return
 	 * the data itself.
+	 * 返回数据本身是回调方法的职责。
 	 *
 	 * Each $eventData array MUST have a 'data' key with the relevant
 	 * data for callback methods (like an array of key/value pairs to insert
 	 * or update, an array of results, etc)
+	 * 每个$ eventData数组必须有一个“数据”键,与回调方法的相关数据(比如一个键/值对的数组插入或更新,一个结果的数组,等等)。
 	 *
 	 * If callbacks are not allowed then returns $eventData immediately.
+	 * 如果不允许回调,那么立即返回$ eventData。
 	 *
 	 * @param string $event     Event
 	 * @param array  $eventData Event Data
@@ -1621,6 +1662,7 @@ abstract class BaseModel
 	protected function trigger(string $event, array $eventData)
 	{
 		// Ensure it's a valid event
+		// 确保它是一个有效的事件
 		if (! isset($this->{$event}) || empty($this->{$event}))
 		{
 			return $eventData;
@@ -1696,6 +1738,7 @@ abstract class BaseModel
 		$properties = $this->objectToRawArray($data, $onlyChanged, $recursive);
 
 		// Convert any Time instances to appropriate $dateFormat
+		// 将任何时间实例转换为适当的$ dateFormat
 		if ($properties)
 		{
 			$properties = array_map(function ($value) {
@@ -1738,9 +1781,11 @@ abstract class BaseModel
 
 			// Loop over each property,
 			// saving the name/value in a new array we can return.
+			// 在每个属性中循环,在一个新的数组中保存名称/值,我们可以返回。
 			foreach ($props as $prop)
 			{
 				// Must make protected values accessible.
+				// 必须使受保护的值能够访问
 				$prop->setAccessible(true);
 				$properties[$prop->getName()] = $prop->getValue($data);
 			}
@@ -1777,6 +1822,7 @@ abstract class BaseModel
 		// If $data is using a custom class with public or protected
 		// properties representing the collection elements, we need to grab
 		// them as an array.
+		// 如果$数据是使用一个带有公共或受保护属性的自定义类来表示集合元素,那么我们需要将它们作为一个数组来获取。
 		if (is_object($data) && ! $data instanceof stdClass)
 		{
 			$data = $this->objectToArray($data, true, true);
@@ -1785,12 +1831,14 @@ abstract class BaseModel
 		// If it's still a stdClass, go ahead and convert to
 		// an array so doProtectFields and other model methods
 		// don't have to do special checks.
+		// 如果它仍然是一个stdClass,那么就继续转换到一个数组,这样doProtectFields和其他模型方法不必做特殊的检查。
 		if (is_object($data))
 		{
 			$data = (array) $data;
 		}
 
 		// If it's still empty here, means $data is no change or is empty object
+		// 如果这里仍然是空的,则意味着$数据是没有更改的,或者是空的对象。
 		if (empty($data))
 		{
 			throw DataException::forEmptyDataset($type);
@@ -1918,6 +1966,7 @@ abstract class BaseModel
 					{
 						// Should only be an `errors` array
 						// which doesn't take placeholders.
+						// 只应该是一个“错误”数组,而不是占位符。
 						if (is_array($row))
 						{
 							continue;

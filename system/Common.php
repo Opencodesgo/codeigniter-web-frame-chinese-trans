@@ -78,12 +78,14 @@ if (! function_exists('cache'))
 		$cache = Services::cache();
 
 		// No params - return cache object
+		// 没有params -返回缓存对象
 		if (is_null($key))
 		{
 			return $cache;
 		}
 
 		// Still here? Retrieve the value.
+		// 还在这里吗?检索值。
 		return $cache->get($key);
 	}
 }
@@ -104,6 +106,7 @@ if (! function_exists('clean_path'))
 	function clean_path(string $path): string
 	{
 		// Resolve relative paths
+		// 解析相对路径
 		$path = realpath($path) ?: $path;
 
 		switch (true)
@@ -150,6 +153,7 @@ if (! function_exists('command'))
 
 		/**
 		 * Adopted from Symfony's `StringInput::tokenize()` with few changes.
+		 * 从Symfony的“StringInput”中通过:tokenize()“几乎没有什么变化。
 		 *
 		 * @see https://github.com/symfony/symfony/blob/master/src/Symfony/Component/Console/Input/StringInput.php
 		 */
@@ -196,6 +200,7 @@ if (! function_exists('command'))
 				{
 					// add to segments if not starting with '-'
 					// and not an option value
+					// 如果没有开始,就添加到分段,而不是选择值。
 					$params[] = $arg;
 				}
 
@@ -329,8 +334,10 @@ if (! function_exists('db_connect'))
 	 *
 	 * This is a convenience wrapper for \Config\Database::connect()
 	 * and supports the same parameters. Namely:
+	 * 这是\ Config \ Database的方便包装::connect()和支持相同的参数。即:
 	 *
 	 * When passing in $db, you may pass any of the following to connect:
+	 * 当使用$ db时,您可以通过以下任何一个连接:
 	 * - group name
 	 * - existing connection instance
 	 * - array of database configuration values
@@ -388,12 +395,14 @@ if (! function_exists('env'))
 		$value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
 
 		// Not found? Return the default value
+		// 没有找到吗?返回默认值
 		if ($value === false)
 		{
 			return $default;
 		}
 
 		// Handle any boolean values
+		// 处理任何布尔值
 		switch (strtolower($value))
 		{
 			case 'true':
@@ -420,6 +429,7 @@ if (! function_exists('esc'))
 	 * If $data is a string, then it simply escapes and returns it.
 	 * If $data is an array, then it loops over it, escaping each
 	 * 'value' of the key/value pairs.
+	 * 如果 $data 是字符串，则直接进行转义并返回。如果 $data 是数组，则遍历该数组，对每个键值对的“值”进行转义。
 	 *
 	 * Valid context values: html, js, css, url, attr, raw, null
 	 *
@@ -447,6 +457,7 @@ if (! function_exists('esc'))
 			// Provide a way to NOT escape data since
 			// this could be called automatically by
 			// the View library.
+			// 提供一种方式来防止数据被意外逃脱，因为这可能会被视图库自动调用。
 			if (empty($context) || $context === 'raw')
 			{
 				return $data;
@@ -523,6 +534,7 @@ if (! function_exists('force_https'))
 
 		// If the session status is active, we should regenerate
 		// the session ID for safety sake.
+		// 如果会话状态为活动状态，出于安全考虑，我们应该重新生成会话ID。
 		if (ENVIRONMENT !== 'testing' && session_status() === PHP_SESSION_ACTIVE)
 		{
 			// @codeCoverageIgnoreStart
@@ -548,6 +560,7 @@ if (! function_exists('force_https'))
 		);
 
 		// Set an HSTS header
+		// 设置一个HSTS头
 		$response->setHeader('Strict-Transport-Security', 'max-age=' . $duration);
 		$response->redirect($uri);
 		$response->sendHeaders();
@@ -570,6 +583,7 @@ if (! function_exists('function_usable'))
 	 * Executes a function_exists() check, and if the Suhosin PHP
 	 * extension is loaded - checks whether the function that is
 	 * checked might be disabled in there as well.
+	 * 执行一个 function_exists() 检查，如果 Suhosin PHP 扩展已加载，则检查被检测的函数是否也在其中被禁用。
 	 *
 	 * This is useful as function_exists() will return FALSE for
 	 * functions disabled via the *disable_functions* php.ini
@@ -634,12 +648,14 @@ if (! function_exists('helper'))
 		}
 
 		// Store a list of all files to include...
+		// 存储要包含的所有文件的列表…
 		$includes = [];
 
 		foreach ($filenames as $filename)
 		{
 			// Store our system and application helper
 			// versions so that we can control the load ordering.
+			// 存储我们的系统和应用程序辅助版本，以便我们能够控制负载顺序。
 			$systemHelper  = null;
 			$appHelper     = null;
 			$localIncludes = [];
@@ -650,6 +666,7 @@ if (! function_exists('helper'))
 			}
 
 			// Check if this helper has already been loaded
+			// 检查这个帮助器是否已经加载
 			if (in_array($filename, $loaded, true))
 			{
 				continue;
@@ -657,6 +674,7 @@ if (! function_exists('helper'))
 
 			// If the file is namespaced, we'll just grab that
 			// file and not search for any others
+			// 如果文件有命名空间，我们只需获取该文件，而无需搜索其他文件。
 			if (strpos($filename, '\\') !== false)
 			{
 				$path = $loader->locateFile($filename, 'Helpers');
@@ -671,6 +689,7 @@ if (! function_exists('helper'))
 			}
 
 			// No namespaces, so search in all available locations
+			// 没有命名空间，因此在所有可用位置进行搜索。
 			else
 			{
 				$paths = $loader->search('Helpers/' . $filename);
@@ -698,6 +717,7 @@ if (! function_exists('helper'))
 				}
 
 				// App-level helpers should override all others
+				// 应用级的帮助程序应该覆盖所有其他的
 				if (! empty($appHelper))
 				{
 					// @codeCoverageIgnoreStart
@@ -707,9 +727,11 @@ if (! function_exists('helper'))
 				}
 
 				// All namespaced files get added in next
+				// 所有带有名称空间的文件将在next中添加
 				$includes = array_merge($includes, $localIncludes);
 
 				// And the system default one should be added in last.
+				// 最后应该添加系统默认的
 				if (! empty($systemHelper))
 				{
 					$includes[] = $systemHelper;
@@ -719,6 +741,7 @@ if (! function_exists('helper'))
 		}
 
 		// Now actually include all of the files
+		// 现在实际上包括所有的文件
 		if (! empty($includes))
 		{
 			foreach ($includes as $path)
@@ -768,6 +791,7 @@ if (! function_exists('is_really_writable'))
 	function is_really_writable(string $file): bool
 	{
 		// If we're on a Unix server with safe_mode off we call is_writable
+		// 如果我们在Unix服务器上使用safe_mode,我们调用is_writable。
 		if (DIRECTORY_SEPARATOR === '/' || ! ini_get('safe_mode'))
 		{
 			return is_writable($file);
@@ -827,6 +851,7 @@ if (! function_exists('log_message'))
 	/**
 	 * A convenience/compatibility method for logging events through
 	 * the Log system.
+	 * 通过日志系统的日志事件的方便/兼容性方法。
 	 *
 	 * Allowed log levels are:
 	 *  - emergency
@@ -849,6 +874,7 @@ if (! function_exists('log_message'))
 		// When running tests, we want to always ensure that the
 		// TestLogger is running, which provides utilities for
 		// for asserting that logs were called in the test code.
+		// 在运行测试时,我们希望始终确保TestLogger正在运行,它为断言在测试代码中调用日志的方法提供实用程序。
 		if (ENVIRONMENT === 'testing')
 		{
 			$logger = new TestLogger(new Logger());
@@ -886,6 +912,7 @@ if (! function_exists('old'))
 	/**
 	 * Provides access to "old input" that was set in the session
 	 * during a redirect()->withInput().
+	 * 在重定向()- > withInput()中提供在会话中设置的“旧输入”
 	 *
 	 * @param string         $key
 	 * @param null           $default
@@ -896,6 +923,7 @@ if (! function_exists('old'))
 	function old(string $key, $default = null, $escape = 'html')
 	{
 		// Ensure the session is loaded
+		// 确保加载会话
 		if (session_status() === PHP_SESSION_NONE && ENVIRONMENT !== 'testing')
 		{
 			// @codeCoverageIgnoreStart
@@ -909,12 +937,14 @@ if (! function_exists('old'))
 
 		// Return the default value if nothing
 		// found in the old input.
+		// 返回默认值,如果在旧输入中没有找到。
 		if (is_null($value))
 		{
 			return $default;
 		}
 
 		// If the result was serialized array or string, then unserialize it for use...
+		// 如果结果是序列化数组或字符串,则将它序列化为使用……
 		if (is_string($value))
 		{
 			if (strpos($value, 'a:') === 0 || strpos($value, 's:') === 0)
@@ -964,6 +994,7 @@ if (! function_exists('remove_invisible_characters'))
 	 *
 	 * This prevents sandwiching null characters
 	 * between ascii characters, like Java\0script.
+	 * 这可以防止在ascii字符之间夹夹空字符,比如Java \ 0script。
 	 *
 	 * @param string  $str
 	 * @param boolean $urlEncoded
@@ -976,6 +1007,7 @@ if (! function_exists('remove_invisible_characters'))
 
 		// every control character except newline (dec 10),
 		// carriage return (dec 13) and horizontal tab (dec 09)
+		// 除newline(dec 10)、回车(dec 13)和水平选项卡(dec 09)。
 		if ($urlEncoded)
 		{
 			$nonDisplayables[] = '/%0[0-8bcef]/';  // url encoded 00-08, 11, 12, 14, 15
@@ -1036,6 +1068,7 @@ if (! function_exists('session'))
 		$session = Services::session();
 
 		// Returning a single item?
+		// 返回单个项目?
 		if (is_string($val))
 		{
 			return $session->get($val);
@@ -1088,6 +1121,7 @@ if (! function_exists('single_service'))
 		if ($service === null)
 		{
 			// The service is not defined anywhere so just return.
+			// 在任何地方,服务都没有被定义。
 			return null;
 		}
 
@@ -1100,16 +1134,19 @@ if (! function_exists('single_service'))
 		{
 			// This service needs only one argument, which is the shared
 			// instance flag, so let's wrap up and pass false here.
+			// 此服务只需一个参数，即共享实例标志，因此我们在这里统一设置为 false。
 			return $service::$name(false);
 		}
 
 		// Fill in the params with the defaults, but stop before the last
+		// 用默认值填充参数，但在最后一个参数之前停止。
 		for ($startIndex = count($params); $startIndex <= $count - 2; $startIndex++)
 		{
 			$params[$startIndex] = $mParam[$startIndex]->getDefaultValue();
 		}
 
 		// Ensure the last argument will not create a shared instance
+		// 确保最后一个参数不会创建共享实例
 		$params[$count - 1] = false;
 
 		return $service::$name(...$params);

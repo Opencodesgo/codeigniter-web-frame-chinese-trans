@@ -311,6 +311,7 @@ class Table
 	{
 		// The table data can optionally be passed to this function
 		// either as a database result object or an array
+		// 表格数据可选择以数据库结果对象或数组的形式传递给此函数
 		if (! empty($tableData))
 		{
 			if ($tableData instanceof BaseResult)
@@ -324,6 +325,7 @@ class Table
 		}
 
 		// Is there anything to display? No? Smite them!
+		// 有什么要展示的吗？没有?击杀他们!
 		if (empty($this->heading) && empty($this->rows))
 		{
 			return 'Undefined table data';
@@ -448,6 +450,7 @@ class Table
 		$out .= $this->template['table_close'];
 
 		// Clear table class properties before generating the table
+		// 在生成表之前清除表类属性
 		$this->clear();
 
 		return $out;

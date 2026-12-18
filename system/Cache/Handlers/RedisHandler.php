@@ -78,6 +78,7 @@ class RedisHandler extends BaseHandler
 	 * 类的析构函数
 	 *
 	 * Closes the connection to Redis if present.
+	 * 如果存在，关闭与Redis的连接。
 	 */
 	public function __destruct()
 	{

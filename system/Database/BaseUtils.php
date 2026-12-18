@@ -186,10 +186,12 @@ abstract class BaseUtils
 			}
 
 			// Build the result array...
+			// 构建结果数组…
 
 			$res = $res->getResultArray();
 
 			// Postgre & SQLite3 returns empty array
+			// Postgre & SQLite3返回空数组
 			if (empty($res))
 			{
 				$key = $tableName;
@@ -265,6 +267,7 @@ abstract class BaseUtils
 		$out = substr($out, 0, -strlen($delim)) . $newline;
 
 		// Next blast through the result array and build out the rows
+		// 接下来浏览结果数组并构建行
 		while ($row = $query->getUnbufferedRow('array'))
 		{
 			$line = [];
@@ -302,14 +305,17 @@ abstract class BaseUtils
 		}
 
 		// Create variables for convenience
+		// 为方便而创建变量
 		$root    = $params['root'];
 		$newline = $params['newline'];
 		$tab     = $params['tab'];
 		$element = $params['element'];
 
 		// Load the xml helper
+		// 加载xml助手
 		helper('xml');
 		// Generate the result
+		// 产生结果
 		$xml = '<' . $root . '>' . $newline;
 		while ($row = $query->getUnbufferedRow())
 		{
@@ -384,6 +390,7 @@ abstract class BaseUtils
 		}
 
 		// Validate the format
+		// 验证格式
 		if (! in_array($prefs['format'], ['gzip', 'txt'], true))
 		{
 			$prefs['format'] = 'txt';

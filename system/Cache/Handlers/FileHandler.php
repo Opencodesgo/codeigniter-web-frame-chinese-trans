@@ -335,6 +335,7 @@ class FileHandler extends BaseHandler
 		if ($data['ttl'] > 0 && time() > $data['time'] + $data['ttl'])
 		{
 			// If the file is still there then remove it
+			// 如果文件仍然存在，那么删除它。
 			if (is_file($this->path . $key))
 			{
 				unlink($this->path . $key);
@@ -460,6 +461,7 @@ class FileHandler extends BaseHandler
 		if ($fp = @opendir($sourceDir))
 		{
 			// reset the array and make sure $source_dir has a trailing slash on the initial call
+			// 重置数组并确保$source_dir在初始调用时有一个尾斜杠。
 			if ($_recursion === false)
 			{
 				$_filedata = [];

@@ -83,6 +83,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Sub-driver
+	 * 子驱动程序
 	 *
 	 * @used-by CI_DB_pdo_driver
 	 * @var     string
@@ -126,6 +127,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Collation
+	 * 排序
 	 *
 	 * @var string
 	 */
@@ -155,8 +157,10 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Strict ON flag
+	 * 严格标识。
 	 *
 	 * Whether we're running in strict SQL mode.
+	 * 我们是否运行严格的SQL模式。
 	 *
 	 * @var boolean
 	 */
@@ -376,6 +380,7 @@ abstract class BaseConnection implements ConnectionInterface
 		 *
 		 * Depending on the database driver, conn_id can be either
 		 * boolean TRUE, a resource or an object.
+		 * 根据数据库驱动程序,conn_id可以是布尔TRUE、资源或对象。
 		 */
 		if ($this->connID)
 		{
@@ -389,6 +394,7 @@ abstract class BaseConnection implements ConnectionInterface
 		try
 		{
 			// Connect to the database and set the connection ID
+			// 连接到数据库并设置连接ID
 			$this->connID = $this->connect($this->pConnect);
 		}
 		catch (Throwable $e)
@@ -397,15 +403,19 @@ abstract class BaseConnection implements ConnectionInterface
 		}
 
 		// No connection resource? Check if there is a failover else throw an error
+		// 没有连接资源?检查是否有故障转移器抛出错误。
 		if (! $this->connID)
 		{
 			// Check if there is a failover set
+			// 检查是否有故障转移器
 			if (! empty($this->failover) && is_array($this->failover))
 			{
 				// Go over all the failovers
+				// 看看所有的故障爱好者
 				foreach ($this->failover as $failover)
 				{
 					// Replace the current settings with those of the failover
+					// 用故障转移替换当前设置
 					foreach ($failover as $key => $val)
 					{
 						if (property_exists($this, $key))
@@ -417,6 +427,7 @@ abstract class BaseConnection implements ConnectionInterface
 					try
 					{
 						// Try to connect
+						// 试着连接
 						$this->connID = $this->connect($this->pConnect);
 					}
 					catch (Throwable $e)
@@ -425,6 +436,7 @@ abstract class BaseConnection implements ConnectionInterface
 					}
 
 					// If a connection is made break the foreach loop
+					// 如果一个连接打破了foreach循环
 					if ($this->connID)
 					{
 						break;
@@ -433,6 +445,7 @@ abstract class BaseConnection implements ConnectionInterface
 			}
 
 			// We still don't have a connection?
+			// 我们还没有联系?
 			if (! $this->connID)
 			{
 				throw new DatabaseException('Unable to connect to the database.');
@@ -663,6 +676,7 @@ abstract class BaseConnection implements ConnectionInterface
 	 *
 	 * Should automatically handle different connections for read/write
 	 * queries if needed.
+	 * 如果需要,应该自动处理不同的读写查询连接。
 	 *
 	 * @param string  $sql
 	 * @param mixed   ...$binds
@@ -699,14 +713,17 @@ abstract class BaseConnection implements ConnectionInterface
 
 		// Always save the last query so we can use
 		// the getLastQuery() method.
+		// 总是保存最后一个查询,以便我们使用getLastQuery()方法。
 		$this->lastQuery = $query;
 
 		// Run the query for real
+		// 运行查询
 		if (! $this->pretend && false === ($this->resultID = $this->simpleQuery($query->getQuery())))
 		{
 			$query->setDuration($startTime, $startTime);
 
 			// This will trigger a rollback if transactions are being used
+			// 如果使用事务,这将触发回滚。
 			if ($this->transDepth !== 0)
 			{
 				$this->transStatus = false;
@@ -718,6 +735,8 @@ abstract class BaseConnection implements ConnectionInterface
 				// if transactions are enabled. If we don't call this here
 				// the error message will trigger an exit, causing the
 				// transactions to remain in limbo.
+				// 如果启用了事务,我们将此函数称为回滚查询。
+				// 如果我们不称此为“错误消息”,将触发退出,导致事务处于不确定状态。
 				while ($this->transDepth !== 0)
 				{
 					$transDepth = $this->transDepth;
@@ -736,6 +755,7 @@ abstract class BaseConnection implements ConnectionInterface
 			if (! $this->pretend)
 			{
 				// Let others do something with this query.
+				// 让其他人用这个查询做点什么
 				Events::trigger('DBQuery', $query);
 			}
 
@@ -747,12 +767,14 @@ abstract class BaseConnection implements ConnectionInterface
 		if (! $this->pretend)
 		{
 			// Let others do something with this query
+			// 让别人用这个查询做点什么
 			Events::trigger('DBQuery', $query);
 		}
 
 		// If $pretend is true, then we just want to return
 		// the actual query object here. There won't be
 		// any results to return.
+		// 如果$假装是正确的,那么我们只是想在这里返回实际的查询对象。不会有任何结果返回。
 		return $this->pretend ? $query : new $resultClass($this->connID, $this->resultID);
 	}
 
@@ -786,6 +808,7 @@ abstract class BaseConnection implements ConnectionInterface
 	 * 禁用事务。
 	 *
 	 * This permits transactions to be disabled at run-time.
+	 * 这允许在运行时禁用事务。
 	 *
 	 * @return void
 	 */
@@ -803,9 +826,11 @@ abstract class BaseConnection implements ConnectionInterface
 	 * When strict mode is enabled, if you are running multiple groups of
 	 * transactions, if one group fails all subsequent groups will be
 	 * rolled back.
+	 * 如果启用了严格的模式,如果您运行的是多个事务组,如果一个组失败,所有后续组将会返回。
 	 *
 	 * If strict mode is disabled, each group is treated autonomously,
 	 * meaning a failure of one group will not affect any others
+	 * 如果严格的模式是禁用的,每个组都是自主处理的,这意味着一个组的失败不会影响任何一个组。
 	 *
 	 * @param boolean $mode = true
 	 *
@@ -853,6 +878,7 @@ abstract class BaseConnection implements ConnectionInterface
 		}
 
 		// The query() function will set this flag to FALSE in the event that a query failed
+		// 查询()函数将在查询失败的事件中设置该标记为FALSE
 		if ($this->transStatus === false || $this->transFailure === true)
 		{
 			$this->transRollback();
@@ -860,6 +886,7 @@ abstract class BaseConnection implements ConnectionInterface
 			// If we are NOT running in strict mode, we will reset
 			// the _trans_status flag so that subsequent groups of
 			// transactions will be permitted.
+			// 如果我们没有严格的运行模式,我们将重新设置_trans_status标志,这样以后的事务组将被允许。
 			if ($this->transStrict === false)
 			{
 				$this->transStatus = true;
@@ -902,6 +929,7 @@ abstract class BaseConnection implements ConnectionInterface
 		}
 
 		// When transactions are nested we only begin/commit/rollback the outermost ones
+		// 当事务被嵌套时,我们只开始/提交/回滚最外层。
 		if ($this->transDepth > 0)
 		{
 			$this->transDepth ++;
@@ -916,6 +944,8 @@ abstract class BaseConnection implements ConnectionInterface
 		// Reset the transaction failure flag.
 		// If the $test_mode flag is set to TRUE transactions will be rolled back
 		// even if the queries produce a successful result.
+		// 重置事务失败标志。
+		// 如果将$ test_mode标记设置为真正的事务,即使查询产生成功的结果,也会回滚。
 		$this->transFailure = ($testMode === true);
 
 		if ($this->_transBegin())
@@ -943,6 +973,7 @@ abstract class BaseConnection implements ConnectionInterface
 		}
 
 		// When transactions are nested we only begin/commit/rollback the outermost ones
+		// 当事务被嵌套时,我们只开始/提交/回滚最外层。
 		if ($this->transDepth > 1 || $this->_transCommit())
 		{
 			$this->transDepth --;
@@ -991,6 +1022,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Commit Transaction
+	 * 提交事务
 	 *
 	 * @return boolean
 	 */
@@ -1000,6 +1032,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Rollback Transaction
+	 * 回滚事务
 	 *
 	 * @return boolean
 	 */
@@ -1035,6 +1068,8 @@ abstract class BaseConnection implements ConnectionInterface
 	 * be used to execute multiple statements against. Within the
 	 * closure, you would build the query in any normal way, though
 	 * the Query Builder is the expected manner.
+	 * 在数据库中创建一个准备好的语句,然后使用可以执行多个语句的数据库。
+	 * 在闭包中,您将以任何正常的方式构建查询,尽管查询构建器是预期的方式。
 	 *
 	 * Example:
 	 *    $stmt = $db->prepare(function($db)
@@ -1141,12 +1176,14 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Protect Identifiers
+	 * 保护标识符。
 	 *
 	 * This function is used extensively by the Query Builder class, and by
 	 * a couple functions in this class.
 	 * It takes a column or table name (optionally with an alias) and inserts
 	 * the table prefix onto it. Some logic is necessary in order to deal with
 	 * column names that include the path. Consider a query like this:
+	 * 这个函数被查询生成器类广泛使用,在这个类中有两个函数。
 	 *
 	 * SELECT hostname.database.table.column AS c FROM hostname.database.table
 	 *
@@ -1188,6 +1225,7 @@ abstract class BaseConnection implements ConnectionInterface
 		// If a parenthesis is found we know that we do not need to
 		// escape the data or add a prefix. There's probably a more graceful
 		// way to deal with this, but I'm not thinking of it
+		// 这基本上是对使用MAX、MIN等查询的错误修复。
 		//
 		// Added exception for single quotes as well, we don't want to alter
 		// literal strings.
@@ -1359,6 +1397,7 @@ abstract class BaseConnection implements ConnectionInterface
 		}
 
 		// Avoid breaking functions and literal values inside queries
+		// 避免在查询中破坏函数和文字值
 		if (ctype_digit($item)
 			|| $item[0] === "'"
 			|| ($this->escapeChar !== '"' && $item[0] === '"')
@@ -1402,8 +1441,10 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * DB Prefix
+	 * DB前缀。
 	 *
 	 * Prepends a database prefix if one exists in configuration
+	 * 如果在配置中存在一个数据库前缀。
 	 *
 	 * @param string $table the table
 	 *
@@ -1496,6 +1537,7 @@ abstract class BaseConnection implements ConnectionInterface
 		$str = $this->_escapeString($str);
 
 		// escape LIKE condition wildcards
+		// 逃跑像条件通配符
 		if ($like === true)
 		{
 			return str_replace([
@@ -1517,9 +1559,11 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Escape LIKE String
+	 * 逸出类似字符串。
 	 *
 	 * Calls the individual driver for platform
 	 * specific escaping for LIKE conditions
+	 * 调用单个驱动程序的平台特定的逃避,例如条件。
 	 *
 	 * @param  string|string[] $str
 	 * @return string|string[]
@@ -1533,8 +1577,10 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Platform independent string escape.
+	 * 平台独立的字符串逃脱。
 	 *
 	 * Will likely be overridden in child classes.
+	 * 可能会在子类被重写。
 	 *
 	 * @param string $str
 	 *
@@ -1550,6 +1596,7 @@ abstract class BaseConnection implements ConnectionInterface
 	/**
 	 * This function enables you to call PHP database functions that are not natively included
 	 * in CodeIgniter, in a platform independent manner.
+	 * 这个函数使您可以调用PHP数据库函数,这些函数在平台独立的方式中并没有被排除在CodeIgniter中。
 	 *
 	 * @param string $functionName
 	 * @param array  ...$params
@@ -1582,11 +1629,12 @@ abstract class BaseConnection implements ConnectionInterface
 
 	//--------------------------------------------------------------------
 	//--------------------------------------------------------------------
-	// META Methods
+	// META Methods	元方法
 	//--------------------------------------------------------------------
 
 	/**
 	 * Returns an array of table names
+	 * 返回一个表名的数组
 	 *
 	 * @param  boolean $constrainByPrefix = FALSE
 	 * @return boolean|array
@@ -1595,6 +1643,7 @@ abstract class BaseConnection implements ConnectionInterface
 	public function listTables(bool $constrainByPrefix = false)
 	{
 		// Is there a cached result?
+		// 是否有缓存的结果?
 		if (isset($this->dataCache['table_names']) && $this->dataCache['table_names'])
 		{
 			return $constrainByPrefix ?
@@ -1617,6 +1666,7 @@ abstract class BaseConnection implements ConnectionInterface
 		foreach ($query->getResultArray() as $row)
 		{
 			// Do we know from which column to get the table name?
+			// 我们知道从哪个列获得表名吗?
 			if (! isset($key))
 			{
 				if (isset($row['table_name']))
@@ -1633,6 +1683,7 @@ abstract class BaseConnection implements ConnectionInterface
 					 * Due to array_shift() accepting its argument by reference, if
 					 * E_STRICT is on, this would trigger a warning. So we'll have to
 					 * assign it first.
+					 * 我们没有别的选择,只能得到第一个元素的键。
 					 */
 					$key = array_keys($row);
 					$key = array_shift($key);
@@ -1649,6 +1700,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Determine if a particular table exists
+	 * 确定一个特定的表是否存在
 	 *
 	 * @param  string $tableName
 	 * @return boolean
@@ -1662,6 +1714,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Fetch Field Names
+	 * 获取字段名称
 	 *
 	 * @param string $table Table name
 	 *
@@ -1671,6 +1724,7 @@ abstract class BaseConnection implements ConnectionInterface
 	public function getFieldNames(string $table)
 	{
 		// Is there a cached result?
+		// 是否有缓存的结果?
 		if (isset($this->dataCache['field_names'][$table]))
 		{
 			return $this->dataCache['field_names'][$table];
@@ -1696,6 +1750,7 @@ abstract class BaseConnection implements ConnectionInterface
 		foreach ($query->getResultArray() as $row)
 		{
 			// Do we know from where to get the column's name?
+			// 我们知道从哪里得到列的名字吗?
 			if (! isset($key))
 			{
 				if (isset($row['column_name']))
@@ -1709,6 +1764,7 @@ abstract class BaseConnection implements ConnectionInterface
 				else
 				{
 					// We have no other choice but to just get the first element's key.
+					// 我们没有别的选择,只能得到第一个元素的键。
 					$key = key($row);
 				}
 			}
@@ -1810,6 +1866,7 @@ abstract class BaseConnection implements ConnectionInterface
 	 * 允许将引擎设置为一种模式，使查询不会实际执行，但仍会生成、计时等。
 	 *
 	 * This is primarily used by the prepared query functionality.
+	 * 这主要是由准备好的查询功能所使用的。
 	 *
 	 * @param boolean $pretend
 	 *
@@ -1865,6 +1922,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Generates the SQL for listing tables in a platform-dependent manner.
+	 * 生成以平台依赖方式列出表的SQL
 	 *
 	 * @param boolean $constrainByPrefix
 	 *
@@ -1876,6 +1934,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Generates a platform-specific query string so that the column names can be fetched.
+	 * 生成一个特定于平台的查询字符串,以便获取列名。
 	 *
 	 * @param string $table
 	 *
@@ -1887,6 +1946,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Platform-specific field data information.
+	 * 特定于平台的字段数据信息
 	 *
 	 * @param  string $table
 	 * @see    getFieldData()
@@ -1898,6 +1958,7 @@ abstract class BaseConnection implements ConnectionInterface
 
 	/**
 	 * Platform-specific index data.
+	 * 特定于平台的索引数据
 	 *
 	 * @param  string $table
 	 * @see    getIndexData()

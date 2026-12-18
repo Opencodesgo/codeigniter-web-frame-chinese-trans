@@ -316,6 +316,7 @@ abstract class BaseResult implements ResultInterface
 			is_array($this->rowData) || $this->rowData = $this->getRowArray();
 
 			// array_key_exists() instead of isset() to allow for NULL values
+			// array_key_存在()而不是isset()来允许NULL值
 			if (empty($this->rowData) || ! array_key_exists($n, $this->rowData))
 			{
 				return null;
@@ -375,6 +376,7 @@ abstract class BaseResult implements ResultInterface
 	 * 将结果中的单行作为数组返回。
 	 *
 	 * If row doesn't exist, returns null.
+	 * 如果row不存在，则返回null。
 	 *
 	 * @param integer $n
 	 *
@@ -655,6 +657,7 @@ abstract class BaseResult implements ResultInterface
 	 * 将结果集作为数组返回。
 	 *
 	 * Overridden by driver classes.
+	 * 被驱动程序类覆盖。
 	 *
 	 * @return mixed
 	 */

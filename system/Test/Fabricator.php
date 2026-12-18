@@ -145,6 +145,7 @@ class Fabricator
 		$this->faker = Factory::create($this->locale);
 
 		// Determine eligible date fields
+		// 确定符合条件的日期字段
 		foreach (['createdField', 'updatedField', 'deletedField'] as $field)
 		{
 			if (! empty($this->model->$field))
@@ -534,6 +535,7 @@ class Fabricator
 		}
 
 		// Get the array values and apply them to the object
+		// 获取数组值并将其应用于对象
 		$array  = $this->makeArray();
 		$object = new $className();
 
@@ -569,6 +571,7 @@ class Fabricator
 	public function create(int $count = null, bool $mock = false)
 	{
 		// Intercept mock requests
+		// 拦截模拟请求
 		if ($mock)
 		{
 			return $this->createMock($count);
@@ -643,6 +646,7 @@ class Fabricator
 			$fields[$this->model->primaryKey] = $i;
 
 			// Merge fields
+			// 合并字段
 			if (is_array($result))
 			{
 				$result = array_merge($result, $fields);

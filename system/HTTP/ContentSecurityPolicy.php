@@ -102,6 +102,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -109,6 +110,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -116,6 +118,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var string
 	 */
@@ -123,6 +126,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -130,6 +134,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -137,6 +142,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -144,6 +150,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array|string
 	 */
@@ -151,6 +158,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var boolean
 	 */
@@ -158,6 +166,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var boolean
 	 */
@@ -165,6 +174,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array
 	 */
@@ -177,6 +187,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * Used for security enforcement
+	 * 用于安全执行
 	 *
 	 * @var array
 	 */
@@ -224,6 +235,7 @@ class ContentSecurityPolicy
 	 * 在请求中编译并设置适当的标头。
 	 *
 	 * Should be called just prior to sending the response to the user agent.
+	 * 应该在发送对用户代理的响应之前调用。
 	 *
 	 * @param ResponseInterface $response
 	 *
@@ -326,6 +338,7 @@ class ContentSecurityPolicy
 	 *
 	 * default_src is the URI that is used for many of the settings when
 	 * no other source has been set.
+	 * default_src是在没有其他源设置时用于许多设置的URI。
 	 *
 	 * @see http://www.w3.org/TR/CSP/#directive-default-src
 	 *
@@ -590,6 +603,7 @@ class ContentSecurityPolicy
 
 	/**
 	 * DRY method to add an string or array to a class property.
+	 * 将字符串或数组添加到类属性的干燥方法
 	 *
 	 * @param string|array $options
 	 * @param string       $target
@@ -648,6 +662,7 @@ class ContentSecurityPolicy
 		}
 
 		// Replace style placeholders with nonces
+		// 替换带有非ces的样式占位符
 		$body = preg_replace_callback('/{csp-style-nonce}/', function ($matches) {
 			$nonce = bin2hex(random_bytes(12));
 
@@ -657,6 +672,7 @@ class ContentSecurityPolicy
 		}, $body);
 
 		// Replace script placeholders with nonces
+		// 用非ces替换脚本占位符
 		$body = preg_replace_callback('/{csp-script-nonce}/', function ($matches) {
 			$nonce = bin2hex(random_bytes(12));
 
@@ -682,6 +698,7 @@ class ContentSecurityPolicy
 	{
 		/**
 		 * Ensure both headers are available and arrays...
+		 * 确保两个标题都可用和数组…
 		 *
 		 * @var Response $response
 		 */
@@ -729,6 +746,7 @@ class ContentSecurityPolicy
 		// Compile our own header strings here since if we just
 		// append it to the response, it will be joined with
 		// commas, not semi-colons as we need.
+		// 在这里编译我们的头字符串后,如果我们将它附加到响应中,它将与逗号连接,而不是我们需要的半粗毛。
 		if (! empty($this->tempHeaders))
 		{
 			$header = '';
@@ -739,6 +757,7 @@ class ContentSecurityPolicy
 			}
 
 			// add token only if needed
+			// 只有在需要时才添加令牌
 			if ($this->upgradeInsecureRequests)
 			{
 				$header .= ' upgrade-insecure-requests;';

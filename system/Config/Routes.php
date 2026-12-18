@@ -28,11 +28,13 @@ use CodeIgniter\Exceptions\PageNotFoundException;
  */
 
 // Prevent access to BaseController
+// 防止访问BaseController
 $routes->add('BaseController(:any)', function () {
 	throw PageNotFoundException::forPageNotFound();
 });
 
 // Prevent access to initController method
+// 防止访问initController方法
 $routes->add('(:any)/initController', function () {
 	throw PageNotFoundException::forPageNotFound();
 });

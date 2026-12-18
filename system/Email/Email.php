@@ -538,13 +538,16 @@ class Email
 		}
 
 		// Store the plain text values
+		// 存储普通文本值
 		$this->tmpArchive['fromEmail'] = $from;
 		$this->tmpArchive['fromName']  = $name;
 
 		// prepare the display name
+		// 准备显示名称
 		if ($name !== '')
 		{
 			// only use Q encoding if there are characters that would require it
+			// 只有使用Q编码,如果有字符需要它。
 			if (! preg_match('/[\200-\377]/', $name))
 			{
 				// add slashes for non-printing characters, slashes, and double quotes, and surround it in double quotes
@@ -589,9 +592,11 @@ class Email
 			$this->tmpArchive['replyName'] = $name;
 
 			// only use Q encoding if there are characters that would require it
+			// 只有在有字符需要时才使用Q编码
 			if (! preg_match('/[\200-\377]/', $name))
 			{
 				// add slashes for non-printing characters, slashes, and double quotes, and surround it in double quotes
+				// 在非打印字符、斜杠和双引号中添加斜杠,并将其围绕在双引号内。
 				$name = '"' . addcslashes($name, "\0..\37\177'\"\\") . '"';
 			}
 			else
@@ -637,6 +642,7 @@ class Email
 
 	/**
 	 * Set CC
+	 * 设置CC
 	 *
 	 * @param string $cc
 	 *
@@ -665,6 +671,7 @@ class Email
 
 	/**
 	 * Set BCC
+	 * 设置BCC
 	 *
 	 * @param string $bcc
 	 * @param string $limit
@@ -719,6 +726,7 @@ class Email
 
 	/**
 	 * Set Body
+	 * 设置主体
 	 *
 	 * @param string $body
 	 *
@@ -772,6 +780,7 @@ class Email
 		}
 
 		// declare names on their own, to make phpcbf happy
+		// 自己声明名字，让PHPCBF高兴。
 		$namesAttached = [
 			$file,
 			$newname,
@@ -781,6 +790,7 @@ class Email
 			'name'        => $namesAttached,
 			'disposition' => empty($disposition) ? 'attachment' : $disposition,
 			// Can also be 'inline'  Not sure if it matters
+			// 也可以是“内联”不确定是否重要。
 			'type'        => $mime,
 			'content'     => chunk_split(base64_encode($fileContent)),
 			'multipart'   => 'mixed',
@@ -794,6 +804,7 @@ class Email
 	 * 设置并返回附件Content-ID。
 	 *
 	 * Useful for attached inline pictures
+	 * 用于附加的内联图片。
 	 *
 	 * @param string $filename
 	 *
@@ -882,6 +893,7 @@ class Email
 
 	/**
 	 * Set Wordwrap
+	 * 设置自动换行
 	 *
 	 * @param boolean $wordWrap
 	 *
@@ -1027,6 +1039,7 @@ class Email
 
 	/**
 	 * Set RFC 822 Date
+	 * 设置RFC 822日期
 	 *
 	 * @return string
 	 */
@@ -1102,6 +1115,7 @@ class Email
 
 	/**
 	 * Clean Extended Email Address: Joe Smith <joe@smith.com>
+	 * 干净的扩展电子邮件地址：乔·史密斯<joe@smith.com>
 	 *
 	 * @param string|array $email
 	 *
@@ -1132,6 +1146,7 @@ class Email
 	 * HTML-formatted emails.
 	 * If the user hasn't specified his own alternative message
 	 * it creates one by stripping the HTML
+	 * 提供在html格式的电子邮件的明文标题中使用的原始消息。如果用户没有指定他自己的替代信息,它会通过剥离HTML来创建一个。
 	 *
 	 * @return string
 	 */
@@ -1151,6 +1166,7 @@ class Email
 		}
 
 		// Reduce multiple spaces
+		// 减少多个空间
 		$body = preg_replace('| +|', ' ', $body);
 
 		return ($this->wordWrap) ? $this->wordWrap($body, 76) : $body;
@@ -1168,22 +1184,26 @@ class Email
 	public function wordWrap($str, $charlim = null)
 	{
 		// Set the character limit, if not already present
+		// 设置字符限制,如果还没有。
 		if (empty($charlim))
 		{
 			$charlim = empty($this->wrapChars) ? 76 : $this->wrapChars;
 		}
 
 		// Standardize newlines
+		// 标准化新线路
 		if (strpos($str, "\r") !== false)
 		{
 			$str = str_replace(["\r\n", "\r"], "\n", $str);
 		}
 
 		// Reduce multiple spaces at end of line
+		// 减少一行的多个空格
 		$str = preg_replace('| +\n|', "\n", $str);
 
 		// If the current word is surrounded by {unwrap} tags we'll
 		// strip the entire chunk and replace it with a marker.
+		// 如果当前的词被{ unwrap }标签包围,我们将删除整个块,并用标记替换它。
 		$unwrap = [];
 
 		if (preg_match_all('|\{unwrap\}(.+?)\{/unwrap\}|s', $str, $matches))
@@ -1198,15 +1218,19 @@ class Email
 		// Use PHP's native function to do the initial wordwrap.
 		// We set the cut flag to FALSE so that any individual words that are
 		// too long get left alone. In the next step we'll deal with them.
+		// 使用PHP的本机函数来完成初始的wordwrap。
+		// 我们把划破的旗帜设置为假的,这样任何单独的单词都太长了。下一步我们将处理它们。
 		$str = wordwrap($str, $charlim, "\n", false);
 
 		// Split the string into individual lines of text and cycle through them
+		// 将字符串分割成单个的文本行和循环
 		$output = '';
 
 		foreach (explode("\n", $str) as $line)
 		{
 			// Is the line within the allowed character count?
 			// If so we'll join it to the output and continue
+			// 在允许的字符数中是行吗?如果我们加入到输出并继续。
 			if (static::strlen($line) <= $charlim)
 			{
 				$output .= $line . $this->newline;
@@ -1219,12 +1243,14 @@ class Email
 			do
 			{
 				// If the over-length word is a URL we won't wrap it
+				// 如果超过长度的单词是一个URL,我们就不会把它包装起来。
 				if (preg_match('!\[url.+\]|://|www\.!', $line))
 				{
 					break;
 				}
 
 				// Trim the word down
+				// 把单词修剪掉
 				$temp .= static::substr($line, 0, $charlim - 1);
 				$line = static::substr($line, $charlim - 1);
 			}
@@ -1512,11 +1538,13 @@ class Email
 
 		// $name won't be set if no attachments were appended,
 		// and therefore a boundary wouldn't be necessary
+		// 如果没有附加附件,则不会设置$ name,因此不需要边界。
 		empty($name) || $body .= '--' . $boundary . '--';
 	}
 
 	/**
 	 * Prep Quoted Printable
+	 * Prep报价。
 	 *
 	 * Prepares string for Quoted-Printable Content-Transfer-Encoding
 	 * Refer to RFC 2045 http://www.ietf.org/rfc/rfc2045.txt
@@ -1612,6 +1640,7 @@ class Email
 
 		// We are intentionally wrapping so mail servers will encode characters
 		// properly and MUAs will behave, so {unwrap} must go!
+		// 我们故意包装,所以邮件服务器将正确编码字符,MUAs会表现,因此{ unwrap }必须去!
 		$str = str_replace(['{unwrap}', '{/unwrap}'], '', $str);
 
 		// RFC 2045 specifies CRLF as "\r\n".
@@ -1722,6 +1751,7 @@ class Email
 				]);
 
 				// There are reports that iconv_mime_encode() might fail and return FALSE
+				// 有报告说,iconv_mime_encode()可能失败并返回FALSE
 				if ($output !== false)
 				{
 					// iconv_mime_encode() will always put a header field name.
@@ -2027,6 +2057,7 @@ class Email
 		if (! function_usable('popen') || false === ($fp = @popen($this->mailPath . ' -oi ' . $from . ' -t', 'w')))
 		{
 			// server probably has popen disabled, so nothing we can do to get a verbose error.
+			// 服务器可能已经禁用了popen,所以我们不能做什么来得到一个冗长的错误。
 			return false;
 		}
 
@@ -2110,6 +2141,7 @@ class Email
 		}
 
 		// perform dot transformation on any lines that begin with a dot
+		// 在任何以点开始的行上执行点变换
 		$this->sendData($this->headerStr . preg_replace('/^\./m', '..$1', $this->finalBody));
 		$this->sendData($this->newline . '.');
 		$reply = $this->getSMTPData();
@@ -2446,6 +2478,7 @@ class Email
 
 	/**
 	 * Get Debug Message
+	 * 获取调试信息
 	 *
 	 * @param array $include List of raw data chunks to include in the output
 	 *                       Valid options are: 'headers', 'subject', 'body'
@@ -2457,6 +2490,7 @@ class Email
 		$msg = implode('', $this->debugMessage);
 
 		// Determine which parts of our raw data needs to be printed
+		// 确定需要打印原始数据的哪些部分
 		$rawData = '';
 
 		is_array($include) || $include = [$include]; // @phpstan-ignore-line

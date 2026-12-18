@@ -97,6 +97,7 @@ class DownloadResponse extends Response
 		$this->setMime  = $setMime;
 
 		// Make sure the content type is either specified or detected
+		// 确保内容类型被指定或检测到
 		$this->removeHeader('Content-Type');
 	}
 
@@ -188,6 +189,7 @@ class DownloadResponse extends Response
 		if (! is_string($mime))
 		{
 			// Set the default MIME type to send
+			// 设置默认的MIME类型发送
 			$mime    = 'application/octet-stream';
 			$charset = '';
 		}

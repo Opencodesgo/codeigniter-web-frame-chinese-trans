@@ -322,6 +322,7 @@ class ColorRepresentation extends Representation
         }
 
         // If something has gone horribly wrong
+		// 如果发生了什么可怕的错误
         if ($this->r > 0xFF || $this->g > 0xFF || $this->b > 0xFF || $this->a > 1) {
             $this->variant = null; // @codeCoverageIgnore
         } else {

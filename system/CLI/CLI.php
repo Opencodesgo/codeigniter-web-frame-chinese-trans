@@ -969,6 +969,7 @@ class CLI
 	 *
 	 * This ignores any options that might have been dispersed between
 	 * valid segments in the command:
+	 * 这忽略了命令中有效段之间可能分散的任何选项：
 	 *
 	 *  // segment(3) is 'three', not '-f' or 'anOption'
 	 *  > php spark one two -f anOption three
@@ -1074,6 +1075,7 @@ class CLI
 
 			// If there's a space, we need to group
 			// so it will pass correctly.
+			// 如果有空格，我们需要进行分组，以便正确通过。
 			if (mb_strpos($value, ' ') !== false)
 			{
 				$out .= '"' . $value . '" ';
@@ -1101,9 +1103,11 @@ class CLI
 	public static function table(array $tbody, array $thead = [])
 	{
 		// All the rows in the table will be here until the end
+		// 表中的所有行都将在这里保存到最后
 		$tableRows = [];
 
 		// We need only indexes and not keys
+		// 我们只需要索引而不需要键
 		if (! empty($thead))
 		{
 			$tableRows[] = array_values($thead);

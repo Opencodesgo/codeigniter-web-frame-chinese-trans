@@ -150,6 +150,7 @@ class CodeIgniter
 	/**
 	 * Should the Response instance "pretend"
 	 * to keep from setting headers/cookies/etc
+	 * 应响应实例“假装”,以防止设置 headers/cookie/etc。
 	 *
 	 * @var boolean
 	 */
@@ -187,6 +188,7 @@ class CodeIgniter
 		Services::exceptions()->initialize();
 
 		// Run this check for manual installations
+		// 对手动安装运行此检查
 		if (! is_file(COMPOSER_PATH))
 		{
 			// @codeCoverageIgnoreStart
@@ -195,9 +197,11 @@ class CodeIgniter
 		}
 
 		// Set default locale on the server
+		// 在服务器上设置默认语言环境
 		locale_set_default($this->config->defaultLocale ?? 'en');
 
 		// Set default timezone on the server
+		// 在服务器上设置默认时区
 		date_default_timezone_set($this->config->appTimezone ?? 'UTC');
 
 		$this->initializeKint();
@@ -317,6 +321,7 @@ class CodeIgniter
 	 * that gets the required class instances, fires off the filters,
 	 * tries to route the response, loads the controller and generally
 	 * makes all of the pieces work together.
+	 * 这就是所谓的“循环”。它是脚本的主要入口点，负责获取所需的类实例、触发过滤器、尝试路由响应、加载控制器，并协调所有组件的运行。
 	 *
 	 * @param RouteCollectionInterface|null $routes
 	 * @param boolean                       $returnResponse
@@ -383,6 +388,8 @@ class CodeIgniter
 	 * Set our Response instance to "pretend" mode so that things like
 	 * cookies and headers are not actually sent, allowing PHP 7.2+ to
 	 * not complain when ini_set() function is used.
+	 * 将我们的响应实例设置为“模拟”模式，以避免发送诸如 cookie 和头部之类的内容，
+	 * 从而让 PHP 7.2 及以上版本在使用 ini_set() 函数时不会报错。
 	 *
 	 * @param boolean $safe
 	 *
@@ -413,10 +420,12 @@ class CodeIgniter
 		$routeFilter = $this->tryToRouteIt($routes);
 
 		// Run "before" filters
+		// 运行“before”过滤器
 		$filters = Services::filters();
 
 		// If any filters were specified within the routes file,
 		// we need to ensure it's active for the current request
+		// 如果路由文件中指定了任何过滤器，我们需要确保它对当前请求是启用的。
 		if (! is_null($routeFilter))
 		{
 			$filters->enableFilter($routeFilter, 'before');
@@ -426,11 +435,13 @@ class CodeIgniter
 		$uri = $this->request instanceof CLIRequest ? $this->request->getPath() : $this->request->getUri()->getPath();
 
 		// Never run filters when running through Spark cli
+		// 不要在Spark cli中运行过滤器
 		if (! defined('SPARKED'))
 		{
 			$possibleResponse = $filters->run($uri, 'before');
 
 			// If a ResponseInterface instance is returned then send it back to the client and stop
+			// 如果返回一个ResponseInterface实例，则将其发送回客户端并停止。
 			if ($possibleResponse instanceof ResponseInterface)
 			{
 				return $returnResponse ? $possibleResponse : $possibleResponse->pretend($this->useSafeOutput)->send();
@@ -445,6 +456,7 @@ class CodeIgniter
 		$returned = $this->startController();
 
 		// Closure controller has run in startController().
+		// 闭包控制器在startController（）中运行
 		if (! is_callable($this->controller))
 		{
 			$controller = $this->createController();
@@ -455,6 +467,7 @@ class CodeIgniter
 			}
 
 			// Is there a "post_controller_constructor" event?
+			// 是否有“post_controller_构造函数”事件?
 			Events::trigger('post_controller_constructor');
 
 			$returned = $this->runController($controller);
@@ -468,6 +481,8 @@ class CodeIgniter
 		// If $returned is a string, then the controller output something,
 		// probably a view, instead of echoing it directly. Send it along
 		// so it can be used with the output.
+		// 如果 $returned 是一个字符串，那么控制器会输出一些内容，可能是视图，而不是直接回显它。
+		// 请将其传递下去，以便在输出中使用。
 		$this->gatherOutput($cacheConfig, $returned);
 
 		// Never run filters when running through Spark cli
@@ -482,6 +497,7 @@ class CodeIgniter
 			$response = $this->response;
 
 			// Set response code for CLI command failures
+			// 设置CLI命令失败的响应码
 			if (is_numeric($returned) || $returned === false)
 			{
 				$response->setStatusCode(400);
@@ -495,6 +511,7 @@ class CodeIgniter
 
 		// Save our current URI as the previous URI in the session
 		// for safer, more accurate use with `previous_url()` helper function.
+		// 将当前URI保存为会话中的上一个URI，以便使用`previous_url()`辅助函数时更安全、更准确地使用。
 		$this->storePreviousURL((string) current_url(true));
 
 		unset($uri);
@@ -505,7 +522,7 @@ class CodeIgniter
 		}
 
 		//--------------------------------------------------------------------
-		// Is there a post-system event?
+		// Is there a post-system event?	是否存在后系统事件？
 		//--------------------------------------------------------------------
 		Events::trigger('post_system');
 
@@ -530,9 +547,11 @@ class CodeIgniter
 	protected function detectEnvironment()
 	{
 		// Make sure ENVIRONMENT isn't already set by other means.
+		// 确保ENVIRONMENT没有通过其他方式设置
 		if (! defined('ENVIRONMENT'))
 		{
 			// running under Continuous Integration server?
+			// 在持续集成服务器下运行？
 			if (getenv('CI') !== false)
 			{
 				define('ENVIRONMENT', 'testing');
@@ -552,6 +571,7 @@ class CodeIgniter
 	 *
 	 * If no boot file exists, we shouldn't continue because something
 	 * is wrong. At the very least, they should have error reporting setup.
+	 * 如果不存在启动文件，我们就应该停止继续，因为出了问题。至少，他们应该设置好错误报告功能。
 	 */
 	protected function bootstrapEnvironment()
 	{
@@ -653,6 +673,7 @@ class CodeIgniter
 		}
 
 		// Assume success until proven otherwise.
+		// 假设成功，除非证明不是这样。
 		$this->response->setStatusCode(200);
 	}
 
@@ -706,12 +727,14 @@ class CodeIgniter
 			$output  = $cachedResponse['output'];
 
 			// Clear all default headers
+			// 清除所有默认标头
 			foreach ($this->response->headers() as $key => $val)
 			{
 				$this->response->removeHeader($key);
 			}
 
 			// Set cached headers
+			// 设置缓存头
 			foreach ($headers as $name => $value)
 			{
 				$this->response->setHeader($name, $value);
@@ -833,6 +856,8 @@ class CodeIgniter
 	 * Try to Route It - As it sounds like, works with the router to
 	 * match a route against the current URI. If the route is a
 	 * "redirect route", will also handle the redirect.
+	 * 尝试路由它——顾名思义，它会与路由器配合，将路由与当前URI进行匹配。
+	 * 如果该路由是“重定向路由”，也会处理重定向操作。
 	 *
 	 * @param RouteCollectionInterface|null $routes An collection interface to use in place
 	 *                                         of the config file.
@@ -848,6 +873,7 @@ class CodeIgniter
 		}
 
 		// $routes is defined in Config/Routes.php
+		// $routes在Config/routes.php中定义
 		$this->router = Services::router($routes, $this->request);
 
 		$path = $this->determinePath();
@@ -862,6 +888,7 @@ class CodeIgniter
 
 		// If a {locale} segment was matched in the final route,
 		// then we need to set the correct locale on our Request.
+		// 如果在最终路由中匹配了 {locale} 段，则需要在请求中设置正确的区域语言。
 		if ($this->router->hasLocale())
 		{
 			$this->request->setLocale($this->router->getLocale()); // @phpstan-ignore-line
@@ -877,6 +904,7 @@ class CodeIgniter
 	/**
 	 * Determines the path to use for us to try to route to, based
 	 * on user input (setPath), or the CLI/IncomingRequest path.
+	 * 确定使用基于用户输入(setPath)或CLI / incomrequest路径的路径。
 	 */
 	protected function determinePath()
 	{
@@ -897,6 +925,7 @@ class CodeIgniter
 	 * 允许从类外部设置请求路径，而无需依赖 CLIRequest 或 IncomingRequest 来确定路径。
 	 *
 	 * This is primarily used by the Console.
+	 * 这主要由控制台使用。
 	 *
 	 * @param string $path
 	 *
@@ -924,6 +953,7 @@ class CodeIgniter
 		$this->benchmark->start('controller_constructor');
 
 		// Is it routed to a Closure?
+		// 它是否路由到闭包？
 		if (is_object($this->controller) && (get_class($this->controller) === 'Closure'))
 		{
 			$controller = $this->controller;
@@ -931,12 +961,14 @@ class CodeIgniter
 		}
 
 		// No controller specified - we don't know what to do now.
+		// 没有指定控制器，我们不知道现在该怎么办。
 		if (empty($this->controller))
 		{
 			throw PageNotFoundException::forEmptyController();
 		}
 
 		// Try to autoload the class
+		// 尝试自动加载类
 		if (! class_exists($this->controller, true) || $this->method[0] === '_')
 		{
 			throw PageNotFoundException::forControllerNotFound($this->controller, $this->method);
@@ -974,6 +1006,7 @@ class CodeIgniter
 	protected function runController($class)
 	{
 		// If this is a console request then use the input segments as parameters
+		// 如果这是一个控制台请求，那么使用输入段作为参数。
 		$params = defined('SPARKED') ? $this->request->getSegments() : $this->router->params(); // @phpstan-ignore-line
 
 		if (method_exists($class, '_remap'))
@@ -995,13 +1028,14 @@ class CodeIgniter
 	/**
 	 * Displays a 404 Page Not Found error. If set, will try to
 	 * call the 404Override controller/method that was set in routing config.
-	 * 显示404页面未找到错误。
+	 * 显示404页面未找到错误。如果设置,将尝试调用设置在路由配置中的404overcontroller /方法。
 	 *
 	 * @param PageNotFoundException $e
 	 */
 	protected function display404errors(PageNotFoundException $e)
 	{
 		// Is there a 404 Override available?
+		// 是否有404覆盖?
 		if ($override = $this->router->get404Override())
 		{
 			if ($override instanceof Closure)
@@ -1030,6 +1064,7 @@ class CodeIgniter
 		}
 
 		// Display 404 Errors
+		// 显示404错误
 		$this->response->setStatusCode($e->getCode());
 
 		if (ENVIRONMENT !== 'testing')
@@ -1044,6 +1079,7 @@ class CodeIgniter
 		else
 		{
 			// When testing, one is for phpunit, another is for test case.
+			// 当测试时,一个是phpunit,另一个是测试用例。
 			if (ob_get_level() > 2)
 			{
 				ob_end_flush();
@@ -1068,6 +1104,7 @@ class CodeIgniter
 		$this->output = ob_get_contents();
 		// If buffering is not null.
 		// Clean (erase) the output buffer and turn off output buffering
+		// 如果缓冲不为空。清除(删除)输出缓冲区,关闭输出缓冲。
 		if (ob_get_length())
 		{
 			ob_end_clean();
@@ -1084,6 +1121,8 @@ class CodeIgniter
 		// echoed already.
 		// We also need to save the instance locally
 		// so that any status code changes, etc, take place.
+		// 如果控制器返回了一个响应对象，我们需要从中提取出 body，以便将其添加到可能已经输出的其他内容中。
+		// 我们还需要将实例保存在本地，以便任何状态码的更改等操作能够生效。
 		if ($returned instanceof ResponseInterface)
 		{
 			$this->response = $returned;
@@ -1097,6 +1136,7 @@ class CodeIgniter
 
 		// Cache it without the performance metrics replaced
 		// so that we can have live speed updates along the way.
+		// 在没有性能度量的情况下缓存它,这样我们就可以在这个过程中实现实时速度更新。
 		if (static::$cacheTTL > 0)
 		{
 			$this->cachePage($cacheConfig);
@@ -1123,17 +1163,20 @@ class CodeIgniter
 	public function storePreviousURL($uri)
 	{
 		// Ignore CLI requests
+		// 忽略命令行请求
 		if (is_cli())
 		{
 			return;
 		}
 		// Ignore AJAX requests
+		// 忽略AJAX请求
 		if (method_exists($this->request, 'isAJAX') && $this->request->isAJAX())
 		{
 			return;
 		}
 
 		// This is mainly needed during testing...
+		// 这主要是在测试中需要的……
 		if (is_string($uri))
 		{
 			$uri = new URI($uri);
@@ -1150,10 +1193,12 @@ class CodeIgniter
 	/**
 	 * Modifies the Request Object to use a different method if a POST
 	 * variable called _method is found.
+	 * 如果找到名为 _method 的 POST 变量，则修改请求对象以使用不同的方法。
 	 */
 	public function spoofRequestMethod()
 	{
 		// Only works with POSTED forms
+		// 只适用于张贴表格
 		if ($this->request->getMethod() !== 'post')
 		{
 			return;

@@ -1,4 +1,7 @@
 <?php
+/**
+ * CodeIgniter，语言，英文，Encryption
+ */
 
 /**
  * This file is part of the CodeIgniter 4 framework.
@@ -10,6 +13,7 @@
  */
 
 // Encryption language settings
+// 加密语言设置
 return [
 	'noDriverRequested'    => 'No driver requested; Miss Daisy will be so upset!',
 	'noHandlerAvailable'   => 'Unable to find an available {0} encryption handler.',

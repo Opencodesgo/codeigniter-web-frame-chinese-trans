@@ -52,6 +52,7 @@ class OpenSSLHandler extends BaseHandler
 	public function encrypt($data, $params = null)
 	{
 		// Allow key override
+		// 允许键覆盖
 		if ($params)
 		{
 			if (is_array($params) && isset($params['key']))
@@ -70,9 +71,11 @@ class OpenSSLHandler extends BaseHandler
 		}
 
 		// derive a secret key
+		// 推出秘密密钥
 		$secret = \hash_hkdf($this->digest, $this->key);
 
 		// basic encryption
+		// 基本加密
 		$iv = ($ivSize = \openssl_cipher_iv_length($this->cipher)) ? \openssl_random_pseudo_bytes($ivSize) : null;
 
 		$data = \openssl_encrypt($data, $this->cipher, $secret, OPENSSL_RAW_DATA, $iv);
@@ -95,6 +98,7 @@ class OpenSSLHandler extends BaseHandler
 	public function decrypt($data, $params = null)
 	{
 		// Allow key override
+		// 允许键覆盖
 		if ($params)
 		{
 			if (is_array($params) && isset($params['key']))

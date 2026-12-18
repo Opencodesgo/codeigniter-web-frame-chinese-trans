@@ -81,6 +81,7 @@ class Security implements SecurityInterface
 	 * 跨站请求伪造保护cookie的过期时间。
 	 *
 	 * Defaults to two hours (in seconds).
+	 * 默认为两小时（以秒为单位）。
 	 *
 	 * @var integer
 	 */
@@ -232,6 +233,7 @@ class Security implements SecurityInterface
 		}
 
 		// Does the token exist in POST, HEADER or optionally php:://input - json data.
+		// 标记是否存在于POST， HEADER或可选的php:://input - json数据中。
 		if ($request->hasHeader($this->headerName) && ! empty($request->getHeader($this->headerName)->getValue()))
 		{
 			$tokenName = $request->getHeader($this->headerName)->getValue();
@@ -253,6 +255,7 @@ class Security implements SecurityInterface
 		$token = $_POST[$this->tokenName] ?? $tokenName;
 
 		// Does the tokens exist in both the POST/POSTed JSON and COOKIE arrays and match?
+		// 是否令牌存在于POST/POST JSON和COOKIE数组和匹配？
 		if (! isset($token, $_COOKIE[$this->cookieName]) || $token !== $_COOKIE[$this->cookieName])
 		{
 			throw SecurityException::forDisallowedAction();
@@ -261,17 +264,20 @@ class Security implements SecurityInterface
 		if (isset($_POST[$this->tokenName]))
 		{
 			// We kill this since we're done and we don't want to pollute the POST array.
+			// 我们杀死这个，因为我们已经完成了，我们不想污染POST数组。
 			unset($_POST[$this->tokenName]);
 			$request->setGlobal('post', $_POST);
 		}
 		elseif (isset($json->{$this->tokenName}))
 		{
 			// We kill this since we're done and we don't want to pollute the JSON data.
+			// 我们在完成后杀死了这个,我们不想污染JSON数据。
 			unset($json->{$this->tokenName});
 			$request->setBody(json_encode($json));
 		}
 
 		// Regenerate on every submission?
+		// 每次提交都有再生?
 		if ($this->regenerate)
 		{
 			// Nothing should last forever.
@@ -456,6 +462,7 @@ class Security implements SecurityInterface
 			// We don't necessarily want to regenerate it with
 			// each page load since a page could contain embedded
 			// sub-pages causing this feature to fail
+			// 如果cookie存在,我们将使用它的值。我们不一定想要在页面加载后重新生成它,因为页面可以包含嵌入的子页面,从而导致这个特性失败。
 			if (isset($_COOKIE[$this->cookieName])
 				&& is_string($_COOKIE[$this->cookieName])
 				&& preg_match('#^[0-9a-f]{32}$#iS', $_COOKIE[$this->cookieName]) === 1
@@ -510,6 +517,7 @@ class Security implements SecurityInterface
 		else
 		{
 			// PHP 7.3 adds another function signature allowing setting of samesite
+			// PHP 7.3添加了另一个功能签名允许设置samesite
 			$params = [
 				'expires'  => $expires,
 				'path'     => $path,

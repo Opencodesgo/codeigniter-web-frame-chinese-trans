@@ -74,6 +74,7 @@ class Session implements SessionInterface
 	 * 对于“files”驱动程序，它是一个可写目录的路径。
 	 *
 	 * For the 'database' driver, it's a table name.
+	 * 对于‘database’驱动程序，它是一个表名。
 	 *
 	 * TODO: address memcache & redis needs
 	 *
@@ -384,6 +385,7 @@ class Session implements SessionInterface
 	 *
 	 * To make life easier, we used to force SHA-1 and 4 bits per
 	 * character on everyone. And of course, someone was unhappy.
+	 * 为了让大家的生活更轻松，我们强制所有人使用 SHA-1，并将每个字符的位数限制为 4 位。当然，有人对此不满。
 	 *
 	 * Then PHP 7.1 broke backwards-compatibility because ext/session
 	 * is such a mess that nobody wants to touch it with a pole stick,
@@ -454,6 +456,7 @@ class Session implements SessionInterface
 				$_SESSION['__ci_vars'][$key] = 'old';
 			}
 			// DO NOT move this above the 'new' check!
+			// 不要把这个移到“新”检查上面！
 			elseif ($value === 'old' || $value < $currentTime)
 			{
 				unset($_SESSION[$key], $_SESSION['__ci_vars'][$key]);
@@ -505,6 +508,7 @@ class Session implements SessionInterface
 	 *
 	 * If $data is a string, then it is interpreted as a session property
 	 * key, and  $value is expected to be non-null.
+	 * 如果$数据是一个字符串,那么它被解释为会话属性键,$ value将是非空的。
 	 *
 	 * If $data is an array, it is expected to be an array of key/value pairs
 	 * to be set as session properties.
@@ -627,6 +631,7 @@ class Session implements SessionInterface
 	 * If $key is an array, it is interpreted as an array of string property
 	 * identifiers to remove. Otherwise, it is interpreted as the identifier
 	 * of a specific session property to remove.
+	 * 如果 $key 是数组，则将其视为要移除的字符串属性标识符数组。否则，将其视为要移除的特定会话属性标识符。
 	 *
 	 * @param string|array $key Identifier of the session property or properties to remove.
 	 */
@@ -650,6 +655,7 @@ class Session implements SessionInterface
 	/**
 	 * Magic method to set variables in the session by simply calling
 	 *  $session->foo = bar;
+	 * 一种设置变量的魔术方法
 	 *
 	 * @param string       $key   Identifier of the session property to set.
 	 * @param string|array $value
@@ -734,6 +740,7 @@ class Session implements SessionInterface
 	 * 从会话中检索一个或多个flash数据项。
 	 *
 	 * If the item key is null, return all flashdata.
+	 * 如果项键为空，则返回所有flashdata。
 	 *
 	 * @param  string $key Property identifier
 	 * @return array|null	The requested property value, or an associative array of them
@@ -1109,6 +1116,7 @@ class Session implements SessionInterface
 		else
 		{
 			// PHP 7.3 adds another function signature allowing setting of samesite
+			// PHP 7.3增加了另一个函数签名，允许设置相同的站点。
 			$params = [
 				'expires'  => empty($this->sessionExpiration) ? 0 : time() + $this->sessionExpiration,
 				'path'     => $this->cookiePath,

@@ -284,6 +284,7 @@ trait GeneratorTrait
 	protected function parseTemplate(string $class, array $search = [], array $replace = [], array $data = []): string
 	{
 		// Retrieves the namespace part from the fully qualified class name.
+		// 从完全限定类名中检索命名空间部分
 		$namespace = trim(implode('\\', array_slice(explode('\\', $class), 0, -1)), '\\');
 
 		array_push($search, '<@php', '{namespace}', '{class}');

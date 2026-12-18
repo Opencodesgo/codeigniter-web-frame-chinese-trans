@@ -44,11 +44,13 @@ if (! function_exists('site_url'))
 		}
 
 		// use alternate config if provided, else default one
+		// 如果提供,使用备用配置,否则默认。
 		$config = $altConfig ?? config(App::class);
 
 		$fullPath = rtrim(base_url(), '/') . '/';
 
 		// Add index page, if so configured
+		// 添加索引页,如果配置好。
 		if (! empty($config->indexPage))
 		{
 			$fullPath .= rtrim($config->indexPage, '/');
@@ -61,6 +63,7 @@ if (! function_exists('site_url'))
 		$url = new URI($fullPath);
 
 		// allow the scheme to be over-ridden; else, use default
+		// 允许将该计划过度加载;否则,使用默认。
 		if (! empty($protocol))
 		{
 			$url->setScheme($protocol);
@@ -85,6 +88,7 @@ if (! function_exists('base_url'))
 	function base_url($uri = '', string $protocol = null): string
 	{
 		// convert segment array to string
+		// 将段数组转换为字符串
 		if (is_array($uri))
 		{
 			$uri = implode('/', $uri);
@@ -94,10 +98,12 @@ if (! function_exists('base_url'))
 		// We should be using the configured baseURL that the user set;
 		// otherwise get rid of the path, because we have
 		// no way of knowing the intent...
+		// 我们应该使用用户设置的已配置的baseURL;否则就可以摆脱这条路径,因为我们没有办法知道它的意图……
 		$config = Services::request()->config;
 
 		// If baseUrl does not have a trailing slash it won't resolve
 		// correctly for users hosting in a subfolder.
+		// 如果baseUrl没有一个落后的斜杠,它不会正确地解决在子文件夹中托管的用户。
 		$baseUrl = ! empty($config->baseURL) && $config->baseURL !== '/'
 			? rtrim($config->baseURL, '/ ') . '/'
 			: $config->baseURL;
@@ -106,6 +112,7 @@ if (! function_exists('base_url'))
 		unset($config);
 
 		// Merge in the path set by the user, if any
+		// 在用户设置的路径中合并,如果有的话。
 		if (! empty($uri))
 		{
 			$url = $url->resolveRelativeURI($uri);
@@ -113,6 +120,7 @@ if (! function_exists('base_url'))
 
 		// If the scheme wasn't provided, check to
 		// see if it was a secure request
+		// 如果该计划没有提供,检查是否是一个安全的请求。
 		if (empty($protocol) && Services::request()->isSecure())
 		{
 			$protocol = 'https';
@@ -149,6 +157,7 @@ if (! function_exists('current_url'))
 
 		// Since we're basing off of the IncomingRequest URI,
 		// we are guaranteed to have a host based on our own configs.
+		// 由于我们基于incomrequest URI,我们保证基于我们自己的configs有一个主机。
 		return $returnObject ? $uri : (string) $uri->setQuery('');
 	}
 }
@@ -173,6 +182,7 @@ if (! function_exists('previous_url'))
 		// Grab from the session first, if we have it,
 		// since it's more reliable and safer.
 		// Otherwise, grab a sanitized version from $_SERVER.
+		// 首先,如果我们有会议,因为它更可靠和更安全。否则,从$ _SERVER获取一个清洁的版本。
 		$referer = $_SESSION['_ci_previous_url'] ?? Services::request()->getServer('HTTP_REFERER', FILTER_SANITIZE_URL);
 
 		$referer = $referer ?? site_url('/');
@@ -208,6 +218,7 @@ if (! function_exists('uri_string'))
 		}
 
 		// Remove the baseURL from the entire URL
+		// 从整个URL中删除baseURL
 		$url     = (string) $uri->__toString();
 		$baseURL = rtrim($request->config->baseURL, '/ ') . '/';
 
@@ -259,10 +270,12 @@ if (! function_exists('anchor'))
 	function anchor($uri = '', string $title = '', $attributes = '', App $altConfig = null): string
 	{
 		// use alternate config if provided, else default one
+		// 如果提供,使用备用配置,否则默认。
 		$config = $altConfig ?? config(App::class);
 
 		$siteUrl = is_array($uri) ? site_url($uri, null, $config) : (preg_match('#^(\w+:)?//#i', $uri) ? $uri : site_url($uri, null, $config));
 		// eliminate trailing slash
+		// 消去斜杠
 		$siteUrl = rtrim($siteUrl, '/');
 
 		if ($title === '')
@@ -301,6 +314,7 @@ if (! function_exists('anchor_popup'))
 	function anchor_popup($uri = '', string $title = '', $attributes = false, App $altConfig = null): string
 	{
 		// use alternate config if provided, else default one
+		// 如果提供,使用备用配置,否则默认。
 		$config = $altConfig ?? config(App::class);
 
 		$siteUrl = preg_match('#^(\w+:)?//#i', $uri) ? $uri : site_url($uri, '', $config);
@@ -465,6 +479,7 @@ if (! function_exists('safe_mailto'))
 		$x = array_reverse($x);
 
 		// improve obfuscation by eliminating newlines & whitespace
+		// 通过消除新线路和空白来改善模糊
 		$output = '<script type="text/javascript">'
 				. 'var l=new Array();';
 
@@ -503,9 +518,11 @@ if (! function_exists('auto_link'))
 	function auto_link(string $str, string $type = 'both', bool $popup = false): string
 	{
 		// Find and replace any URLs.
+		// 查找并替换任何url
 		if ($type !== 'email' && preg_match_all('#(\w*://|www\.)[^\s()<>;]+\w#i', $str, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER))
 		{
 			// Set our target HTML if using popup links.
+			// 如果使用弹出链接,设置我们的目标HTML。
 			$target = ($popup) ? ' target="_blank"' : '';
 
 			// We process the links in reverse order (last -> first) so that
@@ -524,6 +541,7 @@ if (! function_exists('auto_link'))
 		}
 
 		// Find and replace any emails.
+		// 找到并更换任何电子邮件
 		if ($type !== 'url' && preg_match_all('#([\w\.\-\+]+@[a-z0-9\-]+\.[a-z0-9\-\.]+[^[:punct:]\s])#i', $str, $matches, PREG_OFFSET_CAPTURE))
 		{
 			foreach (array_reverse($matches[0]) as $match)
@@ -548,6 +566,7 @@ if (! function_exists('prep_url'))
 	 *
 	 * Formerly used URI, but that does not play nicely with URIs missing
 	 * the scheme.
+	 * 以前使用的URI,但这与URI不太好。
 	 *
 	 * @param  string  $str    the URL
 	 * @param  boolean $secure set true if you want to force https://
@@ -695,6 +714,7 @@ if (! function_exists('url_is'))
 	function url_is(string $path): bool
 	{
 		// Setup our regex to allow wildcards
+		// 设置我们的regex允许通配符
 		$path        = '/' . trim(str_replace('*', '(\S)*', $path), '/ ');
 		$currentPath = '/' . trim(uri_string(true), '/ ');
 

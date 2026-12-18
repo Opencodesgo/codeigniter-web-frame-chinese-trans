@@ -1,4 +1,7 @@
 <?php
+/**
+ * CodeIgniter，语言，英文，Migration
+ */
 
 /**
  * This file is part of the CodeIgniter 4 framework.
@@ -10,6 +13,7 @@
  */
 
 // Database language settings
+// 数据库语言设置
 return [
 	'invalidEvent'                     => '{0} is not a valid Model Event callback.',
 	'invalidArgument'                  => 'You must provide a valid {0}.',

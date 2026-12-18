@@ -187,6 +187,7 @@ class View implements RendererInterface
 		// Store the results here so even if
 		// multiple views are called in a view, it won't
 		// clean it unless we mean it to.
+		// 将结果存储在此处，即使在视图中调用多个视图，也不会自动清除，除非我们有意为之。
 		$saveData                    = $saveData ?? $this->saveData;
 		$fileExt                     = pathinfo($view, PATHINFO_EXTENSION);
 		$realPath                    = empty($fileExt) ? $view . '.php' : $view; // allow Views as .html, .tpl, etc (from CI3)
@@ -217,6 +218,7 @@ class View implements RendererInterface
 		}
 
 		// locateFile will return an empty string if the file cannot be found.
+		// 如果找不到文件，locateFile将返回一个空字符串。
 		if (empty($this->renderVars['file']))
 		{
 			throw ViewException::forInvalidFile($this->renderVars['view']);

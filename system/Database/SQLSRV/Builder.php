@@ -54,6 +54,7 @@ class Builder extends BaseBuilder
 
 	/**
 	 * Handle increment/decrement on text
+	 * 处理文本的自增/自减
 	 *
 	 * @var boolean
 	 */
@@ -61,6 +62,7 @@ class Builder extends BaseBuilder
 
 	/**
 	 * Handle IDENTITY_INSERT property/
+	 * 处理标识属性/
 	 *
 	 * @var boolean
 	 */
@@ -77,6 +79,7 @@ class Builder extends BaseBuilder
 	 *
 	 * If the database does not support the truncate() command,
 	 * then this method maps to 'DELETE FROM table'
+	 * 如果数据库不支持截断()命令,那么该方法将映射到“删除表”。
 	 *
 	 * @param string $table The table name
 	 *
@@ -108,6 +111,7 @@ class Builder extends BaseBuilder
 		$fullTableName = $this->getFullName($table);
 
 		// insert statement
+		// 插入语句
 		$statement = 'INSERT INTO ' . $fullTableName . ' (' . implode(',', $keys) . ') VALUES (' . implode(', ', $unescapedKeys) . ')';
 
 		return $this->keyPermission ? $this->addIdentity($fullTableName, $statement) : $statement;
@@ -308,6 +312,7 @@ class Builder extends BaseBuilder
 	 * 从提供的数据生成特定于平台的替换字符串。
 	 *
 	 * on match delete and insert
+	 * 在匹配时删除和插入。
 	 *
 	 * @param string $table  The table name
 	 * @param array  $keys   The insert keys
@@ -319,6 +324,7 @@ class Builder extends BaseBuilder
 	{
 		// check whether the existing keys are part of the primary key.
 		// if so then use them for the "ON" part and exclude them from the $values and $keys
+		// 检查现有键是否属于主键，如果是，则将其用于“ON”部分，并从 $values 和 $keys 中排除。
 		$pKeys     = $this->db->getIndexData($table);
 		$keyFields = [];
 
@@ -336,15 +342,18 @@ class Builder extends BaseBuilder
 		}
 
 		// Get the unique field names
+		// 获取唯一的字段名
 		$keyFields = array_values(array_flip(array_flip($keyFields)));
 
 		// Get the fields out of binds
+		// 让字段摆脱束缚
 		$set = $this->binds;
 		array_walk($set, function (&$item, $key) {
 			$item = $item[0];
 		});
 
 		// Get the common field and values from the bind data and index fields
+		// 从绑定数据和索引字段获取公共字段和值
 		$setKeys = array_keys($set);
 		$common  = array_intersect($setKeys, $keyFields);
 
@@ -355,6 +364,7 @@ class Builder extends BaseBuilder
 		}
 
 		// Querying existing data
+		// 查询现有数据
 		$builder = $this->db->table($table);
 		foreach ($bingo as $k => $v)
 		{
@@ -363,6 +373,7 @@ class Builder extends BaseBuilder
 		$q = $builder->get()->getResult();
 
 		// Delete entries if we find them
+		// 如果找到条目就删除它们
 		if ($q !== [])
 		{
 			$delete = $this->db->table($table);
@@ -374,6 +385,7 @@ class Builder extends BaseBuilder
 		}
 
 		// Key field names are not escaped, so escape them
+		// 关键字段名没有转义，所以要转义。
 		$escapedKeyFields = array_map(function ($item) {
 			return $this->db->escapeIdentifiers($item);
 		}, $keyFields);
@@ -395,6 +407,7 @@ class Builder extends BaseBuilder
 	protected function maxMinAvgSum(string $select = '', string $alias = '', string $type = 'MAX')
 	{
 		// int functions can be handled by parent
+		// Int函数可以由parent处理
 		if ($type !== 'AVG')
 		{
 			return parent::maxMinAvgSum($select, $alias, $type);
@@ -498,6 +511,7 @@ class Builder extends BaseBuilder
 	protected function compileSelect($selectOverride = false): string
 	{
 		// Write the "select" portion of the query
+		// 编写查询的“select”部分
 		if ($selectOverride !== false)
 		{
 			$sql = $selectOverride;
@@ -507,6 +521,7 @@ class Builder extends BaseBuilder
 			$sql = (! $this->QBDistinct) ? 'SELECT ' : 'SELECT DISTINCT ';
 
 			// SQL Server can't work with select * if group by is specified
+			// 如果指定了group by， SQL Server不能使用select *
 			if (empty($this->QBSelect) && ! empty($this->QBGroupBy))
 			{
 				if (is_array($this->QBGroupBy))
@@ -534,6 +549,8 @@ class Builder extends BaseBuilder
 				// Cycle through the "select" portion of the query and prep each column name.
 				// The reason we protect identifiers here rather than in the select() function
 				// is because until the user calls the from() function we don't know if there are aliases
+				// 遍历查询中的“select”部分，并为每个列名做准备。
+				// 我们在这里保护标识符而不是在 select() 函数中，是因为在用户调用 from() 函数之前，我们不知道是否存在别名
 				foreach ($this->QBSelect as $key => $val)
 				{
 					$noEscape             = $this->QBNoEscape[$key] ?? null;
@@ -571,6 +588,7 @@ class Builder extends BaseBuilder
 
 	/**
 	 * WHERE, HAVING
+	 * 在那里,有。
 	 *
 	 * @param string  $qbKey  'QBWhere' or 'QBHaving'
 	 * @param mixed   $key
@@ -588,6 +606,7 @@ class Builder extends BaseBuilder
 		}
 
 		// If the escape value was not set will base it on the global setting
+		// 如果没有设置转义值，将以全局设置为基础。
 		is_bool($escape) || $escape = $this->db->protectIdentifiers;
 
 		foreach ($key as $k => $v)
@@ -636,6 +655,7 @@ class Builder extends BaseBuilder
 			elseif (! $this->hasOperator($k) && $qbKey !== 'QBHaving')
 			{
 				// value appears not to have been set, assign the test to IS NULL
+				// 值似乎没有设置,分配测试为NULL。
 				$k .= ' IS NULL';
 			}
 			elseif (preg_match('/\s*(!?=|<>|IS(?:\s+NOT)?)\s*$/i', $k, $match, PREG_OFFSET_CAPTURE))

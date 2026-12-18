@@ -154,9 +154,11 @@ class Validation implements ValidationInterface
 
 		// Run through each rule. If we have any field set for
 		// this rule, then we need to run them through!
+		// 逐一检查每条规则。如果该规则设置了任何字段，就必须执行它们！
 		foreach ($this->rules as $rField => $rSetup)
 		{
 			// Blast $rSetup apart, unless it's already an array.
+			// 把$rSetup分开，除非它已经是一个数组。
 			$rules = $rSetup['rules'] ?? $rSetup;
 
 			if (is_string($rules))
@@ -242,6 +244,7 @@ class Validation implements ValidationInterface
 			}
 
 			// Otherwise remove the if_exist rule and continue the process
+			// 否则，删除if_exist规则并继续该进程。
 			$rules = array_diff($rules, ['if_exist']);
 		}
 
@@ -304,6 +307,7 @@ class Validation implements ValidationInterface
 			$error = null;
 
 			// If it's a callable, call and and get out of here.
+			// 如果它是可调用的，调用和离开这里。
 			if ($callable)
 			{
 				$passed = $param === false ? $rule($value) : $rule($value, $param, $data);
@@ -313,6 +317,7 @@ class Validation implements ValidationInterface
 				$found = false;
 
 				// Check in our rulesets
+				// 检查我们的规则集
 				foreach ($this->ruleSetInstances as $set)
 				{
 					if (! method_exists($set, $rule))
@@ -328,6 +333,7 @@ class Validation implements ValidationInterface
 
 				// If the rule wasn't found anywhere, we
 				// should throw an exception so the developer can find it.
+				// 如果在任何地方都没有找到该规则，我们应该抛出异常，以便开发人员能够找到它。
 				if (! $found)
 				{
 					throw ValidationException::forRuleNotFound($rule);
@@ -335,9 +341,11 @@ class Validation implements ValidationInterface
 			}
 
 			// Set the error message if we didn't survive.
+			// 如果我们没活下来，设置错误信息。
 			if ($passed === false)
 			{
 				// if the $value is an array, convert it to as string representation
+				// 如果$ value是一个数组,则将其转换为字符串表示。
 				if (is_array($value))
 				{
 					$value = '[' . implode(', ', $value) . ']';
@@ -595,6 +603,7 @@ class Validation implements ValidationInterface
 	/**
 	 * Loads all of the rulesets classes that have been defined in the
 	 * Config\Validation and stores them locally so we can use them.
+	 * 加载 Config.Validation 中定义的所有规则集类，并将其存储在本地，以便我们使用。
 	 */
 	protected function loadRuleSets()
 	{
@@ -661,6 +670,7 @@ class Validation implements ValidationInterface
 	 * Replace any placeholders within the rules with the values that
 	 * match the 'key' of any properties being set. For example, if
 	 * we had the following $data array:
+	 * 将规则中的任何占位符替换为与设置属性的“key”相匹配的值。例如，如果我们有以下 $data 数组：
 	 *
 	 * [ 'id' => 13 ]
 	 *
@@ -696,6 +706,7 @@ class Validation implements ValidationInterface
 					{
 						// Should only be an `errors` array
 						// which doesn't take placeholders.
+						// 应仅包含一个不带占位符的 `errors` 数组
 						if (is_array($row))
 						{
 							continue;
@@ -776,6 +787,7 @@ class Validation implements ValidationInterface
 		// If we already have errors, we'll use those.
 		// If we don't, check the session to see if any were
 		// passed along from a redirect_with_input request.
+		// 如果已有错误，我们将使用这些错误；如果没有，则检查会话，查看是否从 redirect_with_input 请求中传递了任何错误。
 		if (empty($this->errors) && ! is_cli())
 		{
 			if (isset($_SESSION, $_SESSION['_ci_validation_errors']))
@@ -822,6 +834,7 @@ class Validation implements ValidationInterface
 	protected function getErrorMessage(string $rule, string $field, string $label = null, string $param = null, string $value = null): string
 	{
 		// Check if custom message has been defined by user
+		// 检查用户是否定义了自定义消息
 		if (isset($this->customErrors[$field][$rule]))
 		{
 			$message = lang($this->customErrors[$field][$rule]);

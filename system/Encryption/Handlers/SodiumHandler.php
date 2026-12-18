@@ -66,6 +66,7 @@ class SodiumHandler extends BaseHandler
 		$data = sodium_pad($data, $this->blockSize);
 
 		// encrypt message and combine with nonce
+		// 加密消息并与nonce合并
 		$ciphertext = $nonce . sodium_crypto_secretbox($data, $nonce, $this->key);
 
 		// cleanup buffers

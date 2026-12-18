@@ -407,6 +407,7 @@ class RichRenderer extends Renderer
             }
 
             // Don't pre-render on every dump
+			// 不要在每次转储时都预渲染
             if (!$this->force_pre_render) {
                 self::$needs_pre_render = false;
             }
@@ -514,6 +515,7 @@ class RichRenderer extends Renderer
         $string = \htmlspecialchars($string, ENT_NOQUOTES, $encoding);
 
         // this call converts all non-ASCII characters into numeirc htmlentities
+		// 这个调用将所有非ascii字符转换为数字htmlentities
         if (\function_exists('mb_encode_numericentity') && 'ASCII' !== $original_encoding) {
             $string = \mb_encode_numericentity($string, array(0x80, 0xffff, 0, 0xffff), $encoding);
         }

@@ -253,12 +253,14 @@ class ImageMagickHandler extends BaseHandler
 
 		$retval = 1;
 		// exec() might be disabled
+		// exec()可能是禁用的
 		if (function_usable('exec'))
 		{
 			@exec($cmd, $output, $retval);
 		}
 
 		// Did it work?
+		// 它有效吗?
 		if ($retval > 0)
 		{
 			throw ImageException::forImageProcessFailed();
@@ -291,6 +293,7 @@ class ImageMagickHandler extends BaseHandler
 
 		// If no new resource has been created, then we're
 		// simply copy the existing one.
+		// 如果没有创建新的资源,那么我们就简单地复制现有的资源。
 		if (empty($this->resource) && $quality === 100)
 		{
 			if ($original === null)
@@ -308,6 +311,7 @@ class ImageMagickHandler extends BaseHandler
 
 		// Copy the file through ImageMagick so that it has
 		// a chance to convert file format.
+		// 通过ImageMagick复制文件,这样它就有机会转换文件格式。
 		$action = escapeshellarg($this->resource) . ' ' . escapeshellarg($target);
 
 		$result = $this->process($action, $quality);

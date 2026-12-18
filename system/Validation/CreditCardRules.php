@@ -190,6 +190,7 @@ class CreditCardRules
 		$info = null;
 
 		// Get our card info based on provided name.
+		// 根据提供的名称获取我们的卡信息
 		foreach ($this->cards as $card)
 		{
 			if ($card['name'] === $type)
@@ -224,6 +225,7 @@ class CreditCardRules
 		}
 
 		// Make sure it's a valid length for this card
+		// 确保它是这张卡的有效长度
 		$lengths = explode(',', $info['length']);
 
 		if (! in_array((string) strlen($ccNumber), $lengths, true))
@@ -232,6 +234,7 @@ class CreditCardRules
 		}
 
 		// Make sure it has a valid prefix
+		// 确保它有一个有效的前缀
 		$prefixes = explode(',', $info['prefixes']);
 
 		$validPrefix = false;

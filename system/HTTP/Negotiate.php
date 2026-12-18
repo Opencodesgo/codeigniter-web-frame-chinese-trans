@@ -80,6 +80,7 @@ class Negotiate
 	 *
 	 * If no match is found, the first, highest-ranking client requested
 	 * type is returned.
+	 * 如果没有找到匹配,则返回第一个、最高级级别的客户端请求类型。
 	 *
 	 * @param array   $supported
 	 * @param boolean $strictMatch If TRUE, will return an empty string when no match found.
@@ -114,6 +115,7 @@ class Negotiate
 
 		// If no charset is shown as a match, ignore the directive
 		// as allowed by the RFC, and tell it a default value.
+		// 如果没有charset被显示为匹配,则忽略RFC允许的指令,并告诉它一个默认值。
 		if (empty($match))
 		{
 			return 'utf-8';
@@ -204,18 +206,21 @@ class Negotiate
 		foreach ($acceptable as $accept)
 		{
 			// if acceptable quality is zero, skip it.
+			// 如果可接受的质量是零,就跳过它。
 			if ($accept['q'] === 0.0)
 			{
 				continue;
 			}
 
 			// if acceptable value is "anything", return the first available
+			// 如果可接受的值是“任何东西”,则返回第一个可用的。
 			if ($accept['value'] === '*' || $accept['value'] === '*/*')
 			{
 				return $supported[0];
 			}
 
 			// If an acceptable value is supported, return it
+			// 如果支持一个可接受的值,则返回它。
 			foreach ($supported as $available)
 			{
 				if ($this->match($accept, $available, $enforceTypes, $matchLocales))
@@ -284,6 +289,7 @@ class Negotiate
 		}
 
 		// Sort to get the highest results first
+		// 首先要得到最高的结果
 		usort($results, function ($a, $b) {
 			if ($a['q'] === $b['q'])
 			{
@@ -303,6 +309,7 @@ class Negotiate
 
 				// If the counts are the same, but one element
 				// has more params than another, it has higher precedence.
+				// 如果计数是相同的,但是一个元素比另一个元素有更多的函数,它有更高的优先级。
 				//
 				// This seems backwards, but needs to be that way
 				// due to the way PHP7 handles ordering or array
@@ -316,6 +323,7 @@ class Negotiate
 			}
 
 			// Still here? Higher q values have precedence.
+			// 还在这里吗?更高的q值优先。
 			return ($a['q'] > $b['q']) ? -1 : 1;
 		});
 
@@ -343,6 +351,7 @@ class Negotiate
 		}
 
 		// Is it an exact match?
+		// 这是一场精确的比赛吗?
 		if ($acceptable['value'] === $supported['value'])
 		{
 			return $this->matchParameters($acceptable, $supported);
@@ -356,6 +365,7 @@ class Negotiate
 		}
 
 		// Do we need to match locales against broader locales?
+		// 我们需要与更广泛的地区相匹配吗?
 		if ($matchLocales)
 		{
 			return $this->matchLocales($acceptable, $supported);
@@ -416,18 +426,21 @@ class Negotiate
 		list($sType, $sSubType) = explode('/', $supported['value']);
 
 		// If the types don't match, we're done.
+		// 如果类型不匹配,我们就完成了。
 		if ($aType !== $sType)
 		{
 			return false;
 		}
 
 		// If there's an asterisk, we're cool
+		// 如果有星号,我们很酷。
 		if ($aSubType === '*')
 		{
 			return true;
 		}
 
 		// Otherwise, subtypes must match also.
+		// 否则,子类型必须匹配。
 		return $aSubType === $sSubType;
 	}
 

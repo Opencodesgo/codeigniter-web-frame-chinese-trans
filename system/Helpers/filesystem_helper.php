@@ -279,6 +279,7 @@ if (! function_exists('get_dir_file_info'))
 		{
 			$fp = @opendir($sourceDir); {
 				// reset the array and make sure $source_dir has a trailing slash on the initial call
+				// 重置数组,并确保$ source_dir在初始调用上有一个尾部斜杠。
 			if ($recursion === false)
 				{
 				$fileData  = [];

@@ -161,6 +161,7 @@ class Response extends Message implements MessageInterface, ResponseInterface
 		$this->noCache();
 
 		// We need CSP object even if not enabled to avoid calls to non existing methods
+		// 我们需要CSP对象,即使不能避免调用非现有的方法。
 		$this->CSP = new ContentSecurityPolicy(new \Config\ContentSecurityPolicy());
 
 		$this->CSPEnabled     = $config->CSPEnabled;
@@ -177,6 +178,7 @@ class Response extends Message implements MessageInterface, ResponseInterface
 		}
 
 		// Default to an HTML Content-Type. Devs can override if needed.
+		// 默认为HTML内容类型。如果需要,Devs可以覆盖。
 		$this->setContentType('text/html');
 	}
 
@@ -206,6 +208,7 @@ class Response extends Message implements MessageInterface, ResponseInterface
 	 *
 	 * The status code is a 3-digit integer result code of the getServer's attempt
 	 * to understand and satisfy the request.
+	 * 状态代码是getServer试图理解和满足请求的3位整数结果代码。
 	 *
 	 * @return integer Status code.
 	 */
@@ -244,6 +247,7 @@ class Response extends Message implements MessageInterface, ResponseInterface
      * choose to return the default RFC 7231 recommended reason phrase (or those
      * listed in the IANA HTTP Status Code Registry) for the response's
      * status code.
+	 * 因为一个原因短语在响应状态行中不是必需的元素,原因短语值可能为空。
      *
      * @link http://tools.ietf.org/html/rfc7231#section-6
      * @link http://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml

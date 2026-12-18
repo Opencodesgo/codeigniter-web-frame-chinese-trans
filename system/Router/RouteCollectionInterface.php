@@ -27,6 +27,7 @@ use Closure;
  *
  * The RouteCollection provides the Router with the routes so that it can determine
  * which controller should be ran.
+ * 路由提供了路由的路由器,以便它可以确定应该运行哪个控制器。
  */
 interface RouteCollectionInterface
 {
@@ -48,7 +49,7 @@ interface RouteCollectionInterface
 	 * Registers a new constraint with the system. Constraints are used
 	 * by the routes as placeholders for regular expressions to make defining
 	 * the routes more human-friendly.
-	 * 向系统注册一个新约束。
+	 * 向系统注册一个新约束。限制被路由作为正则表达式的占位符,以使定义路径更加人性化。
 	 *
 	 * You can pass an associative array as $placeholder, and have
 	 * multiple placeholders added at once.
@@ -109,6 +110,7 @@ interface RouteCollectionInterface
 	 * find words and meaning in the URI for better SEO. But it
 	 * doesn't work well with PHP method names....
 	 * 告诉系统是否将URI字符串中的连字符转换为下划线。
+	 * 在一些搜索引擎中,包括谷歌,dash创建了更多的意义,并使搜索引擎更容易在URI中找到单词和意义,以获得更好的SEO。
 	 *
 	 * @param boolean $value
 	 *
@@ -123,8 +125,10 @@ interface RouteCollectionInterface
 	 * Controllers by matching each segment against folders/files
 	 * in APPPATH/Controllers, when a match wasn't found against
 	 * defined routes.
+	 * 如果是真的,系统将尝试将URI与控制器匹配,以匹配APPPATH /控制器中的每个片段,即在没有针对定义的路由的情况下发现匹配的文件夹/文件。
 	 *
 	 * If FALSE, will stop searching and do NO automatic routing.
+	 * 如果错误,将停止搜索并没有自动路由。
 	 *
 	 * @param boolean $value
 	 *
@@ -138,9 +142,10 @@ interface RouteCollectionInterface
 	 * Sets the class/method that should be called if routing doesn't
 	 * find a match. It can be either a closure or the controller/method
 	 * name exactly like a route is defined: Users::index
-	 * 设置路由未找到匹配项时应调用的类/方法
+	 * 设置路由未找到匹配项时应调用的类/方法。
 	 *
 	 * This setting is passed to the Router class and handled there.
+	 * 这个设置被传递给路由器类并在那里处理。
 	 *
 	 * @param callable|null $callable
 	 *

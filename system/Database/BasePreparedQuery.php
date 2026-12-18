@@ -98,6 +98,7 @@ abstract class BasePreparedQuery implements PreparedQueryInterface
 		// We only supports positional placeholders (?)
 		// in order to work with the execute method below, so we
 		// need to replace our named placeholders (:name)
+		// 我们只支持位置占位符(?)
 		$sql = preg_replace('/:[^\s,)]+/', '?', $sql);
 
 		/**
@@ -161,6 +162,7 @@ abstract class BasePreparedQuery implements PreparedQueryInterface
 		Events::trigger('DBQuery', $query);
 
 		// Return a result object
+		// 返回结果对象
 		$resultClass = str_replace('PreparedQuery', 'Result', get_class($this));
 
 		$resultID = $this->_getResult();

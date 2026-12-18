@@ -80,6 +80,7 @@ class DatabaseHandler extends BaseHandler
 		parent::__construct($config, $ipAddress);
 
 		// Determine Table
+		// 确定表
 		$this->table = $config->sessionSavePath;
 
 		if (empty($this->table))
@@ -88,12 +89,14 @@ class DatabaseHandler extends BaseHandler
 		}
 
 		// Get DB Connection
+		// 获取DB连接
 		// @phpstan-ignore-next-line
 		$this->DBGroup = $config->sessionDBGroup ?? config(Database::class)->defaultGroup;
 
 		$this->db = Database::connect($this->DBGroup);
 
 		// Determine Database type
+		// 确定数据库类型
 		$driver = strtolower(get_class($this->db));
 		if (strpos($driver, 'mysql') !== false)
 		{
@@ -173,6 +176,7 @@ class DatabaseHandler extends BaseHandler
 			// PHP7 will reuse the same SessionHandler object after
 			// ID regeneration, so we need to explicitly set this to
 			// FALSE instead of relying on the default ...
+			// PHP7 在重新生成 ID 后会复用同一个 SessionHandler 对象，因此我们需要显式将其设置为 FALSE，而不是依赖默认值……
 			$this->rowExists   = false;
 			$this->fingerprint = md5('');
 
@@ -182,6 +186,7 @@ class DatabaseHandler extends BaseHandler
 		// PostgreSQL's variant of a BLOB datatype is Bytea, which is a
 		// PITA to work with, so we use base64-encoded data in a TEXT
 		// field instead.
+		// PostgreSQL是一个BLOB数据类型的变体,它是一个PITA,所以我们在文本领域使用base64编码的数据。
 		if (is_bool($result))
 		{
 			$result = '';
@@ -218,6 +223,7 @@ class DatabaseHandler extends BaseHandler
 		}
 
 		// Was the ID regenerated?
+		// 是否重新生成了ID ?
 		if ($sessionID !== $this->sessionID)
 		{
 			$this->rowExists = false;
@@ -333,6 +339,7 @@ class DatabaseHandler extends BaseHandler
 	 * 垃圾回收器。
 	 *
 	 * Deletes expired sessions
+	 * 删除过期会话。
 	 *
 	 * @param integer $maxlifetime Maximum lifetime of sessions
 	 *
@@ -379,6 +386,7 @@ class DatabaseHandler extends BaseHandler
 		}
 
 		// Unsupported DB? Let the parent handle the simplified version.
+		// 不受支持的DB ?让父节点处理简化的版本。
 		return parent::lockSession($sessionID);
 	}
 

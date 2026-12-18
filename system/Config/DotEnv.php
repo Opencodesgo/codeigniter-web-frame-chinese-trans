@@ -153,6 +153,7 @@ class DotEnv
 	public function normaliseVariable(string $name, string $value = ''): array
 	{
 		// Split our compound string into its parts.
+		// 把我们的复合弦分成几个部分
 		if (strpos($name, '=') !== false)
 		{
 			list($name, $value) = explode('=', $name, 2);
@@ -228,6 +229,7 @@ class DotEnv
 			$value = trim($parts[0]);
 
 			// Unquoted values cannot contain whitespace
+			// 未加引号的值不能包含空格
 			if (preg_match('/\s+/', $value) > 0)
 			{
 				throw new InvalidArgumentException('.env values containing spaces must be surrounded by quotes.');

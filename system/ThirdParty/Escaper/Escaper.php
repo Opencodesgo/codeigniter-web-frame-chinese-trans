@@ -129,6 +129,7 @@ class Escaper
         }
 
         // We take advantage of ENT_SUBSTITUTE flag to correctly deal with invalid UTF-8 sequences.
+		// 我们利用ENT_SUBSTITUTE标志来正确处理无效的UTF-8序列
         $this->htmlSpecialCharsFlags = ENT_QUOTES | ENT_SUBSTITUTE;
 
         // set matcher callbacks
@@ -255,6 +256,7 @@ class Escaper
         /**
          * The following replaces characters undefined in HTML with the
          * hex entity for the Unicode replacement character.
+		 * 以下将HTML中未定义的字符替换为Unicode替代字符的十六进制实体
          */
         if (($ord <= 0x1f && $chr != "\t" && $chr != "\n" && $chr != "\r")
             || ($ord >= 0x7f && $ord <= 0x9f)
@@ -265,6 +267,7 @@ class Escaper
         /**
          * Check if the current character to escape has a name entity we should
          * replace it with while grabbing the integer value of the character.
+		 * 检查当前需要转义的字符是否具有名称实体，以便在获取该字符的整数值时将其替换。
          */
         if (strlen($chr) > 1) {
             $chr = $this->convertEncoding($chr, 'UTF-32BE', 'UTF-8');
@@ -279,6 +282,7 @@ class Escaper
         /**
          * Per OWASP recommendations, we'll use upper hex entities
          * for any other characters where a named entity does not exist.
+		 * 根据OWASP的建议，对于不存在命名实体的其他字符，我们将使用大写十六进制实体。
          */
         if ($ord > 255) {
             return sprintf('&#x%04X;', $ord);
@@ -412,6 +416,7 @@ class Escaper
 
         if ($result === false) {
             return ''; // return non-fatal blank string on encoding errors from users
+			// 对来自用户的编码错误返回非致命的空字符串
         }
         return $result;
     }

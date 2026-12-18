@@ -68,12 +68,14 @@ class Connection extends BaseConnection
 		}
 
 		// Strip pgsql if exists
+		// 如果存在，剥离pgsql。
 		if (mb_strpos($this->DSN, 'pgsql:') === 0)
 		{
 			$this->DSN = mb_substr($this->DSN, 6);
 		}
 
 		// Convert semicolons to spaces.
+		// 将分号转换为空格
 		$this->DSN = str_replace(';', ' ', $this->DSN);
 
 		$this->connID = $persistent === true ? pg_pconnect($this->DSN) : pg_connect($this->DSN);
@@ -510,6 +512,7 @@ class Connection extends BaseConnection
 			else
 			{
 				// seq_name passed in table parameter
+				// Seq_name传入表参数
 				$seq = $table;
 			}
 
@@ -538,6 +541,7 @@ class Connection extends BaseConnection
 		$this->DSN === '' || $this->DSN = ''; // @phpstan-ignore-line
 
 		// If UNIX sockets are used, we shouldn't set a port
+		// 如果使用UNIX套接字，我们不应该设置端。
 		if (strpos($this->hostname, '/') !== false)
 		{
 			$this->port = '';
@@ -556,6 +560,7 @@ class Connection extends BaseConnection
 
 			// An empty password is valid!
 			// password must be set to null to ignore it.
+			// 空密码是有效的！必须将密码设置为 null 才能忽略它。
 
 			$this->password === null || $this->DSN .= "password='{$this->password}' ";
 		}

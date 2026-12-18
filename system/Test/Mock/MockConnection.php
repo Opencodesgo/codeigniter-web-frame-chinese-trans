@@ -76,6 +76,7 @@ class MockConnection extends BaseConnection
 		$this->lastQuery = $query;
 
 		// Run the query
+		// 运行查询
 		if (false === ($this->resultID = $this->simpleQuery($query->getQuery())))
 		{
 			$query->setDuration($startTime, $startTime);

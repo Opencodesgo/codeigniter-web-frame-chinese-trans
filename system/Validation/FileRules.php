@@ -163,6 +163,7 @@ class FileRules
 	{
 		// Grab the file name off the top of the $params
 		// after we split it.
+		// 在分割 $params 后，从其顶部获取文件名。
 		$params = explode(',', $params);
 		$name   = array_shift($params);
 
@@ -256,6 +257,7 @@ class FileRules
 	{
 		// Grab the file name off the top of the $params
 		// after we split it.
+		// 在分割 $params 后，从其顶部获取文件名。
 		$params = explode(',', $params);
 		$name   = array_shift($params);
 
@@ -301,6 +303,7 @@ class FileRules
 	{
 		// Grab the file name off the top of the $params
 		// after we split it.
+		// 在分割 $params 后，从其顶部获取文件名。
 		$params = explode(',', $params);
 		$name   = array_shift($params);
 
@@ -322,10 +325,12 @@ class FileRules
 			}
 
 			// Get Parameter sizes
+			// 获取参数大小
 			$allowedWidth  = $params[0] ?? 0;
 			$allowedHeight = $params[1] ?? 0;
 
 			// Get uploaded image size
+			// 获取上传图像的大小
 			$info       = getimagesize($file->getTempName());
 			$fileWidth  = $info[0];
 			$fileHeight = $info[1];

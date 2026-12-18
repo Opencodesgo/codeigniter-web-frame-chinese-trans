@@ -381,6 +381,8 @@ class Parser
         // at it reliably for reference testing. This also affects access
         // paths since it's pretty much impossible to access these things
         // without complicated stuff you should never need to do.
+		// 访问数组中的数字字符串键以及对象中的整数属性都非常困难，因此我们只能通过使用 array_values 并按计数器索引来可靠地获取这些值，以进行引用测试。
+		// 这也会影响访问路径，因为如果没有一些复杂的操作，几乎不可能访问这些内容，而这些操作你本不该需要。
         $i = 0;
 
         // Set the marker for recursion

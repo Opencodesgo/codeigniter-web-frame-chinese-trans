@@ -84,9 +84,11 @@ class Time extends DateTime
 	public function __construct(string $time = null, $timezone = null, string $locale = null)
 	{
 		// If no locale was provided, grab it from Locale (set by IncomingRequest for web requests)
+		// 如果没有提供语言环境,请从地区获取它(基于web请求的IncomingRequest设置)。
 		$this->locale = ! empty($locale) ? $locale : Locale::getDefault();
 
 		// If a test instance has been provided, use it instead.
+		// 如果提供了一个测试实例,则使用它。
 		if (is_null($time) && static::$testNow instanceof Time)
 		{
 			if (empty($timezone))
@@ -105,6 +107,7 @@ class Time extends DateTime
 			// If the time string was a relative string (i.e. 'next Tuesday')
 			// then we need to adjust the time going in so that we have a current
 			// timezone to work with.
+			// 如果时间字符串是一个相对字符串(即。“下一个星期二”,我们需要调整时间,以便我们有一个当前时区来工作。
 			if (is_string($time) && static::hasRelativeKeywords($time))
 			{
 				$instance = new DateTime('now', $this->timezone);
@@ -1019,6 +1022,7 @@ class Time extends DateTime
 
 	/**
 	 * Returns the localized value of the date in the format 'Y-m-d H:i:s'
+	 * 以格式的“Y-m-d H”返回日期的本地化值:i:s。
 	 *
 	 * @throws Exception
 	 */
@@ -1061,6 +1065,7 @@ class Time extends DateTime
 
 	/**
 	 * Returns a localized version of the time in nicer date format:
+	 * 返回一个本地化版本的时间以更好的日期格式:
 	 *
 	 *  i.e. 13:20:33
 	 *

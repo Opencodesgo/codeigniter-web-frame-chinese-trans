@@ -91,6 +91,7 @@ class MockSession extends Session
 		else
 		{
 			// PHP 7.3 adds another function signature allowing setting of samesite
+			// PHP 7.3添加了另一个功能签名允许设置samesite
 			$params = [
 				'expires'  => empty($this->sessionExpiration) ? 0 : time() + $this->sessionExpiration,
 				'path'     => $this->cookiePath,

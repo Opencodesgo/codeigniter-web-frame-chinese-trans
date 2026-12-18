@@ -66,6 +66,7 @@ if (! function_exists('_array_search_dot'))
 		if ($currentIndex === '*')
 		{
 			// If $array has more than 1 item, we have to loop over each.
+			// 如果$数组有超过1项,我们必须循环每项。
 			foreach ($array as $value)
 			{
 				$answer = _array_search_dot($indexes, $value);
@@ -77,23 +78,27 @@ if (! function_exists('_array_search_dot'))
 			}
 
 			// Still here after searching all child nodes?
+			// 在搜索所有子节点之后?
 			return null;
 		}
 
 		// If this is the last index, make sure to return it now,
 		// and not try to recurse through things.
+		// 如果这是最后一个索引,一定要现在返回,而不是试图递归。
 		if (empty($indexes))
 		{
 			return $array[$currentIndex];
 		}
 
 		// Do we need to recursively search this value?
+		// 我们需要递归地搜索这个值吗?
 		if (is_array($array[$currentIndex]) && $array[$currentIndex])
 		{
 			return _array_search_dot($indexes, $array[$currentIndex]);
 		}
 
 		// Otherwise we've found our match!
+		// 否则我们就找到了我们的比赛!
 		return $array[$currentIndex];
 	}
 }
@@ -164,16 +169,19 @@ if (! function_exists('array_sort_by_multiple_keys'))
 	function array_sort_by_multiple_keys(array &$array, array $sortColumns): bool
 	{
 		// Check if there really are columns to sort after
+		// 检查是否确实有一些列
 		if (empty($sortColumns) || empty($array))
 		{
 			return false;
 		}
 
 		// Group sorting indexes and data
+		// 分组分类索引和数据
 		$tempArray = [];
 		foreach ($sortColumns as $key => $sortFlag)
 		{
 			// Get sorting values
+			// 获取排序值
 			$carry = $array;
 
 			// The '.' operator separates nested elements
@@ -183,6 +191,7 @@ if (! function_exists('array_sort_by_multiple_keys'))
 				if (is_object(reset($carry)))
 				{
 					// Extract the object attribute
+					// 提取对象属性
 					foreach ($carry as $index => $object)
 					{
 						$carry[$index] = $object->$keySegment;
@@ -192,15 +201,18 @@ if (! function_exists('array_sort_by_multiple_keys'))
 				}
 
 				// Extract the target column if elements are arrays
+				// 如果元素是数组,则提取目标列。
 				$carry = array_column($carry, $keySegment);
 			}
 
 			// Store the collected sorting parameters
+			// 存储收集的排序参数
 			$tempArray[] = $carry;
 			$tempArray[] = $sortFlag;
 		}
 
 		// Append the array as reference
+		// 将数组附加为参考
 		$tempArray[] = &$array;
 
 		// Pass sorting arrays and flags as an argument list.

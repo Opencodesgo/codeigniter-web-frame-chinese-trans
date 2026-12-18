@@ -50,6 +50,7 @@ class Connection extends BaseConnection
 	 *
 	 * FALSE or SQLSRV_CURSOR_FORWARD would increase performance,
 	 * but would disable num_rows() (and possibly insert_id())
+	 * FALSE或SQLSRV_CURSOR_FORWARD将增加性能,但会禁用num_rows()(并且可能是insert_id())。
 	 *
 	 * @var mixed
 	 */
@@ -137,6 +138,7 @@ class Connection extends BaseConnection
 
 		// If the username and password are both empty, assume this is a
 		// 'Windows Authentication Mode' connection.
+		// 如果用户名和密码都为空，则认为这是“Windows 认证模式”连接。
 		if (empty($connection['UID']) && empty($connection['PWD']))
 		{
 			unset($connection['UID'], $connection['PWD']);

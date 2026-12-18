@@ -214,12 +214,14 @@ abstract class BaseHandler implements ImageHandlerInterface
 		}
 
 		// Verify withFile has been called
+		// 是否被调用了withFile验证
 		if (empty($this->image))
 		{
 			throw ImageException::forMissingImage();
 		}
 
 		// Verify the loaded image is an Image instance
+		// 验证加载的图像是一个图像实例
 		if (! $this->image instanceof Image)
 		{
 			throw ImageException::forInvalidPath();
@@ -286,6 +288,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	public function resize(int $width, int $height, bool $maintainRatio = false, string $masterDim = 'auto')
 	{
 		// If the target width/height match the source, then we have nothing to do here.
+		// 如果目标宽度/高度匹配源,那么我们在这里没有任何事情可以做。
 		if ($this->image()->origWidth === $width && $this->image()->origHeight === $height)
 		{
 			return $this;
@@ -372,6 +375,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	public function rotate(float $angle)
 	{
 		// Allowed rotation values
+		// 允许旋转值
 		$degs = [
 			90.0,
 			180.0,
@@ -384,9 +388,11 @@ abstract class BaseHandler implements ImageHandlerInterface
 		}
 
 		// cast angle as an int, for our use
+		// 投角作为一个int,供我们使用。
 		$angle = (int) $angle;
 
 		// Reassign the width and height
+		// 重新分配宽度和高度
 		if ($angle === 90 || $angle === 270)
 		{
 			$temp         = $this->height;
@@ -395,6 +401,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 		}
 
 		// Call the Handler-specific version.
+		// 调用手动特定的版本
 		$this->_rotate($angle);
 
 		return $this;
@@ -577,6 +584,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	 * with images taken by smartphones who always store the image up-right,
 	 * but set the orientation flag to display it correctly.
 	 * 读取图像的EXIF信息，并修改其方向，以便在浏览器中正确显示。
+	 * 这是一个特别的问题,包括智能手机的图像,他们总是将图像存储在右边,但设置定向标志正确地显示它。
 	 *
 	 * @param boolean $silent If true, will ignore exceptions when PHP doesn't support EXIF.
 	 *
@@ -618,6 +626,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	 * 尽可能从图像中提取EXIF信息。返回信息的数组，如果未找到则返回 null。
 	 *
 	 * EXIF data is only supported fr JPEG & TIFF formats.
+	 * EXIF数据只支持fr JPEG和TIFF格式。
 	 *
 	 * @param string|null $key    If specified, will only return this piece of EXIF data.
 	 * @param boolean     $silent If true, will not throw our own exceptions.
@@ -716,6 +725,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 
 		// If $height is null, then we have it easy.
 		// Calc based on full image size and be done.
+		// 如果$ height为空,那么我们就容易了。Calc基于完整的图像大小和完成。
 		if (is_null($height))
 		{
 			$height = ($width / $origWidth) * $origHeight;
@@ -882,6 +892,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	 *
 	 * This function lets us re-proportion the width/height
 	 * if users choose to maintain the aspect ratio when resizing.
+	 * 如果用户在调整大小时选择维护方面比,这个函数可以使我们重新分配宽度/高度。
 	 *
 	 * @return void
 	 */
@@ -945,6 +956,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	 * 返回图像高度。
 	 *
 	 * accessor for testing; not part of interface
+	 * 访问访问或测试,而不是接口的一部分。
 	 *
 	 * @return integer
 	 */

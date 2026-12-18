@@ -83,6 +83,7 @@ class FeatureResponse extends TestCase
 		}
 
 		// Empty bodies are not considered valid, unless in redirects
+		// 空主体不被认为是有效的，除非在重定向中。
 		if ($status < 300 && empty($this->response->getBody()))
 		{
 			return false;

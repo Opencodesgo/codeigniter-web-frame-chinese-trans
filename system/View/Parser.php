@@ -274,20 +274,24 @@ class Parser extends View
 
 		// Remove any possible PHP tags since we don't support it
 		// and parseConditionals needs it clean anyway...
+		// 移除所有可能的 PHP 标签，因为我们不支持它，而且 parseConditionals 无论如何都需要干净的代码……
 		$template = str_replace(['<?', '?>'], ['&lt;?', '?&gt;'], $template);
 
 		$template = $this->parseComments($template);
 		$template = $this->extractNoparse($template);
 
 		// Replace any conditional code here so we don't have to parse as much
+		// 在这里替换任何条件代码,所以我们不需要解析
 		$template = $this->parseConditionals($template);
 
 		// Handle any plugins before normal data, so that
 		// it can potentially modify any template between its tags.
+		// 在处理正常数据之前先处理任何插件，以便其可能修改标签之间的任何模板。
 		$template = $this->parsePlugins($template);
 
 		// loop over the data variables, replacing
 		// the content as we go.
+		// 循环数据变量,替换内容。
 		foreach ($data as $key => $val)
 		{
 			$escape = true;
@@ -375,6 +379,7 @@ class Parser extends View
 					$row = $row->toArray();
 				}
 				// Otherwise, cast as an array and it will grab public properties.
+				// 否则,作为一个数组,它将攫取公共属性。
 				elseif (is_object($row))
 				{
 					$row = (array) $row;
@@ -413,6 +418,7 @@ class Parser extends View
 				}
 
 				// Now replace our placeholders with the new content.
+				// 现在用新内容替换我们的占位符 
 				foreach ($temp as $pattern => $content)
 				{
 					$out = $this->replaceSingle($pattern, $content, $out, ! isset($pairs[$pattern]));
@@ -470,6 +476,7 @@ class Parser extends View
 			foreach ($matches as $match)
 			{
 				// Create a hash of the contents to insert in its place.
+				// 在它的位置创建一个内容的散列
 				$hash                       = md5($match[1]);
 				$this->noparseBlocks[$hash] = $match[1];
 				$template                   = str_replace($match[0], "noparse_{$hash}", $template);
@@ -532,6 +539,7 @@ class Parser extends View
 		foreach ($matches as $match)
 		{
 			// Build the string to replace the `if` statement with.
+			// 构建字符串以替换“if”语句。
 			$condition = $match[2];
 
 			$statement = $match[1] === 'elseif' ? '<?php elseif (' . $condition . '): ?>' : '<?php if (' . $condition . '): ?>';
@@ -542,6 +550,7 @@ class Parser extends View
 		$template = preg_replace('/\{\s*endif\s*\}/ms', '<?php endif; ?>', $template);
 
 		// Parse the PHP itself, or insert an error so they can debug
+		// 解析PHP本身,或者插入一个错误,这样他们就可以调试。
 		ob_start();
 
 		if (is_null($this->tempData))
@@ -598,9 +607,11 @@ class Parser extends View
 	protected function replaceSingle($pattern, $content, $template, bool $escape = false): string
 	{
 		// Any dollar signs in the pattern will be misinterpreted, so slash them
+		// 模式中的任何美元符号都会被误解，所以将它们划掉。
 		$pattern = addcslashes($pattern, '$');
 
 		// Flesh out the main pattern from the delimiters and escape the hash
+		// 从分隔符中充实主模式并转义散列
 		// See https://regex101.com/r/1GIHTa/1
 		if (preg_match('/^(#)(.*)(#(m?s)?)$/', $pattern, $parts))
 		{
@@ -608,8 +619,10 @@ class Parser extends View
 		}
 
 		// Replace the content in the template
+		// 替换模板中的内容
 		$template = preg_replace_callback($pattern, function ($matches) use ($content, $escape) {
 			// Check for {! !} syntax to not escape this one.
+			// 检查{ !!}语法不能逃避这个。
 			if (strpos($matches[0], '{!') === 0 && substr($matches[0], -2) === '!}')
 			{
 				$escape = false;
@@ -639,6 +652,7 @@ class Parser extends View
 
 		// Our regex earlier will leave all chained values on a single line
 		// so we need to break them apart so we can apply them all.
+		// 我们之前的正则表达式会将所有嵌套值留在单行中，因此需要将其拆分，以便能够应用全部内容。
 		$filters = ! empty($matches[1]) ? explode('|', $matches[1]) : [];
 
 		if ($escape && empty($filters))
@@ -670,6 +684,7 @@ class Parser extends View
 
 		// If the key has a context stored (from setData)
 		// we need to respect that.
+		// 如果密钥存储了上下文（来自 setData），我们就需要尊重这一点。
 		if (array_key_exists($key, $this->dataContexts))
 		{
 			if ($this->dataContexts[$key] !== 'raw')
@@ -678,6 +693,7 @@ class Parser extends View
 			}
 		}
 		// No pipes, then we know we need to escape
+		// 没有管道，那我们就得逃出去。
 		elseif (strpos($key, '|') === false)
 		{
 			$escape = 'html';
@@ -711,15 +727,19 @@ class Parser extends View
 	protected function applyFilters(string $replace, array $filters): string
 	{
 		// Determine the requested filters
+		// 确定请求的过滤器
 		foreach ($filters as $filter)
 		{
 			// Grab any parameter we might need to send
+			// 抓取任何我们可能需要发送的参数
 			preg_match('/\([\w<>=\/\\\,:.\-\s\+]+\)/', $filter, $param);
 
 			// Remove the () and spaces to we have just the parameter left
+			// 把()和空格移到左边的参数
 			$param = ! empty($param) ? trim($param[0], '() ') : null;
 
 			// Params can be separated by commas to allow multiple parameters for the filter
+			// 参数可以用逗号分隔，以允许过滤器使用多个参数。
 			if (! empty($param))
 			{
 				$param = explode(',', $param);
@@ -736,6 +756,7 @@ class Parser extends View
 			}
 
 			// Get our filter name
+			// 获取我们的过滤器名称
 			$filter = ! empty($param) ? trim(strtolower(substr($filter, 0, strpos($filter, '(')))) : trim($filter);
 
 			if (! array_key_exists($filter, $this->config->filters))
@@ -757,6 +778,7 @@ class Parser extends View
 	/**
 	 * Scans the template for any parser plugins, and attempts to execute them.
 	 * Plugins are delimited by {+ ... +}
+	 * 扫描任何解析器插件的模板,并尝试执行它们。
 	 *
 	 * @param string $template
 	 *
@@ -767,6 +789,7 @@ class Parser extends View
 		foreach ($this->plugins as $plugin => $callable)
 		{
 			// Paired tags are enclosed in an array in the config array.
+			// 成对的标记被封装在配置数组中的数组中
 			$isPair   = is_array($callable);
 			$callable = $isPair ? array_shift($callable) : $callable;
 

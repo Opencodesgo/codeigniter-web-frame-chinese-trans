@@ -141,6 +141,7 @@ class Language
 		}
 
 		// if still not found, try English
+		// 如果还没有找到,试试英语。
 		if ($output === null)
 		{
 			list($file, $parsedLine) = $this->parseLine($line, 'en');
@@ -272,6 +273,7 @@ class Language
 		if (in_array($file, $this->loadedFiles[$locale], true))
 		{
 			// Don't load it more than once.
+			// 不要再重一次了
 			return [];
 		}
 
@@ -322,6 +324,7 @@ class Language
 			// on this command returning boolean instead
 			// of array during testing, so we've removed
 			// the require_once for now.
+			// 在一些操作系统中,我们看到这个命令在测试中返回布尔值,而不是数组,所以我们现在已经删除了require_once。
 			if (is_file($file))
 			{
 				$strings[] = require $file;

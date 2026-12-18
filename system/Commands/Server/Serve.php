@@ -112,10 +112,12 @@ class Serve extends BaseCommand
 		$port = (int) (CLI::getOption('port') ?? 8080) + $this->portOffset;
 
 		// Get the party started.
+		// 开始派对
 		CLI::write('CodeIgniter development server started on http://' . $host . ':' . $port, 'green');
 		CLI::write('Press Control-C to stop.');
 
 		// Set the Front Controller path as Document Root.
+		// 将“Front Controller”路径设置为“Document Root”
 		$docroot = escapeshellarg(FCPATH);
 
 		// Mimic Apache's mod_rewrite functionality with user settings.

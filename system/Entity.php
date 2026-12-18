@@ -127,6 +127,7 @@ class Entity implements JsonSerializable
 	 * through the __get() magic method so will have any casts, etc
 	 * applied to them.
 	 * 通用方法，返回此实体的所有公共和受保护的值作为数组。
+	 * 所有的值都通过__get()魔法方法访问,因此将有任何cast,等等。
 	 *
 	 * @param boolean $onlyChanged If true, only return values that have changed since object creation
 	 * @param boolean $cast        If true, properties will be casted.
@@ -153,6 +154,7 @@ class Entity implements JsonSerializable
 
 		// we need to loop over our properties so that we
 		// allow our magic methods a chance to do their thing.
+		// 我们需要遍历我们的属性，以便让魔术方法有机会执行它们的功能。
 		foreach ($keys as $key)
 		{
 			if ($onlyChanged && ! $this->hasChanged($key))
@@ -266,18 +268,21 @@ class Entity implements JsonSerializable
 	public function hasChanged(string $key = null): bool
 	{
 		// If no parameter was given then check all attributes
+		// 如果没有给出参数，则检查所有属性。
 		if ($key === null)
 		{
 			return     $this->original !== $this->attributes;
 		}
 
 		// Key doesn't exist in either
+		// 两者都不存在键
 		if (! array_key_exists($key, $this->original) && ! array_key_exists($key, $this->attributes))
 		{
 			return false;
 		}
 
 		// It's a new element
+		// 这是一种新元素
 		if (! array_key_exists($key, $this->original) && array_key_exists($key, $this->attributes))
 		{
 			return true;
@@ -308,10 +313,12 @@ class Entity implements JsonSerializable
 		$result = null;
 
 		// Convert to CamelCase for the method
+		// 将该方法转换为CamelCase
 		$method = 'get' . str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $key)));
 
 		// if a set* method exists for this key,
 		// use that method to insert this value.
+		// 如果该键存在 set* 方法，则使用该方法插入此值。
 		if (method_exists($this, $method))
 		{
 			$result = $this->$method();
@@ -319,17 +326,20 @@ class Entity implements JsonSerializable
 
 		// Otherwise return the protected property
 		// if it exists.
+		// 否则，如果存在，则返回受保护的属性。
 		elseif (array_key_exists($key, $this->attributes))
 		{
 			$result = $this->attributes[$key];
 		}
 
 		// Do we need to mutate this into a date?
+		// 我们需要将其变异成日期吗?
 		if (in_array($key, $this->dates, true))
 		{
 			$result = $this->mutateDate($result);
 		}
 		// Or cast it as something?
+		// 还是把它当成什么?
 		elseif ($this->_cast && ! empty($this->casts[$key]))
 		{
 			$result = $this->castAs($result, $this->casts[$key]);
@@ -343,6 +353,7 @@ class Entity implements JsonSerializable
 	/**
 	 * Magic method to all protected/private class properties to be easily set,
 	 * either through a direct access or a `setCamelCasedProperty()` method.
+	 * 通过直接访问或“setCamelCasedProperty()”,可以很容易地设置所有受保护/私有类属性的魔法方法方法。
 	 *
 	 * Examples:
 	 *
@@ -360,6 +371,7 @@ class Entity implements JsonSerializable
 		$key = $this->mapProperty($key);
 
 		// Check if the field should be mutated into a date
+		// 检查该字段是否应该更改为日期
 		if (in_array($key, $this->dates, true))
 		{
 			$value = $this->mutateDate($value);
@@ -377,6 +389,7 @@ class Entity implements JsonSerializable
 		if (! $isNullable || ! is_null($value))
 		{
 			// CSV casts need to be imploded.
+			// CSV的施加需要被爆爆
 			if ($castTo === 'csv')
 			{
 				$value = implode(',', $value);
@@ -385,6 +398,7 @@ class Entity implements JsonSerializable
 			// Array casting requires that we serialize the value
 			// when setting it so that it can easily be stored
 			// back to the database.
+			// 数组转码要求我们在设置值时对其进行序列化，以便能够轻松地将其存储回数据库。
 			if ($castTo === 'array')
 			{
 				$value = serialize($value);
@@ -393,6 +407,7 @@ class Entity implements JsonSerializable
 			// JSON casting requires that we JSONize the value
 			// when setting it so that it can easily be stored
 			// back to the database.
+			// JSON 转换要求我们在设置值时将其 JSON 化，以便能够轻松地存储回数据库。
 			if (($castTo === 'json' || $castTo === 'json-array') && function_exists('json_encode'))
 			{
 				$value = json_encode($value, JSON_UNESCAPED_UNICODE);
@@ -407,6 +422,7 @@ class Entity implements JsonSerializable
 		// if a set* method exists for this key,
 		// use that method to insert this value.
 		// *) should be outside $isNullable check - SO maybe wants to do sth with null value automatically
+		// 如果这个键存在一个set *方法,则使用该方法插入此值。
 		$method = 'set' . str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $key)));
 		if (method_exists($this, $method))
 		{
@@ -421,6 +437,7 @@ class Entity implements JsonSerializable
 		// they cannot be saved. Useful for
 		// grabbing values through joins,
 		// assigning relationships, etc.
+		// 否则，仅保留值。这使得可以创建新的类属性，这些属性未定义，但无法保存。适用于通过连接获取值、赋值关系等场景。
 		$this->attributes[$key] = $value;
 
 		return $this;
@@ -446,6 +463,7 @@ class Entity implements JsonSerializable
 	/**
 	 * Returns true if a property exists names $key, or a getter method
 	 * exists named like for __get().
+	 * 如果属性存在命名$ key或getter方法,则返回true被命名为__get()。
 	 *
 	 * @param string $key
 	 *
@@ -510,6 +528,7 @@ class Entity implements JsonSerializable
 	/**
 	 * Converts the given string|timestamp|DateTime|Time instance
 	 * into a \CodeIgniter\I18n\Time object.
+	 * 将给定的字符串|时间戳|时间戳|时间戳转换成一个\密码点\时间对象
 	 *
 	 * @param mixed $value
 	 *
@@ -546,6 +565,8 @@ class Entity implements JsonSerializable
 	/**
 	 * Provides the ability to cast an item as a specific data type.
 	 * Add ? at the beginning of $type  (i.e. ?string) to get NULL instead of casting $value if $value === null
+	 * 提供将项强制转换为特定数据类型的能力。
+	 * 添加?在$ type(即string)的开头,以获得NULL,而不是$ value = = = NULL。
 	 *
 	 * @param mixed  $value
 	 * @param string $type

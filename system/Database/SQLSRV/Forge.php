@@ -142,9 +142,11 @@ class Forge extends BaseForge
 		}
 
 		// Handle DROP here
+		// 在此处理 DROP
 		if ($alterType === 'DROP')
 		{
 			// check if fields are part of any indexes
+			// 检查字段是否是索引的一部分
 			$indexData = $this->db->getIndexData($table);
 
 			foreach ($indexData as $index)
@@ -157,6 +159,7 @@ class Forge extends BaseForge
 				$fld = array_intersect($field, $index->fields);
 
 				// Drop index if field is part of an index
+				// 如果字段是索引的一部分，则删除索引。
 				if (! empty($fld))
 				{
 					$this->_dropIndex($table, $index);

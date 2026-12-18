@@ -162,6 +162,7 @@ trait FeatureTestTrait
 
 		// Clean up any open output buffers
 		// not relevant to unit testing
+		// 清理与单元测试无关的任何打开输出缓冲区
 		// @codeCoverageIgnoreStart
 		if (\ob_get_level() > 0 && (! isset($this->clean) || $this->clean === true))
 		{
@@ -170,6 +171,7 @@ trait FeatureTestTrait
 		// @codeCoverageIgnoreEnd
 
 		// Simulate having a blank session
+		// 模拟一个空白会话
 		$_SESSION                  = [];
 		$_SERVER['REQUEST_METHOD'] = $method;
 
@@ -383,6 +385,7 @@ trait FeatureTestTrait
 	{
 		// $params should set the query vars if present,
 		// otherwise set it from the URL.
+		// 如果存在参数，则应设置查询变量，否则从URL中获取。
 		$get = ! empty($params) && $method === 'get'
 			? $params
 			: $this->getPrivateProperty($request->uri, 'query'); // @phpstan-ignore-line
@@ -404,6 +407,7 @@ trait FeatureTestTrait
 	 * Set the request's body formatted according to the value in $this->bodyFormat.
 	 * This allows the body to be formatted in a way that the controller is going to
 	 * expect as in the case of testing a JSON or XML API.
+	 * 根据 $this->bodyFormat 中的值设置请求体的格式。这使得请求体能够按照控制器预期的方式进行格式化，例如在测试 JSON 或 XML API 时。
 	 *
 	 * @param  Request    $request
 	 * @param  null|array $params  The parameters to be formatted and put in the body. If this is empty, it will get the

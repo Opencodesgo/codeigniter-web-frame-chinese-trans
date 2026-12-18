@@ -71,9 +71,11 @@ class PreparedQuery extends BasePreparedQuery
 		}
 
 		// First off -bind the parameters
+		// 首先关闭绑定参数
 		$bindTypes = '';
 
 		// Determine the type string
+		// 确定类型字符串
 		foreach ($data as $item)
 		{
 			if (is_integer($item))

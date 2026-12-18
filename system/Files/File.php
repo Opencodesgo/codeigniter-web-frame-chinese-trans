@@ -121,6 +121,7 @@ class File extends SplFileInfo
 	 * the $_FILES array, but should use other methods to more accurately
 	 * determine the type of file, like finfo, or mime_content_type().
 	 * 检索文件的媒体类型。
+	 * 不应使用 $_FILES 数组中的信息，而应采用其他方法更准确地确定文件类型，例如 finfo 或 mime_content_type()。
 	 *
 	 * @return string The media type we determined it to be.
 	 */

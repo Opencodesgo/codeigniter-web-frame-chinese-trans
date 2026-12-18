@@ -178,6 +178,7 @@ class CLIRequest extends Request
 
 			// If there's a space, we need to group
 			// so it will pass correctly.
+			// 如果有一个空间,我们需要分组,这样它就会正确地传递。
 			if (mb_strpos($value, ' ') !== false)
 			{
 				$out .= '"' . $value . '" ';

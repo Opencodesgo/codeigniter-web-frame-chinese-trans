@@ -244,6 +244,7 @@ class Connection extends BaseConnection
 	public function getFieldNames(string $table)
 	{
 		// Is there a cached result?
+		// 是否有缓存的结果?
 		if (isset($this->dataCache['field_names'][$table]))
 		{
 			return $this->dataCache['field_names'][$table];
@@ -343,6 +344,7 @@ class Connection extends BaseConnection
 	{
 		// Get indexes
 		// Don't use PRAGMA index_list, so we can preserve index order
+		// 获取索引，不要使用 PRAGMA index_list，以便我们能保留索引顺序。
 		$sql = "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name=" . $this->escape(strtolower($table));
 		if (($query = $this->query($sql)) === false)
 		{
@@ -357,6 +359,7 @@ class Connection extends BaseConnection
 			$obj->name = $row->name;
 
 			// Get fields for index
+			// 获取索引字段
 			$obj->fields = [];
 			if (($fields = $this->query('PRAGMA index_info(' . $this->escape(strtolower($row->name)) . ')')) === false)
 			{
@@ -452,6 +455,7 @@ class Connection extends BaseConnection
 	 * 返回最后一个错误代码和消息。
 	 *
 	 * Must return an array with keys 'code' and 'message':
+	 * 必须返回一个带有密钥“代码”和“消息”的数组:
 	 *
 	 *  return ['code' => null, 'message' => null);
 	 *

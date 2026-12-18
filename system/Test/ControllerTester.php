@@ -211,6 +211,7 @@ trait ControllerTester
 		}
 
 		// If not response code has been sent, assume a success
+		// 如果没有发送响应代码,则假设成功。
 		if (empty($result->response()->getStatusCode()))
 		{
 			$result->response()->setStatusCode(200);
@@ -247,6 +248,7 @@ trait ControllerTester
 		$this->request = $request;
 
 		// Make sure it's available for other classes
+		// 在左边没有星号的行中，这可能会吞噬项目符号。
 		Services::injectMock('request', $request);
 
 		return $this;

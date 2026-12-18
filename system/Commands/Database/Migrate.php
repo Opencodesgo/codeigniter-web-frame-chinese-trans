@@ -91,11 +91,13 @@ class Migrate extends BaseCommand
 		try
 		{
 			// Check for 'all' namespaces
+			// 检查“所有”命名空间
 			if (array_key_exists('all', $params) || CLI::getOption('all'))
 			{
 				$runner->setNamespace(null);
 			}
 			// Check for a specified namespace
+			// 检查是否有指定的命名空间
 			elseif ($namespace)
 			{
 				$runner->setNamespace($namespace);

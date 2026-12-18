@@ -94,6 +94,7 @@ class FileHandler extends BaseHandler
 			$newfile = true;
 
 			// Only add protection to php files
+			// 只添加对php文件的保护
 			if ($this->fileExtension === 'php')
 			{
 				$msg .= "<?php defined('SYSTEMPATH') || exit('No direct script access allowed'); ?>\n\n";
@@ -106,6 +107,7 @@ class FileHandler extends BaseHandler
 		}
 
 		// Instantiating DateTime with microseconds appended to initial date is needed for proper support of this format
+		// 为了适当地支持这种格式,需要在初始日期上添加微秒来实例化DateTime。
 		if (strpos($this->dateFormat, 'u') !== false)
 		{
 			$microtimeFull  = microtime(true);
@@ -128,6 +130,7 @@ class FileHandler extends BaseHandler
 			{
 				// if we get this far, we'll never see this during travis-ci
 				// @codeCoverageIgnoreStart
+				// 如果我们得到这么远,我们在travisci中永远不会看到这个。
 				break;
 				// @codeCoverageIgnoreEnd
 			}

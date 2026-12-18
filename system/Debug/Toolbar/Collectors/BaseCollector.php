@@ -204,6 +204,7 @@ class BaseCollector
 	 * 子类应实现此功能，以返回格式化后的时间线数据，便于正确使用。
 	 *
 	 * Timeline data should be formatted into arrays that look like:
+	 * 时间线数据应该格式化成数组，如下所示：
 	 *
 	 *  [
 	 *      'name'      => 'Database::Query',
@@ -252,6 +253,7 @@ class BaseCollector
 
 	/**
 	 * Gets the "badge" value for the button.
+	 * 获取按钮的“徽章”值
 	 */
 	public function getBadgeValue()
 	{
