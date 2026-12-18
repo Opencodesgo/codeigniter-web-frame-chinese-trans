@@ -162,6 +162,7 @@ abstract class BasePreparedQuery implements PreparedQueryInterface
 		Events::trigger('DBQuery', $query);
 
 		// Return a result object
+		// 返回结果对象
 		$resultClass = str_replace('PreparedQuery', 'Result', get_class($this));
 
 		$resultID = $this->_getResult();

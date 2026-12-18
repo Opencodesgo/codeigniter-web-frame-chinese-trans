@@ -35,6 +35,7 @@ class GDHandler extends BaseHandler
 		parent::__construct($config);
 
 		// We should never see this, so can't test it
+		// 我们不应该看到这个,所以不能测试它。
 		// @codeCoverageIgnoreStart
 		if (! extension_loaded('gd'))
 		{
@@ -57,6 +58,7 @@ class GDHandler extends BaseHandler
 	protected function _rotate(int $angle): bool
 	{
 		// Create the image handle
+		// 创建图像手柄
 		$srcImg = $this->createImage();
 
 		// Set the background color
@@ -205,6 +207,7 @@ class GDHandler extends BaseHandler
 		if ($action === 'crop')
 		{
 			// Reassign the source width/height if cropping
+			// 重新分配源宽度/高度
 			$origWidth  = $this->width;
 			$origHeight = $this->height;
 
@@ -216,6 +219,7 @@ class GDHandler extends BaseHandler
 		}
 
 		// Create the image handle
+		// 创建图像手柄
 		$src = $this->createImage();
 
 		if (function_exists('imagecreatetruecolor'))
@@ -232,6 +236,7 @@ class GDHandler extends BaseHandler
 		$dest = $create($this->width, $this->height);
 
 		// for png and webp we can actually preserve transparency
+		// 对于png和webp,我们可以保持透明度。
 		if (in_array($this->image()->imageType, $this->supportTransparency, true))
 		{
 			imagealphablending($dest, false);
@@ -270,6 +275,7 @@ class GDHandler extends BaseHandler
 
 		// If no new resource has been created, then we're
 		// simply copy the existing one.
+		// 如果没有创建新的资源,那么我们就简单地复制现有的资源。
 		if (empty($this->resource) && $quality === 100)
 		{
 			if ($original === null)
@@ -462,6 +468,8 @@ class GDHandler extends BaseHandler
 		// further down. We want the reverse, so we'll
 		// invert the offset. Note: The horizontal
 		// offset flips itself automatically
+		// 当图像定位在底部时,反向垂直偏移,我们不希望垂直偏移力将其推到更低的位置。
+		// 我们想要反向,所以我们要把偏移量反转。
 
 		if ($options['vAlign'] === 'bottom')
 		{
@@ -476,6 +484,7 @@ class GDHandler extends BaseHandler
 		// Set font width and height
 		// These are calculated differently depending on
 		// whether we are using the true type font or not
+		// 设置字体宽度和高度这些都是根据我们是否使用真实字体的方式计算的。
 		if (! empty($options['fontPath']))
 		{
 			if (function_exists('imagettfbbox'))
@@ -502,10 +511,12 @@ class GDHandler extends BaseHandler
 		$options['fontwidth']  = $fontwidth;
 
 		// Set base X and Y axis values
+		// 设置基X和Y轴值
 		$xAxis = $options['hOffset'] + $options['padding'];
 		$yAxis = $options['vOffset'] + $options['padding'];
 
 		// Set vertical alignment
+		// 设置垂直对准
 		if ($options['vAlign'] === 'middle')
 		{
 			// Don't apply padding when you're in the middle of the image.

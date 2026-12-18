@@ -82,7 +82,7 @@ interface UploadedFileInterface
 	 * Returns whether the file has been moved or not. If it has,
 	 * the move() method will not work and certain properties, like
 	 * the tempName, will no longer be available.
-	 * 返回文件是否已移动。
+	 * 返回文件是否已移动。如果它有,移动()方法将不会工作,而某些属性,如tempName,将不再可用。
 	 *
 	 * @return boolean
 	 */
@@ -95,9 +95,11 @@ interface UploadedFileInterface
 	 * 检索与上传文件相关的错误。
 	 *
 	 * The return value MUST be one of PHP's UPLOAD_ERR_XXX constants.
+	 * 返回值必须是PHP UPLOAD_ERR_XXX常量之一。
 	 *
 	 * If the file was uploaded successfully, this method MUST return
 	 * UPLOAD_ERR_OK.
+	 * 如果文件被成功上传,此方法必须返回UPLOAD_ERR_OK。
 	 *
 	 * Implementations SHOULD return the value stored in the "error" key of
 	 * the file in the $_FILES array.

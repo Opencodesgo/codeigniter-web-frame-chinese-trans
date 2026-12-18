@@ -164,6 +164,7 @@ class Result extends BaseResult
 	protected function fetchObject(string $className = 'stdClass')
 	{
 		// No native support for fetching rows as objects
+		// 不支持抓取行作为对象
 		if (($row = $this->fetchAssoc()) === false)
 		{
 			return false;

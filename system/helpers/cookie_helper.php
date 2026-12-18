@@ -59,6 +59,7 @@ if (! function_exists('set_cookie'))
 	)
 	{
 		// The following line shows as a syntax error in NetBeans IDE
+		// 下面的一行显示了NetBeans IDE中的语法错误
 		//(\Config\Services::response())->setcookie
 		$response = Services::response();
 		$response->setcookie($name, $value, $expire, $domain, $path, $prefix, $secure, $httpOnly, $sameSite);

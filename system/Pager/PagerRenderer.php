@@ -131,6 +131,7 @@ class PagerRenderer
 
 	/**
 	 * Checks to see if there is a "previous" page before our "first" page.
+	 * 检查在“第一页”之前是否有“上一页”。
 	 *
 	 * @return boolean
 	 */
@@ -145,6 +146,7 @@ class PagerRenderer
 	 * Returns a URL to the "previous" page. The previous page is NOT the
 	 * page before the current page, but is the page just before the
 	 * "first" page.
+	 * 返回指向“上一页”的 URL。这里的“上一页”并非当前页之前的那一页，而是“第一页”之前的那一页。
 	 *
 	 * You MUST call hasPrevious() first, or this value may be invalid.
 	 *
@@ -190,6 +192,7 @@ class PagerRenderer
 	 * Returns a URL to the "next" page. The next page is NOT, the
 	 * page after the current page, but is the page that follows the
 	 * "last" page.
+	 * 返回指向“下一页”的 URL。这里的“下一页”并不是当前页面之后的那一页，而是“最后一页”之后的那一页。
 	 *
 	 * You MUST call hasNext() first, or this value may be invalid.
 	 *
@@ -343,6 +346,7 @@ class PagerRenderer
 
 	/**
 	 * Checks to see if there is a "previous" page before our "first" page.
+	 * 检查在“第一页”之前是否有“上一页”。
 	 *
 	 * @return boolean
 	 */
@@ -386,6 +390,7 @@ class PagerRenderer
 
 	/**
 	 * Checks to see if there is a "next" page after our "last" page.
+	 * 检查在我们的“最后”页之后是否有“下”页。
 	 *
 	 * @return boolean
 	 */

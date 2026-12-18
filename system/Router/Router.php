@@ -193,7 +193,7 @@ class Router implements RouterInterface
 
 	/**
 	 * Returns the filter info for the matched route, if any.
-	 * 返回匹配路由的过滤器信息（如果有的话）
+	 * 返回匹配路由的过滤器信息（如果有的话）。
 	 *
 	 * @return string
 	 */
@@ -268,6 +268,7 @@ class Router implements RouterInterface
 	 * Returns the binds that have been matched and collected
 	 * during the parsing process as an array, ready to send to
 	 * instance->method(...$params).
+	 * 返回在解析过程中已匹配并收集的绑定，以数组形式呈现，可直接传递给 instance->method(...$params)。
 	 *
 	 * @return array
 	 */
@@ -284,6 +285,7 @@ class Router implements RouterInterface
 	 * 返回控制器的子目录的名称,如果有的话。相对于APPPATH。“控制器”。
 	 *
 	 * Only used when auto-routing is turned on.
+	 * 仅在开启自动路由时使用。
 	 *
 	 * @return string
 	 */
@@ -413,9 +415,11 @@ class Router implements RouterInterface
 			: ltrim($uri, '/ ');
 
 		// Loop through the route array looking for wildcards
+		// 循环遍历路由数组查找通配符
 		foreach ($routes as $key => $val)
 		{
 			// Reset localeSegment
+			// 重置localeSegment
 			$localeSegment = null;
 
 			$key = $key === '/'
@@ -425,26 +429,31 @@ class Router implements RouterInterface
 			$matchedKey = $key;
 
 			// Are we dealing with a locale?
+			// 我们是在处理locale吗？
 			if (strpos($key, '{locale}') !== false)
 			{
 				$localeSegment = array_search('{locale}', preg_split('/[\/]*((^[a-zA-Z0-9])|\(([^()]*)\))*[\/]+/m', $key), true);
 
 				// Replace it with a regex so it
 				// will actually match.
+				// 用正则表达式替换它，这样它才能真正匹配。
 				$key = str_replace('/', '\/', $key);
 				$key = str_replace('{locale}', '[^\/]+', $key);
 			}
 
 			// Does the RegEx match?
+			// RegEx匹配吗？
 			if (preg_match('#^' . $key . '$#u', $uri, $matches))
 			{
 				// Is this route supposed to redirect to another?
+				// 这条路线会转到另一条吗？
 				if ($this->collection->isRedirect($key))
 				{
 					throw new RedirectException(is_array($val) ? key($val) : $val, $this->collection->getRedirectCode($key));
 				}
 				// Store our locale so CodeIgniter object can
 				// assign it to the Request.
+				// 存储我们的本地化信息，以便 CodeIgniter 对象将其分配给 Request。
 				if (isset($localeSegment))
 				{
 					// The following may be inefficient, but doesn't upset NetBeans :-/
@@ -455,11 +464,13 @@ class Router implements RouterInterface
 				// Are we using Closures? If so, then we need
 				// to collect the params into an array
 				// so it can be passed to the controller method later.
+				// 我们是否使用了闭包？如果是，那么就需要将参数收集到一个数组中，以便稍后传递给控制器方法。
 				if (! is_string($val) && is_callable($val))
 				{
 					$this->controller = $val;
 
 					// Remove the original string from the matches array
+					// 从匹配数组中删除原始字符串
 					array_shift($matches);
 
 					$this->params = $matches;
@@ -474,6 +485,7 @@ class Router implements RouterInterface
 					return true;
 				}
 				// Are we using the default method for back-references?
+				// 我们是否使用默认的反引用方法?
 
 				// Support resource route when function with subdirectory
 				// ex: $routes->resource('Admin/Admins');
@@ -495,6 +507,7 @@ class Router implements RouterInterface
 					] = explode('::', $val);
 
 					// Only replace slashes in the controller, not in the method.
+					// 只在控制器中替换slash,而不是在方法中。
 					$controller = str_replace('/', '\\', $controller);
 
 					$val = $controller . '::' . $method;
@@ -533,11 +546,13 @@ class Router implements RouterInterface
 
 		// If we don't have any segments left - try the default controller;
 		// WARNING: Directories get shifted out of the segments array.
+		// 如果我们没有左边的任何部分,试试默认控制器;
 		if (empty($segments))
 		{
 			$this->setDefaultController();
 		}
 		// If not empty, then the first segment should be the controller
+		// 如果不是空的,那么第一个部分应该是控制器。
 		else
 		{
 			$this->controller = ucfirst(array_shift($segments));
@@ -546,6 +561,7 @@ class Router implements RouterInterface
 		// Use the method name if it exists.
 		// If it doesn't, no biggie - the default method name
 		// has already been set.
+		// 如果存在,使用方法名称。如果没有,就没有biggie -默认的方法名称已经设置好了。
 		if (! empty($segments))
 		{
 			$this->method = array_shift($segments) ?: $this->method;
@@ -587,6 +603,7 @@ class Router implements RouterInterface
 		}
 
 		// Load the file so that it's available for CodeIgniter.
+		// 加载该文件,以便用于CodeIgniter。
 		$file = APPPATH . 'Controllers/' . $this->directory . $controllerName . '.php';
 		if (is_file($file))
 		{
@@ -687,6 +704,7 @@ class Router implements RouterInterface
 	protected function setRequest(array $segments = [])
 	{
 		// If we don't have any segments - try the default controller;
+		// 如果我们没有任何段-尝试默认控制器;
 		if (empty($segments))
 		{
 			$this->setDefaultController();

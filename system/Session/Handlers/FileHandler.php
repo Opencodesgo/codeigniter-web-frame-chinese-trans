@@ -412,6 +412,7 @@ class FileHandler extends BaseHandler
 		}
 
 		// Yes, 4,5,6 are the only known possible values as of 2016-10-27
+		// 是的,4、5、6是2016-10-27中唯一已知的可能值。
 		switch ($bitsPerCharacter)
 		{
 			case 4:

@@ -291,6 +291,7 @@ class Parser extends View
 
 		// loop over the data variables, replacing
 		// the content as we go.
+		// 循环数据变量,替换内容。
 		foreach ($data as $key => $val)
 		{
 			$escape = true;
@@ -378,6 +379,7 @@ class Parser extends View
 					$row = $row->toArray();
 				}
 				// Otherwise, cast as an array and it will grab public properties.
+				// 否则,作为一个数组,它将攫取公共属性。
 				elseif (is_object($row))
 				{
 					$row = (array) $row;
@@ -416,6 +418,7 @@ class Parser extends View
 				}
 
 				// Now replace our placeholders with the new content.
+				// 现在用新内容替换我们的占位符 
 				foreach ($temp as $pattern => $content)
 				{
 					$out = $this->replaceSingle($pattern, $content, $out, ! isset($pairs[$pattern]));
@@ -536,6 +539,7 @@ class Parser extends View
 		foreach ($matches as $match)
 		{
 			// Build the string to replace the `if` statement with.
+			// 构建字符串以替换“if”语句。
 			$condition = $match[2];
 
 			$statement = $match[1] === 'elseif' ? '<?php elseif (' . $condition . '): ?>' : '<?php if (' . $condition . '): ?>';
@@ -618,6 +622,7 @@ class Parser extends View
 		// 替换模板中的内容
 		$template = preg_replace_callback($pattern, function ($matches) use ($content, $escape) {
 			// Check for {! !} syntax to not escape this one.
+			// 检查{ !!}语法不能逃避这个。
 			if (strpos($matches[0], '{!') === 0 && substr($matches[0], -2) === '!}')
 			{
 				$escape = false;
@@ -730,6 +735,7 @@ class Parser extends View
 			preg_match('/\([\w<>=\/\\\,:.\-\s\+]+\)/', $filter, $param);
 
 			// Remove the () and spaces to we have just the parameter left
+			// 把()和空格移到左边的参数
 			$param = ! empty($param) ? trim($param[0], '() ') : null;
 
 			// Params can be separated by commas to allow multiple parameters for the filter
@@ -750,6 +756,7 @@ class Parser extends View
 			}
 
 			// Get our filter name
+			// 获取我们的过滤器名称
 			$filter = ! empty($param) ? trim(strtolower(substr($filter, 0, strpos($filter, '(')))) : trim($filter);
 
 			if (! array_key_exists($filter, $this->config->filters))
@@ -771,6 +778,7 @@ class Parser extends View
 	/**
 	 * Scans the template for any parser plugins, and attempts to execute them.
 	 * Plugins are delimited by {+ ... +}
+	 * 扫描任何解析器插件的模板,并尝试执行它们。
 	 *
 	 * @param string $template
 	 *
@@ -781,6 +789,7 @@ class Parser extends View
 		foreach ($this->plugins as $plugin => $callable)
 		{
 			// Paired tags are enclosed in an array in the config array.
+			// 成对的标记被封装在配置数组中的数组中
 			$isPair   = is_array($callable);
 			$callable = $isPair ? array_shift($callable) : $callable;
 

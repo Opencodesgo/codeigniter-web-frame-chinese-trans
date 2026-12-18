@@ -159,9 +159,11 @@ trait RequestTrait
 					}
 
 					// Split the netmask length off the network address
+					// 将网络掩码长度拆分为网络地址
 					sscanf($proxyIP, '%[^/]/%d', $netaddr, $masklen);
 
 					// Again, an IPv6 address is most likely in a compressed form
+					// 同样,IPv6地址最有可能是压缩表单。
 					if ($separator === ':')
 					{
 						$netaddr = explode(':', str_replace('::', str_repeat(':', 9 - substr_count($netaddr, ':')), $netaddr));
@@ -176,6 +178,7 @@ trait RequestTrait
 					}
 
 					// Convert to binary and finally compare
+					// 转换为二进制,最后比较。
 					if (strncmp($ip, vsprintf($sprintf, $netaddr), $masklen) === 0)
 					{
 						$this->ipAddress = $spoof;
@@ -283,6 +286,7 @@ trait RequestTrait
 		}
 
 		// Return all values when $index is null
+		// 当$ index为null时,返回所有值。
 		if (is_null($index))
 		{
 			$values = [];
@@ -320,6 +324,7 @@ trait RequestTrait
 				$key = trim($matches[0][$i], '[]');
 
 				if ($key === '') // Empty notation will return the value as array
+				// 空符号将返回值作为数组
 				{
 					break;
 				}
@@ -344,6 +349,7 @@ trait RequestTrait
 		if (is_array($value) && ($filter !== null || $flags !== null))
 		{
 			// Iterate over array and append filter and flags
+			// 迭代数组和附加过滤器和标志
 			array_walk_recursive($value, function (&$val) use ($filter, $flags) {
 				$val = filter_var($val, $filter, $flags);
 			});
@@ -352,6 +358,7 @@ trait RequestTrait
 		}
 
 		// Cannot filter these types of data automatically...
+		// 无法自动过滤这些类型的数据……
 		if (is_array($value) || is_object($value) || is_null($value))
 		{
 			return $value;

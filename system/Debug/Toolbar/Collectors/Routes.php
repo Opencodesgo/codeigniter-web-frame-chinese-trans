@@ -73,6 +73,7 @@ class Routes extends BaseCollector
 
 		// Get our parameters
 		// Closure routes
+		// 获取参数，闭包路由。
 		if (is_callable($router->controllerName()))
 		{
 			$method = new ReflectionFunction($router->controllerName());
@@ -87,6 +88,7 @@ class Routes extends BaseCollector
 			{
 				// If we're here, the method doesn't exist
 				// and is likely calculated in _remap.
+				// 如果我们在这里,该方法不存在,很可能在_remap中计算。
 				$method = new ReflectionMethod($router->controllerName(), '_remap');
 			}
 		}
@@ -175,7 +177,7 @@ class Routes extends BaseCollector
 
 	/**
 	 * Display the icon.
-	 * 显示 icon
+	 * 显示 icon。
 	 *
 	 * Icon from https://icons8.com - 1em package
 	 *

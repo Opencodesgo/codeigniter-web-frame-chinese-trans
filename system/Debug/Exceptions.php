@@ -285,6 +285,7 @@ class Exceptions
 		$altView = $this->determineView($exception, $altPath);
 
 		// Check if the view exists
+		// 检查视图是否存在
 		if (is_file($path . $view))
 		{
 			$viewFile = $path . $view;
@@ -295,6 +296,7 @@ class Exceptions
 		}
 
 		// Prepare the vars
+		// 准备vars
 		$vars = $this->collectVars($exception, $statusCode);
 		extract($vars);
 
@@ -480,9 +482,11 @@ class Exceptions
 		$start = $start < 0 ? 0 : $start;
 
 		// Get just the lines we need to display, while keeping line numbers...
+		// 得到我们需要显示的线,同时保持行号…
 		$source = array_splice($source, $start, $lines, true); // @phpstan-ignore-line
 
 		// Used to format the line number in the source
+		// 用于在源中格式化行号
 		$format = '% ' . strlen(sprintf('%s', $start + $lines)) . 'd';
 
 		$out = '';
@@ -490,6 +494,7 @@ class Exceptions
 		// of open and close span tags on one line, we need
 		// to ensure we can close them all to get the lines
 		// showing correctly.
+		// 由于突出显示可能在一行上有不均匀的开放和关闭span标签,我们需要确保我们可以关闭它们,以确保正确的行。
 		$spans = 1;
 
 		foreach ($source as $n => $row)

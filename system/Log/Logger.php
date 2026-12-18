@@ -25,6 +25,7 @@ use Throwable;
  * CodeIgntier记录器。
  *
  * The message MUST be a string or object implementing __toString().
+ * 消息必须是实现__toString（）的字符串或对象。
  *
  * The message MAY contain placeholders in the form: {foo} where foo
  * will be replaced by the context data in key "foo".
@@ -329,18 +330,21 @@ class Logger implements LoggerInterface
 		}
 
 		// Is the level a valid level?
+		// level是否有效？
 		if (! array_key_exists($level, $this->logLevels))
 		{
 			throw LogException::forInvalidLogLevel($level);
 		}
 
 		// Does the app want to log this right now?
+		// 应用程序现在想要记录这个吗？
 		if (! in_array($level, $this->loggableLevels, true))
 		{
 			return false;
 		}
 
 		// Parse our placeholders
+		// 解析占位符
 		$message = $this->interpolate($message, $context);
 
 		if (! is_string($message))
@@ -375,6 +379,7 @@ class Logger implements LoggerInterface
 
 			// If the handler returns false, then we
 			// don't execute any other handlers.
+			// 如果处理程序返回 false，则不会执行其他任何处理程序。
 			if (! $handler->setDateFormat($this->dateFormat)->handle($level, $message))
 			{
 				break;
@@ -419,6 +424,7 @@ class Logger implements LoggerInterface
 		{
 			// Verify that the 'exception' key is actually an exception
 			// or error, both of which implement the 'Throwable' interface.
+			// 请确认“exception”键确实是一个异常或错误，二者都实现了“Throwable”接口。
 			if ($key === 'exception' && $val instanceof Throwable)
 			{
 				$val = $val->getMessage() . ' ' . $this->cleanFileNames($val->getFile()) . ':' . $val->getLine();
@@ -429,11 +435,13 @@ class Logger implements LoggerInterface
 		}
 
 		// Add special placeholders
+		// 添加特殊的占位符
 		$replace['{post_vars}'] = '$_POST: ' . print_r($_POST, true);
 		$replace['{get_vars}']  = '$_GET: ' . print_r($_GET, true);
 		$replace['{env}']       = ENVIRONMENT;
 
 		// Allow us to log the file/line that we are logging from
+		// 允许我们记录我们所记录的文件/线
 		if (strpos($message, '{file}') !== false)
 		{
 			list($file, $line) = $this->determineFile();
@@ -443,6 +451,7 @@ class Logger implements LoggerInterface
 		}
 
 		// Match up environment variables in {env:foo} tags.
+		// 在{ env:foo }标记中匹配环境变量。
 		if (strpos($message, 'env:') !== false)
 		{
 			preg_match('/env:[^}]+/', $message, $matches);
@@ -463,6 +472,7 @@ class Logger implements LoggerInterface
 		}
 
 		// interpolate replacement values into the message and return
+		// 在消息和返回中插入替换值
 		return strtr($message, $replace);
 	}
 
@@ -490,12 +500,15 @@ class Logger implements LoggerInterface
 		];
 
 		// Generate Backtrace info
+		// 生成回溯信息
 		$trace = \debug_backtrace(0);
 
 		// So we search from the bottom (earliest) of the stack frames
+		// 所以我们从堆栈框架的底部(最早)搜索
 		$stackFrames = \array_reverse($trace);
 
 		// Find the first reference to a Logger class method
+		// 找到对一个Logger类方法的第一个引用
 		foreach ($stackFrames as $frame)
 		{
 			if (\in_array($frame['function'], $logFunctions, true))

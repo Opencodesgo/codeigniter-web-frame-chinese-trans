@@ -842,6 +842,7 @@ abstract class BaseModel
 		$this->tempAllowCallbacks = $this->allowCallbacks;
 
 		// If insertion failed, get out of here
+		// 如果插入失败,离开这里。
 		if (! $result)
 		{
 			return $result;

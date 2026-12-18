@@ -52,6 +52,7 @@ class Image extends File
 	/**
 	 * attributes string with size info:
 	 * 'height="100" width="200"'
+	 * 属性字符串与大小信息:“高度=“100”宽度=“200”。
 	 *
 	 * @var string
 	 */

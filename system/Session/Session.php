@@ -631,6 +631,7 @@ class Session implements SessionInterface
 	 * If $key is an array, it is interpreted as an array of string property
 	 * identifiers to remove. Otherwise, it is interpreted as the identifier
 	 * of a specific session property to remove.
+	 * 如果 $key 是数组，则将其视为要移除的字符串属性标识符数组。否则，将其视为要移除的特定会话属性标识符。
 	 *
 	 * @param string|array $key Identifier of the session property or properties to remove.
 	 */
@@ -654,6 +655,7 @@ class Session implements SessionInterface
 	/**
 	 * Magic method to set variables in the session by simply calling
 	 *  $session->foo = bar;
+	 * 一种设置变量的魔术方法
 	 *
 	 * @param string       $key   Identifier of the session property to set.
 	 * @param string|array $value
@@ -738,6 +740,7 @@ class Session implements SessionInterface
 	 * 从会话中检索一个或多个flash数据项。
 	 *
 	 * If the item key is null, return all flashdata.
+	 * 如果项键为空，则返回所有flashdata。
 	 *
 	 * @param  string $key Property identifier
 	 * @return array|null	The requested property value, or an associative array of them
@@ -1113,6 +1116,7 @@ class Session implements SessionInterface
 		else
 		{
 			// PHP 7.3 adds another function signature allowing setting of samesite
+			// PHP 7.3增加了另一个函数签名，允许设置相同的站点。
 			$params = [
 				'expires'  => empty($this->sessionExpiration) ? 0 : time() + $this->sessionExpiration,
 				'path'     => $this->cookiePath,

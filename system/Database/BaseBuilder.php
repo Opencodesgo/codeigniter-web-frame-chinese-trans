@@ -772,6 +772,7 @@ class BaseBuilder
 	 *
 	 * Generates the WHERE portion of the query.
 	 * Separates multiple calls with 'AND'.
+	 * 生成查询的部分。将多个通话与“和”分开。
 	 *
 	 * @param mixed   $key
 	 * @param mixed   $value
@@ -879,6 +880,7 @@ class BaseBuilder
 			elseif (! $this->hasOperator($k) && $qbKey !== 'QBHaving')
 			{
 				// value appears not to have been set, assign the test to IS NULL
+				// 值似乎没有设置,分配测试为NULL。
 				$k .= ' IS NULL';
 			}
 			elseif (preg_match('/\s*(!?=|<>|IS(?:\s+NOT)?)\s*$/i', $k, $match, PREG_OFFSET_CAPTURE))
@@ -918,6 +920,7 @@ class BaseBuilder
 
 	/**
 	 * OR WHERE IN
+	 * 或条件。
 	 *
 	 * Generates a WHERE field IN('item', 'item') SQL query,
 	 * joined with 'OR' if appropriate.

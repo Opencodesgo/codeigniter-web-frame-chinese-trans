@@ -114,6 +114,7 @@ class UploadedFile extends File implements UploadedFileInterface
 	 * $targetPath may be an absolute path, or a relative path. If it is a
 	 * relative path, resolution should be the same as used by PHP's rename()
 	 * function.
+	 * $ targetPath可能是一个绝对路径,也可能是一条相对路径。如果它是一个相对的路径,那么解决方案应该与PHP的重命名()函数相同。
 	 *
 	 * The original file MUST be removed on completion.
 	 *
@@ -210,6 +211,7 @@ class UploadedFile extends File implements UploadedFileInterface
 	 * Returns whether the file has been moved or not. If it has,
 	 * the move() method will not work and certain properties, like
 	 * the tempName, will no longer be available.
+	 * 返回文件是否已移动。如果它有,移动()方法将不会工作,而某些属性,如tempName,将不再可用。
 	 *
 	 * @return boolean
 	 */

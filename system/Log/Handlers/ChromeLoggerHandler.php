@@ -126,6 +126,7 @@ class ChromeLoggerHandler extends BaseHandler
 		$message = $this->format($message);
 
 		// Generate Backtrace info
+		// 生成回溯信息
 		$backtrace = debug_backtrace(0, $this->backtraceLevel);
 		$backtrace = end($backtrace);
 

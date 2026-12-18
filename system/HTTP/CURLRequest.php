@@ -374,6 +374,7 @@ class CURLRequest extends Request
 	protected function prepareURL(string $url): string
 	{
 		// If it's a full URI, then we have nothing to do here...
+		// 如果它是一个完整的URI,那么我们就没有什么可做的了……
 		if (strpos($url, '://') !== false)
 		{
 			return $url;
@@ -422,6 +423,7 @@ class CURLRequest extends Request
 			// This is likely too naive a solution.
 			// Should look into handling when $url already
 			// has query vars on it.
+			// 这可能太天真了。当$ url已经有查询vars时,应该查看处理。
 			$url .= '?' . http_build_query($this->config['query']);
 			unset($this->config['query']);
 		}
@@ -438,6 +440,7 @@ class CURLRequest extends Request
 		$curlOptions = $this->applyRequestHeaders($curlOptions);
 
 		// Do we need to delay this request?
+		// 我们需要推迟这个请求吗?
 		if ($this->delay > 0)
 		{
 			sleep($this->delay); // @phpstan-ignore-line
@@ -446,6 +449,7 @@ class CURLRequest extends Request
 		$output = $this->sendRequest($curlOptions);
 
 		// Set the string we want to break our response from
+		// 设置字符串,我们想要打破我们的响应
 		$breakString = "\r\n\r\n";
 
 		if (strpos($output, 'HTTP/1.1 100 Continue') === 0)
@@ -454,12 +458,14 @@ class CURLRequest extends Request
 		}
 
 		 // If request and response have Digest
+		 // 如果请求和响应有摘要
 		if (isset($this->config['auth'][2]) && $this->config['auth'][2] === 'digest' && strpos($output, 'WWW-Authenticate: Digest') !== false)
 		{
 				$output = substr($output, strpos($output, $breakString) + 4);
 		}
 
 		// Split out our headers and body
+		// 把我们的头和身体分开
 		$break = strpos($output, $breakString);
 
 		if ($break !== false)
@@ -498,6 +504,7 @@ class CURLRequest extends Request
 		{
 			$this->populateHeaders();
 			// Otherwise, it will corrupt the request
+			// 否则,它会破坏请求。
 			$this->removeHeader('Host');
 			$this->removeHeader('Accept-Encoding');
 		}
@@ -542,6 +549,7 @@ class CURLRequest extends Request
 		$size = strlen($this->body);
 
 		// Have content?
+		// 有内容吗?
 		if ($size > 0)
 		{
 			return $this->applyBody($curlOptions);

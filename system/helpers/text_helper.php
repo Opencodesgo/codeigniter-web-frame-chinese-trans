@@ -156,6 +156,7 @@ if (! function_exists('ascii_to_entities'))
 					$temp  = [];
 				}
 				// If this is the last iteration, just output whatever we have
+				// 如果这是最后一次迭代,就是输出我们所拥有的。
 				elseif ($i === $s)
 				{
 					$out .= '&#' . implode(';', $temp) . ';';
@@ -304,6 +305,7 @@ if (! function_exists('highlight_code'))
 	 * 代码高亮显示。
 	 *
 	 * Colorizes code strings
+	 * 色彩编码字符串。
 	 *
 	 * @param string $str the text string
 	 *
@@ -343,9 +345,11 @@ if (! function_exists('highlight_code'))
 
 		// The highlight_string function requires that the text be surrounded
 		// by PHP tags, which we will remove later
+		// highlight_string函数要求文本被PHP标记包围,稍后将删除。
 		$str = highlight_string('<?php ' . $str . ' ?>', true);
 
 		// Remove our artificially added PHP, and the syntax highlighting that came with it
+		// 删除我们人为的添加的PHP,以及附带的语法突出显示。
 		$str = preg_replace([
 			'/<span style="color: #([A-Z0-9]+)">&lt;\?php(&nbsp;| )/i',
 			'/(<span style="color: #[A-Z0-9]+">.*?)\?&gt;<\/span>\n<\/span>\n<\/code>/is',
@@ -358,6 +362,7 @@ if (! function_exists('highlight_code'))
 		);
 
 		// Replace our markers back to PHP tags.
+		// 将我们的标记替换回PHP标签
 		return str_replace([
 			'phptagopen',
 			'phptagclose',
@@ -449,6 +454,7 @@ if (! function_exists('word_wrap'))
 	 * Wraps text at the specified character. Maintains the integrity of words.
 	 * Anything placed between {unwrap}{/unwrap} will not be word wrapped, nor
 	 * will URLs.
+	 * 在指定字符上包装文本。保持文字的完整性。
 	 *
 	 * @param string  $str     the text string
 	 * @param integer $charlim = 76    the number of characters to wrap at
@@ -458,9 +464,11 @@ if (! function_exists('word_wrap'))
 	function word_wrap(string $str, int $charlim = 76): string
 	{
 		// Reduce multiple spaces
+		// 减少多个空间
 		$str = preg_replace('| +|', ' ', $str);
 
 		// Standardize newlines
+		// 标准化新线路
 		if (strpos($str, "\r") !== false)
 		{
 			$str = str_replace(["\r\n", "\r"], "\n", $str);
@@ -482,15 +490,19 @@ if (! function_exists('word_wrap'))
 		// Use PHP's native function to do the initial wordwrap.
 		// We set the cut flag to FALSE so that any individual words that are
 		// too long get left alone. In the next step we'll deal with them.
+		// 使用PHP的本机函数来完成初始的wordwrap。
+		// 我们把划破的旗帜设置为假的,这样任何单独的单词都太长了。下一步我们将处理它们。
 		$str = wordwrap($str, $charlim, "\n", false);
 
 		// Split the string into individual lines of text and cycle through them
+		// 将字符串分割成单个的文本行和循环
 		$output = '';
 
 		foreach (explode("\n", $str) as $line)
 		{
 			// Is the line within the allowed character count?
 			// If so we'll join it to the output and continue
+			// 在允许的字符数中是行吗?如果我们加入到输出并继续。
 			if (mb_strlen($line) <= $charlim)
 			{
 				$output .= $line . "\n";
@@ -502,11 +514,13 @@ if (! function_exists('word_wrap'))
 			while (mb_strlen($line) > $charlim)
 			{
 				// If the over-length word is a URL we won't wrap it
+				// 如果超过长度的单词是一个URL,我们就不会把它包装起来。
 				if (preg_match('!\[url.+\]|://|www\.!', $line))
 				{
 					break;
 				}
 				// Trim the word down
+				// 把单词修剪掉
 				$temp .= mb_substr($line, 0, $charlim - 1);
 				$line = mb_substr($line, $charlim - 1);
 			}
@@ -524,6 +538,7 @@ if (! function_exists('word_wrap'))
 		}
 
 		// Put our markers back
+		// 把我们的标记放回去
 		if (! empty($unwrap))
 		{
 			foreach ($unwrap as $key => $val)
@@ -533,6 +548,7 @@ if (! function_exists('word_wrap'))
 		}
 
 		// remove any trailing newline
+		// 删除任何拖着的新线
 		$output = rtrim($output);
 
 		return $output;
@@ -560,9 +576,11 @@ if (! function_exists('ellipsize'))
 	function ellipsize(string $str, int $maxLength, $position = 1, string $ellipsis = '&hellip;'): string
 	{
 		// Strip tags
+		// 条形标签
 		$str = trim(strip_tags($str));
 
 		// Is the string long enough to ellipsize?
+		// 这根弦足够长了吗?
 		if (mb_strlen($str) <= $maxLength)
 		{
 			return $str;

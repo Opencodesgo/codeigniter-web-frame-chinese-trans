@@ -18,7 +18,7 @@ use Error;
 
 /**
  * Error: Action must be taken immediately (system/db down, etc)
- * 错误：必须立即采取行动（系统/数据库关闭等）
+ * 错误：必须立即采取行动（系统/数据库关闭等）。
  */
 class AlertError extends Error
 {

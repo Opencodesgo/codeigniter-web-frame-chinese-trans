@@ -392,6 +392,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 		$angle = (int) $angle;
 
 		// Reassign the width and height
+		// 重新分配宽度和高度
 		if ($angle === 90 || $angle === 270)
 		{
 			$temp         = $this->height;
@@ -400,6 +401,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 		}
 
 		// Call the Handler-specific version.
+		// 调用手动特定的版本
 		$this->_rotate($angle);
 
 		return $this;
@@ -624,6 +626,7 @@ abstract class BaseHandler implements ImageHandlerInterface
 	 * 尽可能从图像中提取EXIF信息。返回信息的数组，如果未找到则返回 null。
 	 *
 	 * EXIF data is only supported fr JPEG & TIFF formats.
+	 * EXIF数据只支持fr JPEG和TIFF格式。
 	 *
 	 * @param string|null $key    If specified, will only return this piece of EXIF data.
 	 * @param boolean     $silent If true, will not throw our own exceptions.

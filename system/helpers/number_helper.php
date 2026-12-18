@@ -195,14 +195,17 @@ if (! function_exists('format_number'))
 	function format_number(float $num, int $precision = 1, string $locale = null, array $options = []): string
 	{
 		// Locale is either passed in here, negotiated with client, or grabbed from our config file.
+		// Locale在这里通过,与客户协商,或者从配置文件中抓取。
 		$locale = $locale ?? Services::request()->getLocale();
 
 		// Type can be any of the NumberFormatter options, but provide a default.
+		// 类型可以是任何数字格式选项,但提供默认值。
 		$type = (int) ($options['type'] ?? NumberFormatter::DECIMAL);
 
 		$formatter = new NumberFormatter($locale, $type);
 
 		// Try to format it per the locale
+		// 试着按现场格式格式化它
 		if ($type === NumberFormatter::CURRENCY)
 		{
 			$formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, $options['fraction']);
@@ -212,6 +215,7 @@ if (! function_exists('format_number'))
 		{
 			// In order to specify a precision, we'll have to modify
 			// the pattern used by NumberFormatter.
+			// 为了指定一个精度,我们必须修改数字格式化程序使用的模式。
 			$pattern = '#,##0.' . str_repeat('#', $precision);
 
 			$formatter->setPattern($pattern);
@@ -227,6 +231,7 @@ if (! function_exists('format_number'))
 		}
 
 		// Add on any before/after text.
+		// 在文本前添加任何内容
 		if (isset($options['before']) && is_string($options['before']))
 		{
 			$output = $options['before'] . $output;

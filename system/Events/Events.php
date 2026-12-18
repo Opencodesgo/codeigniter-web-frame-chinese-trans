@@ -137,6 +137,7 @@ class Events
 		{
 			static::$listeners[$eventName] = [
 				true, // If there's only 1 item, it's sorted.
+				// 如果只有1项,它就排序了。
 				[$priority],
 				[$callback],
 			];
@@ -213,12 +214,14 @@ class Events
 		}
 
 		// The list is not sorted
+		// 列表没有排序
 		if (! static::$listeners[$eventName][0])
 		{
 			// Sort it!
 			array_multisort(static::$listeners[$eventName][1], SORT_NUMERIC, static::$listeners[$eventName][2]);
 
 			// Mark it as sorted already!
+			// 把它标记为排序!
 			static::$listeners[$eventName][0] = true;
 		}
 

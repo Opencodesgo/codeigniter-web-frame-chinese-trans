@@ -138,12 +138,14 @@ trait ResponseTrait
 	public function setStatusCode(int $code, string $reason = '')
 	{
 		// Valid range?
+		// 有效范围?
 		if ($code < 100 || $code > 599)
 		{
 			throw HTTPException::forInvalidStatusCode($code);
 		}
 
 		// Unknown and no message?
+		// 不知道,也没有信息?
 		if (! array_key_exists($code, static::$statusCodes) && empty($reason))
 		{
 			throw HTTPException::forUnkownStatusCode($code);
@@ -238,6 +240,7 @@ trait ResponseTrait
 	public function setContentType(string $mime, string $charset = 'UTF-8')
 	{
 		// add charset attribute if not already there and provided as parm
+		// 添加字符集属性,如果没有已经在那里,并提供了parm。
 		if ((strpos($mime, 'charset=') < 1) && ! empty($charset))
 		{
 			$mime .= '; charset=' . $charset;
@@ -486,6 +489,7 @@ trait ResponseTrait
 	{
 		// If we're enforcing a Content Security Policy,
 		// we need to give it a chance to build out it's headers.
+		// 如果我们执行内容安全策略,我们需要给它一个机会来构建它的标题。
 		if ($this->CSPEnabled === true)
 		{
 			$this->CSP->finalize($this);
@@ -513,12 +517,14 @@ trait ResponseTrait
 	public function sendHeaders()
 	{
 		// Have the headers already been sent?
+		// 头已经发送了吗?
 		if ($this->pretend || headers_sent())
 		{
 			return $this;
 		}
 
 		// Per spec, MUST be sent with each request, if possible.
+		// 每个规范,如果可能的话,必须发送每个请求。
 		// http://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html
 		if (! isset($this->headers['Date']) && php_sapi_name() !== 'cli-server')
 		{
@@ -526,6 +532,7 @@ trait ResponseTrait
 		}
 
 		// HTTP Status
+		// HTTP状态
 		header(sprintf('HTTP/%s %s %s', $this->getProtocolVersion(), $this->getStatusCode(), $this->getReason()), true,
 				$this->getStatusCode());
 

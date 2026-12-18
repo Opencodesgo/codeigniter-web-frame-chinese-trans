@@ -258,6 +258,7 @@ class FormatRules
 
 	/**
 	 * Valid JSON
+	 * 有效的JSON
 	 *
 	 * @param string $str
 	 *

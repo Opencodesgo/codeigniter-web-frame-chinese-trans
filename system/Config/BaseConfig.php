@@ -82,6 +82,7 @@ class BaseConfig
 			if ($this instanceof Encryption && $property === 'key')
 			{
 				// Handle hex2bin prefix
+				// 手柄hex2bin前缀
 				if (strpos($this->$property, 'hex2bin:') === 0)
 				{
 					$this->$property = hex2bin(substr($this->$property, 8));

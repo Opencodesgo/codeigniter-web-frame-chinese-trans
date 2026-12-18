@@ -212,9 +212,11 @@ class Filters
 				if ($result instanceof ResponseInterface)
 				{
 					// short circuit - bypass any other filters
+					// short circuit-绕过任何其他过滤器
 					return $result;
 				}
 				// Ignore an empty result
+				// 忽略一个空的结果
 				if (empty($result))
 				{
 					continue;
@@ -414,7 +416,7 @@ class Filters
 	}
 
 	//--------------------------------------------------------------------
-	// Processors
+	// Processors	处理器
 	//--------------------------------------------------------------------
 
 	/**
@@ -453,6 +455,7 @@ class Filters
 					if (is_array($rules))
 					{
 						// see if it should be excluded
+						// 看看是否应该被排除异常
 						if (isset($rules['except']))
 						{
 							// grab the exclusion rules
@@ -491,6 +494,7 @@ class Filters
 		}
 
 		// Request method won't be set for CLI-based requests
+		// 请求方法不会设置为基于组的请求
 		$method = strtolower($_SERVER['REQUEST_METHOD'] ?? 'cli');
 
 		if (array_key_exists($method, $this->config->methods))
@@ -518,9 +522,11 @@ class Filters
 		$uri = strtolower(trim($uri, '/ '));
 
 		// Add any filters that apply to this URI
+		// 添加任何适用于该URI的过滤器
 		foreach ($this->config->filters as $alias => $settings)
 		{
 			// Look for inclusion rules
+			// 寻找包容规则
 			if (isset($settings['before']))
 			{
 				$path = $settings['before'];
@@ -592,25 +598,31 @@ class Filters
 	private function pathApplies(string $uri, $paths)
 	{
 		// empty path matches all
+		// 空的路与一切相匹配
 		if (empty($paths))
 		{
 			return true;
 		}
 
 		// make sure the paths are iterable
+		// 确保路径是可迭代的
 		if (is_string($paths))
 		{
 			$paths = [$paths];
 		}
 
 		// treat each paths as pseudo-regex
+		// 将每个路径视为伪正则表达式
 		foreach ($paths as $path)
 		{
 			// need to escape path separators
+			// 需要逃离路径分隔器
 			$path = str_replace('/', '\/', trim($path, '/ '));
 			// need to make pseudo wildcard real
+			// 需要伪造通配符
 			$path = strtolower(str_replace('*', '.*', $path));
 			// Does this rule apply here?
+			// 这条规则适用吗?
 			if (preg_match('#^' . $path . '$#', $uri, $match) === 1)
 			{
 				return true;

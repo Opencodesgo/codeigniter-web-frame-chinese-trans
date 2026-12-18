@@ -309,6 +309,7 @@ class Negotiate
 
 				// If the counts are the same, but one element
 				// has more params than another, it has higher precedence.
+				// 如果计数是相同的,但是一个元素比另一个元素有更多的函数,它有更高的优先级。
 				//
 				// This seems backwards, but needs to be that way
 				// due to the way PHP7 handles ordering or array
@@ -322,6 +323,7 @@ class Negotiate
 			}
 
 			// Still here? Higher q values have precedence.
+			// 还在这里吗?更高的q值优先。
 			return ($a['q'] > $b['q']) ? -1 : 1;
 		});
 
@@ -349,6 +351,7 @@ class Negotiate
 		}
 
 		// Is it an exact match?
+		// 这是一场精确的比赛吗?
 		if ($acceptable['value'] === $supported['value'])
 		{
 			return $this->matchParameters($acceptable, $supported);
@@ -423,18 +426,21 @@ class Negotiate
 		list($sType, $sSubType) = explode('/', $supported['value']);
 
 		// If the types don't match, we're done.
+		// 如果类型不匹配,我们就完成了。
 		if ($aType !== $sType)
 		{
 			return false;
 		}
 
 		// If there's an asterisk, we're cool
+		// 如果有星号,我们很酷。
 		if ($aSubType === '*')
 		{
 			return true;
 		}
 
 		// Otherwise, subtypes must match also.
+		// 否则,子类型必须匹配。
 		return $aSubType === $sSubType;
 	}
 
