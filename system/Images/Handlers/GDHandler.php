@@ -520,6 +520,7 @@ class GDHandler extends BaseHandler
 		if ($options['vAlign'] === 'middle')
 		{
 			// Don't apply padding when you're in the middle of the image.
+			// 当你在图像中间的时候不要使用填充
 			$yAxis += ($this->image()->origHeight / 2) + ($fontheight / 2) - $options['padding'] - $fontheight - $options['shadowOffset'];
 		}
 		elseif ($options['vAlign'] === 'bottom')
@@ -576,6 +577,7 @@ class GDHandler extends BaseHandler
 		$opacity = ($options['opacity'] * 127);
 
 		// Allow opacity to be applied to the text
+		// 允许不透明度应用于文本
 		imagealphablending($src, true);
 
 		$color = $isShadow ? $options['shadowColor'] : $options['color'];
@@ -593,9 +595,11 @@ class GDHandler extends BaseHandler
 		$yAxis = $isShadow ? $options['yShadow'] : $options['yAxis'];
 
 		// Add the shadow to the source image
+		// 向源图像添加阴影
 		if (! empty($options['fontPath']))
 		{
 			// We have to add fontheight because imagettftext locates the bottom left corner, not top-left corner.
+			// 我们需要添加fontheight因为imagettftext定位于左下角，而不是左上角。
 			imagettftext($src, $options['fontSize'], 0, $xAxis, $yAxis + $options['fontheight'], $color, $options['fontPath'], $text);
 		}
 		else

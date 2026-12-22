@@ -91,6 +91,7 @@ class Toolbar extends BaseConfig
 	 * 在某些情况下，当有数百个查询时，这可能会导致内存问题。
 	 *
 	 * `$maxQueries` defines the maximum amount of queries that will be stored.
+	 * $maxquery定义了将存储的最大查询量。
 	 *
 	 * @var integer
 	 */

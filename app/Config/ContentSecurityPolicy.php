@@ -112,7 +112,7 @@ class ContentSecurityPolicy extends BaseConfig
 	/**
 	 * Limits the origins that you can connect to (via XHR,
 	 * WebSockets, and EventSource).
-	 * 限制您可连接的来源（通过 XHR、WebSockets 和 EventSource）
+	 * 限制您可连接的来源（通过 XHR、WebSockets 和 EventSource）。
 	 *
 	 * @var string|string[]
 	 */

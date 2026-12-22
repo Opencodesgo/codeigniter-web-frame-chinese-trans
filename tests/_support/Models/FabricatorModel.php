@@ -25,6 +25,7 @@ class FabricatorModel extends Model
 	];
 
 	// Return a faked entity
+	// 返回一个伪造的实体
 	public function fake(Generator &$faker)
 	{
 		return (object) [

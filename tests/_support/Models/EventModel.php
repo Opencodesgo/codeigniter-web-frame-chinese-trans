@@ -33,12 +33,15 @@ class EventModel extends Model
 	protected $afterFind    = ['afterFindMethod'];
 
 	// Cache of the most recent eventData from a trigger
+	// 缓存来自触发器的最新事件数据
 	public $eventData;
 
 	// Testing directive to set $returnData on beforeFind event
+	// 在beforeFind事件上设置$returnData的测试指令
 	public $beforeFindReturnData = false;
 
 	// Holds stuff for testing events
+	// 保存测试事件的内容
 	protected $tokens = [];
 
 	protected function beforeInsertMethod(array $data)

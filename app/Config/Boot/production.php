@@ -9,7 +9,7 @@
  |--------------------------------------------------------------------------
  | Don't show ANY in production environments. Instead, let the system catch
  | it and display a generic error message.
- | 在生产环境中不要显示任何内容。而是让系统自动捕获并显示通用的错误信息
+ | 在生产环境中不要显示任何内容。而是让系统自动捕获并显示通用的错误信息。
  */
 ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT & ~E_USER_NOTICE & ~E_USER_DEPRECATED);

@@ -26,6 +26,7 @@ use InvalidArgumentException;
  * 一个同时使用PSR4自动加载和传统类映射的自动加载器。
  *
  * Given a foo-bar package of classes in the file system at the following paths:
+ * 给定文件系统中位于以下路径的foo-bar类包：
  *
  *      /path/to/packages/foo-bar/
  *          /src
@@ -129,6 +130,7 @@ class Autoloader
 		spl_autoload_register([$this, 'loadClass'], true, true); // @phpstan-ignore-line
 
 		// Now prepend another loader for the files in our class map.
+		// 现在为类映射中的文件添加另一个加载器
 
 		// @phpstan-ignore-next-line
 		spl_autoload_register(function ($class) {
@@ -381,6 +383,7 @@ class Autoloader
 	 * to manipulate at the command line. Replaces spaces and consecutive
 	 * dashes with a single dash. Trim period, dash and underscore from beginning
 	 * and end of filename.
+	 * 移除某些操作系统中文件名中非法的特殊字符，以及在线条命令中处理时需要特殊转义的特殊字符。
 	 *
 	 * @param string $filename
 	 *
@@ -391,6 +394,7 @@ class Autoloader
 		// Only allow characters deemed safe for POSIX portable filenames.
 		// Plus the forward slash for directory separators since this might
 		// be a path.
+		// 只允许使用被认为适合 POSIX 可移植文件名的字符。此外，由于这可能是路径，因此还要允许使用正斜杠作为目录分隔符。
 		// http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_278
 		// Modified to allow backslash and colons for on Windows machines.
 		$filename = preg_replace('/[^0-9\p{L}\s\/\-\_\.\:\\\\]/u', '', $filename);

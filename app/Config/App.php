@@ -148,6 +148,7 @@ class App extends BaseConfig
 	 * secure, the user will be redirected to a secure version of the page
 	 * and the HTTP Strict Transport Security header will be set.
 	 * 如果为真，这将强制要求向该应用程序发出的所有请求都必须通过安全连接（HTTPS）进行。
+	 * 如果传入的请求不安全，用户将被重定向到该页面的安全版本，并设置 HTTP 严格传输安全（HTTP Strict Transport Security）标头。
 	 *
 	 * @var boolean
 	 */
@@ -202,6 +203,7 @@ class App extends BaseConfig
 	 *
 	 * For the 'files' driver, it's a path to a writable directory.
 	 * WARNING: Only absolute paths are supported!
+	 * 对于“files”驱动程序，它是一个可写目录的路径。
 	 *
 	 * For the 'database' driver, it's a table name.
 	 * Please read up the manual for the format with other session drivers.
@@ -319,6 +321,7 @@ class App extends BaseConfig
 	 * --------------------------------------------------------------------------
 	 *
 	 * Configure cookie SameSite setting. Allowed values are:
+	 * 配置cookie SameSite设置。允许的值是:
 	 * - None
 	 * - Lax
 	 * - Strict
@@ -444,6 +447,7 @@ class App extends BaseConfig
 	 * --------------------------------------------------------------------------
 	 *
 	 * Setting for CSRF SameSite cookie token. Allowed values are:
+	 * 设置CSRF SameSite cookie令牌。允许的值是:
 	 * - None
 	 * - Lax
 	 * - Strict

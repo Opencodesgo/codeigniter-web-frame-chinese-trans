@@ -1081,6 +1081,7 @@ class Time extends DateTime
 
 	/**
 	 * Returns the localized value of this instance in $format.
+	 * 以$格式返回此实例的本地化值
 	 *
 	 * @param string|null $format
 	 *
@@ -1105,6 +1106,7 @@ class Time extends DateTime
 	 * and are not required to be in the same timezone, as both times are
 	 * converted to UTC and compared that way.
 	 * 确定传入的日期时间是否等于当前实例。
+	 * 在这种情况下，“相等”意味着两者表示同一时刻，并且不需要处于同一时区，因为两个时间都会转换为 UTC 后再进行比较。
 	 *
 	 * @param Time|DateTime|string $testTime
 	 * @param string|null          $timezone
@@ -1204,6 +1206,7 @@ class Time extends DateTime
 	/**
 	 * Returns a text string that is easily readable that describes
 	 * how long ago, or how long from now, a date is, like:
+	 * 返回一个易于阅读的文本字符串，用于描述某个日期是多久以前，或距离现在还有多久，例如：
 	 *
 	 *  - 3 weeks ago
 	 *  - in 4 days
@@ -1331,6 +1334,7 @@ class Time extends DateTime
 	 *
 	 * Primarily used internally to provide the difference and comparison functions,
 	 * but available for public consumption if they need it.
+	 * 主要用于内部提供差值与比较功能，如有需要，也可向公众开放使用。
 	 *
 	 * @return IntlCalendar
 	 * @throws Exception

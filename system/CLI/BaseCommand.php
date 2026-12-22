@@ -153,7 +153,7 @@ abstract class BaseCommand
 
 	/**
 	 * Show Help includes (Usage, Arguments, Description, Options).
-	 * 显示帮助包括（用法，参数，描述，选项）
+	 * 显示帮助包括（用法，参数，描述，选项）。
 	 */
 	public function showHelp()
 	{

@@ -88,6 +88,7 @@ class BaseConfig
 					$this->$property = hex2bin(substr($this->$property, 8));
 				}
 				// Handle base64 prefix
+				// 处理base64前缀
 				elseif (strpos($this->$property, 'base64:') === 0)
 				{
 					$this->$property = base64_decode(substr($this->$property, 7), true);

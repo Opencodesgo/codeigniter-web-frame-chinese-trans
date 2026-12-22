@@ -9,6 +9,7 @@
  * 注册类。
  *
  * Provides a basic registrar class for testing BaseConfig registration functions.
+ * 为测试BaseConfig注册函数提供一个基本的注册类。
  */
 
 class TestRegistrar

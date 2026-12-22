@@ -16,6 +16,7 @@ namespace Config;
  * the most common one should be first in the array to aid the guess*
  * methods. The same applies when more than one mime-type exists for a
  * single extension.
+ * 当扩展存在超过一个变体(如jpg、jpeg等)时,最常见的一个变体应该是数组中的第一个,以帮助猜测*方法。同样的应用,当不止一个mime类型存在于一个扩展。
  *
  * When working with mime types, please make sure you have the ´fileinfo´
  * extension enabled to reliably detect the media types.
@@ -526,10 +527,12 @@ class Mimes
 			if (array_key_exists($proposedExtension, static::$mimes) && in_array($type, is_string(static::$mimes[$proposedExtension]) ? [static::$mimes[$proposedExtension]] : static::$mimes[$proposedExtension], true))
 			{
 				// The detected mime type matches with the proposed extension.
+				// 检测到的mime类型与建议的扩展相匹配
 				return $proposedExtension;
 			}
 
 			// An extension was proposed, but the media type does not match the mime type list.
+			// 提出了一个扩展，但媒体类型与mime类型列表不匹配。
 			return null;
 		}
 

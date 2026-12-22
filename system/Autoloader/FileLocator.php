@@ -123,11 +123,13 @@ class FileLocator
 		foreach ($paths as $path)
 		{
 			// Ensure trailing slash
+			// 确保尾斜线
 			$path = rtrim($path, '/') . '/';
 
 			// If we have a folder name, then the calling function
 			// expects this file to be within that folder, like 'Views',
 			// or 'libraries'.
+			// 如果指定了文件夹名称，则调用函数会期望该文件位于该文件夹内，例如“Views”或“libraries”。
 			if (! empty($folder) && strpos($path . $filename, '/' . $folder . '/') === false)
 			{
 				$path .= trim($folder, '/') . '/';
@@ -259,6 +261,7 @@ class FileLocator
 		}
 
 		// Remove any duplicates
+		// 删除任何重复项
 		$foundPaths = array_unique($foundPaths);
 
 		return $foundPaths;
@@ -303,6 +306,7 @@ class FileLocator
 		$namespaces = [];
 
 		// Save system for last
+		// 把系统留到最后
 		$system = [];
 
 		foreach ($this->autoloader->getNamespace() as $prefix => $paths)
@@ -367,9 +371,11 @@ class FileLocator
 							$path, mb_strlen($namespace['path']))
 						), '\\');
 				// Remove the file extension (.php)
+				// 删除文件扩展名（.php）
 				$className = mb_substr($className, 0, -4);
 
 				// Check if this exists
+				// 检查是否存在
 				if (class_exists($className))
 				{
 					return $className;

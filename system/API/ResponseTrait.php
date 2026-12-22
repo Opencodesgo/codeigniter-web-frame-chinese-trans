@@ -21,7 +21,7 @@ use Config\Services;
 
 /**
  * Response trait.
- * 响应特性
+ * 响应特性。
  *
  * Provides common, more readable, methods to provide
  * consistent HTTP responses under a variety of common

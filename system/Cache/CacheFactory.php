@@ -20,10 +20,10 @@ use Config\Cache;
 
 /**
  * Class Cache
- * 类缓存
+ * 类缓存。
  *
  * A factory for loading the desired
- * 装载所需物品的工厂
+ * 装载所需物品的工厂。
  */
 class CacheFactory
 {
@@ -69,12 +69,14 @@ class CacheFactory
 			{
 				// Log stuff here, don't throw exception. No need to raise a fuss.
 				// Fall back to the dummy adapter.
+				// 在这里记录日志，不要抛出异常。不必大惊小怪。回退到空适配器。
 				$adapter = new $config->validHandlers['dummy']();
 			}
 		}
 
 		// If $adapter->initialization throws a CriticalError exception, we will attempt to
 		// use the $backup handler, if that also fails, we resort to the dummy handler.
+		// 如果 $adapter->initialization 抛出 CriticalError 异常，我们将尝试使用 $backup 处理程序；如果该处理程序也失败，则回退到虚拟处理程序。
 		try
 		{
 			$adapter->initialize();

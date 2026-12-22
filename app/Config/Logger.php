@@ -112,6 +112,8 @@ class Logger extends BaseConfig
 			 * The default filename extension for log files.
 			 * An extension of 'php' allows for protecting the log files via basic
 			 * scripting, when they are to be stored under a publicly accessible directory.
+			 * 日志文件的默认文件名扩展。
+			 * “php”的扩展允许通过基本的脚本来保护日志文件,当它们在一个公开访问的目录下存储时。
 			 *
 			 * Note: Leaving it blank will default to 'log'.
 			 */
@@ -119,6 +121,7 @@ class Logger extends BaseConfig
 
 			/*
 			 * The file system permissions to be applied on newly created log files.
+			 * 对新创建的日志文件应用的文件系统权限。
 			 *
 			 * IMPORTANT: This MUST be an integer (no quotes) and you MUST use octal
 			 * integer notation (i.e. 0700, 0644, etc.)

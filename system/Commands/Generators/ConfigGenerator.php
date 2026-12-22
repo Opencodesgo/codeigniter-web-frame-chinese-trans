@@ -19,7 +19,7 @@ use CodeIgniter\CLI\GeneratorTrait;
 
 /**
  * Generates a skeleton config file.
- * 生成一个框架配置文件
+ * 生成一个框架配置文件。
  */
 class ConfigGenerator extends BaseCommand
 {

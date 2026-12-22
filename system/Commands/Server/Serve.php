@@ -22,6 +22,7 @@ use CodeIgniter\CLI\CLI;
  * 启动PHP开发服务器。
  *
  * Not testable, as it throws phpunit for a loop :-/
+ * 不可测试的,因为它抛出phpunit for a loop:- /
  *
  * @codeCoverageIgnore
  */
@@ -121,11 +122,13 @@ class Serve extends BaseCommand
 		$docroot = escapeshellarg(FCPATH);
 
 		// Mimic Apache's mod_rewrite functionality with user settings.
+		// 模仿Apache的mod_重写功能与用户设置。
 		$rewrite = escapeshellarg(__DIR__ . '/rewrite.php');
 
 		// Call PHP's built-in webserver, making sure to set our
 		// base path to the public folder, and to use the rewrite file
 		// to ensure our environment is set and it simulates basic mod_rewrite.
+		// 调用PHP内置的webserver,确保将我们的基本路径设置为公共文件夹,并使用重写文件来确保我们的环境被设置,它模拟基本的mod_重写。
 		passthru($php . ' -S ' . $host . ':' . $port . ' -t ' . $docroot . ' ' . $rewrite, $status);
 
 		if ($status && $this->portOffset < $this->tries)
