@@ -123,6 +123,7 @@ class CLI
 	 * Helps track internally whether the last
 	 * output was a "write" or a "print" to
 	 * keep the output clean and as expected.
+	 * 有助于在内部跟踪上一次输出是“写入”还是“打印”，以保持输出整洁并符合预期。
 	 *
 	 * @var string|null
 	 */
@@ -163,14 +164,17 @@ class CLI
 		{
 			// Readline is an extension for PHP that makes interactivity with PHP
 			// much more bash-like.
+			// Readline是PHP的一个扩展,它使交互性与PHP更加类似。
 			// http://www.php.net/manual/en/readline.installation.php
 			static::$readline_support = extension_loaded('readline');
 
 			// clear segments & options to keep testing clean
+			// 清晰的片段和选项来保持测试干净
 			static::$segments = [];
 			static::$options  = [];
 
 			// Check our stream resource for color support
+			// 检查我们的资源颜色支持
 			static::$isColored = static::hasColorSupport(STDOUT);
 
 			static::parseCommandLine();
@@ -181,6 +185,7 @@ class CLI
 		{
 			// If the command is being called from a controller
 			// we need to define STDOUT ourselves
+			// 如果该命令来自一个控制器,我们需要定义我们自己。
 			// @codeCoverageIgnoreStart
 			define('STDOUT', 'php://output');
 			// @codeCoverageIgnoreEnd
@@ -191,7 +196,7 @@ class CLI
 
 	/**
 	 * Get input from the shell, using readline or the standard STDIN
-	 * 使用readline或标准STDIN从shell获取输入
+	 * 使用readline或标准STDIN从shell获取输入。
 	 *
 	 * Named options must be in the following formats:
 	 * php index.php user -v --v -name=John --name=John
@@ -277,6 +282,7 @@ class CLI
 		static::fwrite(STDOUT, $field . $extraOutput . ': ');
 
 		// Read the input from keyboard.
+		// 阅读键盘输入
 		$input = trim(static::input()) ?: $default;
 
 		if (isset($validation))
@@ -382,6 +388,7 @@ class CLI
 	public static function error(string $text, string $foreground = 'light_red', string $background = null)
 	{
 		// Check color support for STDERR
+		// 检查STDERR的颜色支持
 		$stdout            = static::$isColored;
 		static::$isColored = static::hasColorSupport(STDERR);
 
@@ -442,6 +449,7 @@ class CLI
 			else
 			{
 				// this chunk cannot be tested because of keyboard input
+				// 由于键盘输入,这个块不能被测试。
 				// @codeCoverageIgnoreStart
 				static::write(static::$wait_msg);
 				static::input();
@@ -475,6 +483,7 @@ class CLI
 	public static function newLine(int $num = 1)
 	{
 		// Do it once or more, write with empty string gives us a new line
+		// 用空字符串编写一次或多个,给我们一条新的行。
 		for ($i = 0; $i < $num; $i ++)
 		{
 			static::write();
@@ -808,6 +817,7 @@ class CLI
 		static $inProgress = false;
 
 		// restore cursor position when progress is continuing.
+		// 当进度继续时,恢复光标位置。
 		if ($inProgress !== false && $inProgress <= $thisStep)
 		{
 			static::fwrite(STDOUT, "\033[1A");
@@ -817,6 +827,7 @@ class CLI
 		if ($thisStep !== false)
 		{
 			// Don't allow div by zero or negative numbers....
+			// 不要被零或负数划分。
 			$thisStep   = abs($thisStep);
 			$totalSteps = $totalSteps < 1 ? 1 : $totalSteps;
 
@@ -922,6 +933,7 @@ class CLI
 				{
 					// We have already included this in the previous
 					// iteration, so reset this flag
+					// 我们已经在之前的迭代中包含了这个,所以重新设置这个标志。
 					$optionValue = false;
 				}
 				else
@@ -952,7 +964,7 @@ class CLI
 	 * Returns the command line string portions of the arguments, minus
 	 * any options, as a string. This is used to pass along to the main
 	 * CodeIgniter application.
-	 * 
+	 * 返回参数的命令行字符串部分,减去任何选项,作为字符串。这是用来传递主码点应用程序的。
 	 *
 	 * @return string
 	 */
@@ -1023,6 +1035,7 @@ class CLI
 
 		// If the option didn't have a value, simply return TRUE
 		// so they know it was set, otherwise return the actual value.
+		// 如果选项没有值,只需返回TRUE,因此它们知道它是设置的,否则返回实际值。
 		$val = static::$options[$name] === null ? true : static::$options[$name];
 
 		return $val;
@@ -1119,6 +1132,7 @@ class CLI
 		}
 
 		// Yes, it really is necessary to know this count
+		// 是的，知道这个伯爵很有必要。
 		$totalRows = count($tableRows);
 
 		// Store all columns lengths
@@ -1130,29 +1144,34 @@ class CLI
 		$maxColsLengths = [];
 
 		// Read row by row and define the longest columns
+		// 逐行读取并定义最长的列
 		for ($row = 0; $row < $totalRows; $row ++)
 		{
 			$column = 0; // Current column index
 			foreach ($tableRows[$row] as $col)
 			{
 				// Sets the size of this column in the current row
+				// 设置当前行中此列的大小
 				$allColsLengths[$row][$column] = static::strlen($col);
 
 				// If the current column does not have a value among the larger ones
 				// or the value of this is greater than the existing one
 				// then, now, this assumes the maximum length
+				// 如果当前列在较大值中没有值，或者该值大于现有值，那么现在假定其最大长度。
 				if (! isset($maxColsLengths[$column]) || $allColsLengths[$row][$column] > $maxColsLengths[$column])
 				{
 					$maxColsLengths[$column] = $allColsLengths[$row][$column];
 				}
 
 				// We can go check the size of the next column...
+				// 我们可以检查下一列的大小……
 				$column ++;
 			}
 		}
 
 		// Read row by row and add spaces at the end of the columns
 		// to match the exact column length
+		// 逐行读取，并在列末尾添加空格，以使列长完全一致。
 		for ($row = 0; $row < $totalRows; $row ++)
 		{
 			$column = 0;
@@ -1170,9 +1189,11 @@ class CLI
 		$table = '';
 
 		// Joins columns and append the well formatted rows to the table
+		// 连接列并将格式良好的行追加到表中
 		for ($row = 0; $row < $totalRows; $row ++)
 		{
 			// Set the table border-top
+			// 设置桌面边框
 			if ($row === 0)
 			{
 				$cols = '+';
@@ -1184,9 +1205,11 @@ class CLI
 			}
 
 			// Set the columns borders
+			// 设置列的边框
 			$table .= '| ' . implode(' | ', $tableRows[$row]) . ' |' . PHP_EOL;
 
 			// Set the thead and table borders-bottom
+			// 设置标题和表格的边框为底部
 			if (isset($cols) && ($row === 0 && ! empty($thead) || $row + 1 === $totalRows))
 			{
 				$table .= $cols . PHP_EOL;
@@ -1206,6 +1229,7 @@ class CLI
 	 *
 	 * For now, just echo the content, but look into a better
 	 * solution down the road.
+	 * 目前先原样输出内容，但以后要研究更好的解决方案。
 	 *
 	 * @param resource $handle
 	 * @param string   $string

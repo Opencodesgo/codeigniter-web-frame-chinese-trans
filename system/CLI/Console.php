@@ -22,7 +22,7 @@ use Exception;
 
 /**
  * Console
- * 控制台
+ * 控制台。
  */
 class Console
 {

@@ -19,7 +19,7 @@ use RuntimeException;
 
 /**
  * CLIException
- * CLI 异常
+ * CLI 异常。
  */
 class CLIException extends RuntimeException
 {
@@ -28,7 +28,7 @@ class CLIException extends RuntimeException
 	/**
 	 * Thrown when `$color` specified for `$type` is not within the
 	 * allowed list of colors.
-	 * 当 `$type` 指定的 `$color` 不在允许的颜色列表中时抛出
+	 * 当 `$type` 指定的 `$color` 不在允许的颜色列表中时抛出。
 	 *
 	 * @param string $type
 	 * @param string $color

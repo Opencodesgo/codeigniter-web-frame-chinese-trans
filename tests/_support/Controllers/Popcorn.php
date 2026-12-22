@@ -11,6 +11,7 @@ use CodeIgniter\Controller;
 /**
  * This is a testing only controller, intended to blow up in multiple
  * ways to make sure we catch them.
+ * 这是一个只有测试的控制器,目的是用多种方法来引爆,以确保我们捕捉到它们。
  */
 class Popcorn extends Controller
 {

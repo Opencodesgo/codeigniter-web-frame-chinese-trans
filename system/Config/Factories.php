@@ -173,6 +173,7 @@ class Factories
 		}
 
 		// Have to do this the hard way...
+		// 必须用艰难的方式来做这件事……
 		$locator = Services::locator();
 
 		// Check if the class was namespaced
@@ -198,6 +199,7 @@ class Factories
 		}
 
 		// Check all files for a valid class
+		// 检查有效类的所有文件
 		foreach ($files as $file)
 		{
 			$class = $locator->getClassname($file);
@@ -225,12 +227,14 @@ class Factories
 	protected static function verifyPreferApp(array $options, string $name): bool
 	{
 		// Anything without that restriction passes
+		// 任何没有限制通过的东西
 		if (! $options['preferApp'])
 		{
 			return true;
 		}
 
 		// Special case for Config since its App namespace is actually \Config
+		// Config的特殊情况，因为它的应用命名空间实际上是\Config。
 		if ($options['component'] === 'config')
 		{
 			return strpos($name, 'Config') === 0;
@@ -317,12 +321,15 @@ class Factories
 		self::reset($values['component']);
 
 		// If no path was available then use the component
+		// 如果没有可用的路径，则使用该组件。
 		$values['path'] = trim($values['path'] ?? ucfirst($values['component']), '\\ ');
 
 		// Add defaults for any missing values
+		// 添加任何缺失值的默认值
 		$values = array_merge(Factory::$default, $values);
 
 		// Store the result to the supplied name and potential alias
+		// 将结果存储到提供的名称和潜在别名
 		self::$options[$component]           = $values;
 		self::$options[$values['component']] = $values;
 

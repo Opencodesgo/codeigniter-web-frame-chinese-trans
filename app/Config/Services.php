@@ -22,6 +22,7 @@ use CodeIgniter\Config\BaseService;
  * that you might need. An example has been included with the general
  * method format you should use for your service methods. For more examples,
  * see the core Services file at system/Config/Services.php.
+ * 该文件包含任何特定于应用程序的服务,或者您可能需要的服务覆盖。
  */
 class Services extends BaseService
 {

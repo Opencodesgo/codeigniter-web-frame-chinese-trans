@@ -16,7 +16,7 @@ namespace CodeIgniter\Config;
 
 /**
  * AUTOLOADER
- * 自动装载配置
+ * 自动装载配置。
  *
  * This file defines the namespaces and class maps so the Autoloader
  * can find the files as needed.

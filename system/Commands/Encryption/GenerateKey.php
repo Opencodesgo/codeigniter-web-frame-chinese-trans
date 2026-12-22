@@ -162,6 +162,7 @@ class GenerateKey extends BaseCommand
 		if (strlen($currentKey) !== 0 && ! $this->confirmOverwrite($params))
 		{
 			// Not yet testable since it requires keyboard input
+			// 还没有测试,因为它需要键盘输入。
 			// @codeCoverageIgnoreStart
 			return false;
 			// @codeCoverageIgnoreEnd

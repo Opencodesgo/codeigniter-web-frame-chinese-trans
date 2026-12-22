@@ -1,6 +1,6 @@
 <?php
 /**
- * 测试，支持，数据库，播种，CI测试播种机
+ * 测试，支持，数据库，播种，CI 测试播种机
  */
 
 namespace Tests\Support\Database\Seeds;
@@ -12,6 +12,7 @@ class CITestSeeder extends Seeder
 	public function run()
 	{
 		// Job Data
+		// 工作数据
 		$data = [
 			'user'                   => [
 				[

@@ -10,6 +10,7 @@ namespace Tests\Support\Config;
  * 注册器类。
  *
  * Provides a basic registrar class for testing BaseConfig registration functions.
+ * 提供一个基本注册器类，用于测试BaseConfig注册函数。
  */
 
 class Registrar
@@ -111,6 +112,7 @@ class Registrar
 
 		// Under Github Actions, we can set an ENV var named 'DB'
 		// so that we can test against multiple databases.
+		// 在 GitHub Actions 中，我们可以设置一个名为 'DB' 的环境变量，以便测试多个数据库。
 		if ($group = getenv('DB'))
 		{
 			if (! empty(self::$dbConfig[$group]))

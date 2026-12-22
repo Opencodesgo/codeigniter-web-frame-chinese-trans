@@ -21,7 +21,7 @@ use ReflectionException;
 
 /**
  * Class Commands
- * 类命令
+ * 类命令。
  *
  * Core functionality for running, listing, etc commands.
  * 运行、列出等命令的核心功能。
@@ -113,6 +113,7 @@ class Commands
 		{
 			// This should never happen in unit testing.
 			// if it does, we have far bigger problems!
+			// 在单元测试中不应该发生这种情况。如果是这样，我们就有更大的麻烦了！
 			// @codeCoverageIgnoreStart
 			return;
 			// @codeCoverageIgnoreEnd
@@ -206,7 +207,7 @@ class Commands
 	/**
 	 * Finds alternative of `$name` among collection
 	 * of commands.
-	 * 在命令集合中查找 `$name` 的替代方案
+	 * 在命令集合中查找 `$name` 的替代方案。
 	 *
 	 * @param string $name
 	 * @param array  $collection

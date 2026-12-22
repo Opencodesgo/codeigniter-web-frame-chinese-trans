@@ -537,6 +537,7 @@ trait ResponseTrait
 				$this->getStatusCode());
 
 		// Send all of our headers
+		// 发送所有的头
 		foreach ($this->getHeaders() as $name => $values)
 		{
 			header($name . ': ' . $this->getHeaderLine($name), false, $this->getStatusCode());
@@ -576,6 +577,7 @@ trait ResponseTrait
 	public function redirect(string $uri, string $method = 'auto', int $code = null)
 	{
 		// Assume 302 status code response; override if needed
+		// 假设302状态码响应；如果需要，覆盖。
 		if (empty($code))
 		{
 			$code = 302;
@@ -620,6 +622,7 @@ trait ResponseTrait
 	 *
 	 * Accepts an arbitrary number of binds (up to 7) or an associative
 	 * array in the first parameter containing all the values.
+	 * 第一个参数可接受任意数量的绑定（最多 7 个），或包含所有值的关联数组。
 	 *
 	 * @param string|array $name     Cookie name or array containing binds
 	 * @param string       $value    Cookie value
@@ -772,6 +775,7 @@ trait ResponseTrait
 	public function getCookie(string $name = null, string $prefix = '')
 	{
 		// if no name given, return them all
+		// 如果没有名字,就把它们都归还。
 		if (empty($name))
 		{
 			return $this->cookies;
@@ -874,6 +878,7 @@ trait ResponseTrait
 			if (PHP_VERSION_ID < 70300)
 			{
 				// For PHP 7.2 we need to use the hacky method of setting SameSite in the path
+				// 对于PHP 7.2，我们需要使用在路径中设置SameSite的简单方法。
 				if (isset($params['samesite']) && in_array(strtolower($params['samesite']), ['none', 'lax', 'strict'], true))
 				{
 					$params['path'] .= '; samesite=' . $params['samesite'];
@@ -881,6 +886,7 @@ trait ResponseTrait
 				}
 
 				// PHP cannot unpack array with string keys
+				// PHP不能解包带有字符串键的数组
 				$params = array_values($params);
 				setcookie(...$params);
 			}
@@ -893,6 +899,7 @@ trait ResponseTrait
 				unset($params['name'], $params['value']);
 
 				// If samesite is blank string, skip setting the attribute on the cookie
+				// 如果samesite是空字符串，则跳过在cookie上设置属性。
 				if (isset($params['samesite']) && $params['samesite'] === '')
 				{
 					unset($params['samesite']);
